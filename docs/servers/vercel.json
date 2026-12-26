@@ -1,6 +1,7 @@
 {
   "name": "Vercel",
   "text": "Projects, deployments and their logs.",
+  "ask": "Why did my last deploy fail?",
   "site": "https://vercel.com/docs/mcp/vercel-mcp",
   "group": "Official servers",
   "access": "sign-in",

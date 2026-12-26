@@ -43,10 +43,14 @@ section h2 { font-size: 1.5rem; }
 summary { cursor: pointer; color: var(--soft); min-height: 28px; }
 code { font: 400 0.8125rem/1.5 "JetBrains Mono", ui-monospace, monospace; }
 .tools { padding-top: 6px; overflow-wrap: anywhere; color: var(--soft); }
-.add { margin-top: auto; display: flex; align-items: center; gap: 8px; min-height: 44px; }
-.add code { flex: 1; min-width: 0; overflow-x: auto; white-space: nowrap; padding: 12px; border-radius: 12px; background: var(--page); scrollbar-width: none; }
-.add button, .go, #clear { flex: none; display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border: 0; border-radius: 999px; background: var(--action); color: var(--on-action); font: inherit; text-decoration: none; cursor: pointer; }
-.add button { min-width: 84px; justify-content: center; }
+.ask { color: var(--soft); }
+.picture img, .show { display: block; width: 100%; height: auto; margin: 8px 0; }
+.show { max-width: 570px; }
+.add { margin-top: auto; }
+.add, .copy { display: flex; align-items: center; gap: 8px; min-height: 44px; }
+.add code, .copy code { flex: 1; min-width: 0; overflow-x: auto; white-space: nowrap; padding: 12px; border-radius: 12px; background: var(--page); scrollbar-width: none; }
+.add button, .copy button, .go, #clear { flex: none; display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border: 0; border-radius: 999px; background: var(--action); color: var(--on-action); font: inherit; text-decoration: none; cursor: pointer; }
+.add button, .copy button { min-width: 84px; justify-content: center; }
 .add button:active, .go:active { transform: scale(0.97); }
 #none { margin: 40px 0; text-align: center; }
 .more { max-width: 700px; }

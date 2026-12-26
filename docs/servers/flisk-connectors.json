@@ -1,6 +1,7 @@
 {
   "name": "Flisk Connectors",
   "text": "Use the services you connected to your Flisk Account.",
+  "ask": "What is on my calendar today?",
   "site": "https://connectors.flisk.si/",
   "group": "More",
   "access": "sign-in",

@@ -2,7 +2,7 @@
 
 One small file. You can do it in your browser, and there is nothing to install.
 
-1. **[Open a new file with an example in it](https://github.com/flisk-sh/awesome-mcp-servers/new/main?filename=docs%2Fservers%2Fmy-server.json&value=%7B%0A%20%20%22name%22%3A%20%22My%20Server%22%2C%0A%20%20%22text%22%3A%20%22What%20a%20person%20can%20do%20with%20it%2C%20in%20one%20short%20sentence.%22%2C%0A%20%20%22site%22%3A%20%22https%3A%2F%2Fgithub.com%2Fme%2Fmy-server%22%2C%0A%20%20%22group%22%3A%20%22Community%20servers%22%2C%0A%20%20%22access%22%3A%20%22open%22%2C%0A%20%20%22url%22%3A%20%22https%3A%2F%2Fmy-server.example.com%2Fmcp%22%0A%7D%0A)**. GitHub asks to make your own copy of the repository: say yes.
+1. **[Open a new file with an example in it](https://github.com/flisk-sh/awesome-mcp-servers/new/main?filename=docs%2Fservers%2Fmy-server.json&value=%7B%0A%20%20%22name%22%3A%20%22My%20Server%22%2C%0A%20%20%22text%22%3A%20%22What%20a%20person%20can%20do%20with%20it%2C%20in%20one%20short%20sentence.%22%2C%0A%20%20%22ask%22%3A%20%22Something%20to%20ask%20your%20agent%22%2C%0A%20%20%22site%22%3A%20%22https%3A%2F%2Fgithub.com%2Fme%2Fmy-server%22%2C%0A%20%20%22group%22%3A%20%22Community%20servers%22%2C%0A%20%20%22access%22%3A%20%22open%22%2C%0A%20%20%22url%22%3A%20%22https%3A%2F%2Fmy-server.example.com%2Fmcp%22%0A%7D%0A)**. GitHub asks to make your own copy of the repository: say yes.
 2. Change the name of the file. It becomes the id of the server, so `docs/servers/my-server.json` gives `claude mcp add my-server`.
 3. Fill in the fields, then press **Commit changes** and **Create pull request**.
 
@@ -40,6 +40,7 @@ A server that runs on the person's own computer has `command` in place of `url`:
 | --- | --- |
 | `name` | The name people know, up to 40 characters |
 | `text` | What a person can do with it, in plain words. Up to 130 characters, with a full stop |
+| `ask` | You can leave it out. Something a person would say to the agent, up to 40 characters |
 | `site` | The https address of its documentation or code |
 | `group` | `Community servers`, or `Official servers` when the company behind a well-known product makes and runs it. The other groups are for Flisk's own servers |
 | `access` | `open`: no account. `sign-in`: the browser opens to sign in. `key`: the person pastes a key. `local`: it runs on their computer |
@@ -47,6 +48,16 @@ A server that runs on the person's own computer has `command` in place of `url`:
 | `command` | The command as a list of words. The first is `npx`, `uvx`, `bun`, `bunx` or `docker` |
 | `tools` | You can leave it out. The names of its tools. For an `open` server we check once a month that they are still the same |
 | `readOnly` | You can leave it out. `true` when the server marks all its tools as read-only |
+
+## Your card
+
+After the merge your server has a card. Put it at the top of your own README, with the id of your server in both places:
+
+```md
+[![My Server MCP server](https://mcps.flisk.si/card/my-server.svg)](https://mcps.flisk.si/#my-server)
+```
+
+[![Get My Site Found by AI MCP server](https://mcps.flisk.si/card/citable.svg)](https://mcps.flisk.si/#citable)
 
 ## What we accept
 

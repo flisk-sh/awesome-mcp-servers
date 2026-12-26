@@ -1,6 +1,7 @@
 {
   "name": "Notion",
   "text": "Pages and databases.",
+  "ask": "Find our notes on pricing",
   "site": "https://github.com/makenotion/notion-mcp-server",
   "group": "Official servers",
   "access": "sign-in",

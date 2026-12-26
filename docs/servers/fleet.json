@@ -1,6 +1,7 @@
 {
   "name": "Fleet",
   "text": "Linux computers for agents, on a provider account you own. A computer can cost money there, so stop it when done.",
+  "ask": "Run these tests on a clean computer",
   "site": "https://fleet.flisk.si/",
   "group": "Build and run",
   "access": "key",

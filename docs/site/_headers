@@ -13,3 +13,6 @@
 
 /icons/*
   Cache-Control: public, max-age=86400
+
+/card/*
+  Cache-Control: public, max-age=3600

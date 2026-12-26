@@ -1,6 +1,7 @@
 {
   "name": "Email Domain Score",
   "text": "Why your mail goes to spam, and the DNS records to add.",
+  "ask": "Why does my mail go to spam?",
   "site": "https://mail-score.flisk.si/",
   "group": "Publish and get found",
   "access": "open",

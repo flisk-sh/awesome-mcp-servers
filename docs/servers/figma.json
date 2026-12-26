@@ -1,6 +1,7 @@
 {
   "name": "Figma",
   "text": "Turn a design into code, and read its components and variables.",
+  "ask": "Build this design in React",
   "site": "https://github.com/figma/mcp-server-guide",
   "group": "Official servers",
   "access": "sign-in",

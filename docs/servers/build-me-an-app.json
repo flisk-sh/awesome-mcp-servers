@@ -1,6 +1,7 @@
 {
   "name": "Build Me an App",
   "text": "Say what you want to build. Get the parts and the exact commands to run it.",
+  "ask": "I want an app to book haircuts",
   "site": "https://build.flisk.si/",
   "group": "Build and run",
   "access": "open",

@@ -1,6 +1,7 @@
 {
   "name": "Flisk Tools",
   "text": "Search a store of tools that run on your own GitHub.",
+  "ask": "Is there a tool that shrinks images?",
   "site": "https://tools.flisk.si/",
   "group": "More",
   "access": "open",

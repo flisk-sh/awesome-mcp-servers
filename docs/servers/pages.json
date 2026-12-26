@@ -1,6 +1,7 @@
 {
   "name": "Put My Page Online",
   "text": "Check a page, fix what it lists, and get a free public link.",
+  "ask": "Put this report online",
   "site": "https://pages.flisk.si/",
   "group": "Publish and get found",
   "access": "open",

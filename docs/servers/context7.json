@@ -1,6 +1,7 @@
 {
   "name": "Context7",
   "text": "Current documentation for code libraries.",
+  "ask": "How do I do this in the new Next.js?",
   "site": "https://github.com/upstash/context7",
   "group": "Official servers",
   "access": "open",

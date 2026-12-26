@@ -112,7 +112,9 @@ A server can see what your agent sends to it, and its answers can steer the agen
 
 ## Add a server
 
-One small file, in your browser, and nothing to install: **[add a server](${ADD_URL})**. After it is merged, the server is here and on [mcps.flisk.si](https://mcps.flisk.si/). [CONTRIBUTING.md](CONTRIBUTING.md) explains each field and what we accept.
+One small file, in your browser, and nothing to install: **[add a server](${ADD_URL})**. After it is merged, the server is here and on [mcps.flisk.si](https://mcps.flisk.si/). [CONTRIBUTING.md](CONTRIBUTING.md) explains each field and what we accept. Your server also gets a card for your own README:
+
+[![Get My Site Found by AI MCP server](https://mcps.flisk.si/card/citable.svg)](https://mcps.flisk.si/#citable)
 
 [MIT](LICENSE)
 `;

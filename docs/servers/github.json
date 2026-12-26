@@ -1,6 +1,7 @@
 {
   "name": "GitHub",
   "text": "Repositories, issues, pull requests and Actions.",
+  "ask": "Which pull requests wait for me?",
   "site": "https://github.com/github/github-mcp-server",
   "group": "Official servers",
   "access": "sign-in",

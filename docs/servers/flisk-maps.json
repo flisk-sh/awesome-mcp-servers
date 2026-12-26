@@ -1,6 +1,7 @@
 {
   "name": "Flisk Maps",
   "text": "Places, directions and a plan for a day out, from open data.",
+  "ask": "Plan a day out near Bled",
   "site": "https://maps.flisk.si/",
   "group": "Look things up",
   "access": "open",

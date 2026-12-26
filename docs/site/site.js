@@ -12,6 +12,14 @@ async function copy(button, text) {
   setTimeout(() => { button.textContent = 'Copy'; }, 1600);
 }
 
+function withCopy(box, text, label) {
+  const code = Object.assign(document.createElement('code'), { textContent: text, tabIndex: 0 });
+  const button = Object.assign(document.createElement('button'), { type: 'button', textContent: 'Copy' });
+  button.setAttribute('aria-label', label);
+  button.addEventListener('click', () => copy(button, text));
+  box.replaceChildren(code, button);
+}
+
 function drawApp() {
   const app = APPS[chosen('app')];
   note.textContent = app.note ?? '';
@@ -21,11 +29,7 @@ function drawApp() {
     const name = el.querySelector('h3').textContent;
     const how = app.add(server);
     if (how?.copy) {
-      const code = Object.assign(document.createElement('code'), { textContent: how.copy, tabIndex: 0 });
-      const button = Object.assign(document.createElement('button'), { type: 'button', textContent: 'Copy' });
-      button.setAttribute('aria-label', `Copy the line for ${name}`);
-      button.addEventListener('click', () => copy(button, how.copy));
-      box.replaceChildren(code, button);
+      withCopy(box, how.copy, `Copy the line for ${name}`);
     } else if (how) {
       box.replaceChildren(Object.assign(document.createElement('a'), { className: 'go', href: how.link, textContent: `Add to ${app.name}`, ariaLabel: `Add ${name} to ${app.name}` }));
     } else {
@@ -64,5 +68,9 @@ try {
 } catch { /* a private window */ }
 drawApp();
 drawList();
+for (const { el } of cards) {
+  const box = el.querySelector('.copy');
+  withCopy(box, box.textContent, `Copy the card of ${el.querySelector('h3').textContent}`);
+}
 // The shared bar puts itself first in the page. "Skip to content" has to stay the first Tab stop.
 document.body.prepend(document.querySelector('.skip'));

@@ -1,6 +1,7 @@
 {
   "name": "Atlassian",
   "text": "Jira, Confluence, Bitbucket and Compass.",
+  "ask": "Which Jira issues are mine today?",
   "site": "https://github.com/atlassian/atlassian-mcp-server",
   "group": "Official servers",
   "access": "sign-in",

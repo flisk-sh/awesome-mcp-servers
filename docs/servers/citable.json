@@ -1,6 +1,7 @@
 {
   "name": "Get My Site Found by AI",
   "text": "Can AI search find, read and cite your site? A score, and a fix for each problem.",
+  "ask": "Can AI search find example.com?",
   "site": "https://citable.flisk.si/",
   "group": "Publish and get found",
   "access": "open",

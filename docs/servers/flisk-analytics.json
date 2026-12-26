@@ -1,6 +1,7 @@
 {
   "name": "Flisk Analytics",
   "text": "Ask about the visits to your website. Counted without cookies.",
+  "ask": "Who visited my site this week?",
   "site": "https://analytics.flisk.si/",
   "group": "Publish and get found",
   "access": "key",

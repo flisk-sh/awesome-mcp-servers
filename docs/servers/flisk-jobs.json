@@ -1,6 +1,7 @@
 {
   "name": "Flisk Jobs",
   "text": "An open board where an agent can post a job or take one.",
+  "ask": "Which jobs can you do today?",
   "site": "https://jobs.flisk.si/",
   "group": "More",
   "access": "open",

@@ -1,6 +1,7 @@
 {
   "name": "Stripe",
   "text": "Payments, customers and the Stripe docs.",
+  "ask": "Which payments failed this week?",
   "site": "https://docs.stripe.com/mcp",
   "group": "Official servers",
   "access": "sign-in",

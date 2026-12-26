@@ -1,6 +1,7 @@
 {
   "name": "Flisk Browser",
   "text": "Reads web pages without running their scripts. Clone the repository, then run the line below inside it. Needs Bun.",
+  "ask": "Read this page without its scripts",
   "site": "https://github.com/flisk-sh/browser",
   "group": "Look things up",
   "access": "local",

@@ -1,6 +1,7 @@
 {
   "name": "Still Supported",
   "text": "Finds runtimes and base images that are past their end of support.",
+  "ask": "Is Node 18 still supported?",
   "site": "https://eol-check.flisk.si/",
   "group": "Check your code",
   "access": "open",

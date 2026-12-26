@@ -1,6 +1,7 @@
 {
   "name": "Flisk CLI",
   "text": "Your agent builds, starts and fixes a whole app. First install it: npm install -g @flisk-sh/flisk.",
+  "ask": "Start my shop and fix what breaks",
   "site": "https://github.com/flisk-sh/flisk-cli",
   "group": "Build and run",
   "access": "local",

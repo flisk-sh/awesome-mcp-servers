@@ -1,6 +1,7 @@
 {
   "name": "Link Preview Check",
   "text": "Why a shared link looks broken in Slack, X or WhatsApp, and the tags that fix it.",
+  "ask": "Why has my link no picture in Slack?",
   "site": "https://link-preview.flisk.si/",
   "group": "Publish and get found",
   "access": "open",

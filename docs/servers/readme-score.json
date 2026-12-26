@@ -1,6 +1,7 @@
 {
   "name": "Improve My README",
   "text": "A README scored out of 100, with a fix for every miss.",
+  "ask": "How good is my README?",
   "site": "https://readme.flisk.si/",
   "group": "Publish and get found",
   "access": "open",

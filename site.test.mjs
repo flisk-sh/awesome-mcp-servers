@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+import { cardMarkdown, cardOf, linesOf, widthOf } from './card.mjs';
 import { APPS } from './commands.mjs';
 import { readServers } from './list.mjs';
 import { llms, page } from './site.mjs';
@@ -28,4 +29,20 @@ test('a link carries the server, and is not offered where it cannot work', () =>
   for (const app of ['cursor', 'vscode', 'codex', 'claude-app']) assert.equal(APPS[app].add({ ...s, access: 'key' }), undefined, app);
   for (const app of ['cursor', 'vscode', 'claude-app']) assert.equal(APPS[app].add({ id: 'b', access: 'local', command: ['bun', '$PWD/a.ts'] }), undefined, app);
   assert.equal(APPS.gemini.add({ id: 'b', access: 'local', command: ['npx', 'b'] }).copy, 'gemini mcp add b npx b');
+});
+
+test('every card holds its text, and nothing in it loads from elsewhere', () => {
+  for (const s of [...all, { ...all[0], id: 'long', icon: undefined, name: 'W'.repeat(40), text: `${'word '.repeat(25)}end.` }]) {
+    const svg = cardOf(s, { by: 'By Flisk', font: '' });
+    const lines = [...svg.matchAll(/<text x="272" y="(\d+)" font-size="(\d+)"[^>]*>([^<]*)</g)].map(([, y, size, words]) => ({ y: Number(y), wide: widthOf(words.replace(/&\w+;/g, '&'), Number(size)) }));
+    assert.ok(lines.length > 2 && lines.every((l) => l.wide <= 448 && (l.y < 305 || l.y === 355)), s.id);
+    assert.ok(!/(?:href|src)=|url\((?!data:|#)/.test(svg), s.id);
+  }
+});
+
+test('a card cannot carry HTML, and its Markdown points to the server', () => {
+  const s = { ...all[0], id: 'x', name: 'A <b> [c]', text: '<script>x</script>.' };
+  assert.ok(!/<b>|<script>/.test(cardOf(s, { by: 'Community', font: '' })));
+  assert.equal(cardMarkdown(s), '[![A <b> c MCP server](https://mcps.flisk.si/card/x.svg)](https://mcps.flisk.si/#x)');
+  assert.deepEqual(linesOf('one two', 100, 200), ['one', 'two']);
 });

@@ -1,6 +1,7 @@
 {
   "name": "Flisk Search",
   "text": "Search the web and the map in one place.",
+  "ask": "Find a quiet cafe in Ljubljana",
   "site": "https://search.flisk.si/",
   "group": "Look things up",
   "access": "open",

@@ -1,6 +1,7 @@
 {
   "name": "Cloudflare",
   "text": "The whole Cloudflare API.",
+  "ask": "Add a DNS record for my shop",
   "site": "https://github.com/cloudflare/mcp",
   "group": "Official servers",
   "access": "sign-in",

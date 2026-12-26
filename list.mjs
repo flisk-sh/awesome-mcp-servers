@@ -12,7 +12,7 @@ export const GROUPS = [
   { title: 'Official servers', by: 'official', about: 'Made and run by the companies themselves, not by Flisk. A server with "Sign in" opens your browser the first time.' },
   { title: 'Community servers', by: 'community', about: 'Made by people outside Flisk. We looked at each one when it was added, and we do not run them.' },
 ];
-const FIELDS = ['name', 'text', 'site', 'group', 'access', 'url', 'command', 'tools', 'readOnly', 'icon'];
+const FIELDS = ['name', 'text', 'ask', 'site', 'group', 'access', 'url', 'command', 'tools', 'readOnly', 'icon'];
 const PROGRAMS = ['npx', 'uvx', 'bun', 'bunx', 'docker', 'flisk'];
 // People paste these into a terminal, so only characters that mean nothing to a shell. "$PWD/" is the one exception.
 const ADDRESS = /^https:\/\/[a-z0-9.-]+\.[a-z]{2,}(?:\/[\w./~-]*)?$/i;
@@ -38,6 +38,7 @@ export function problemsOf(id, s) {
     need(s.access === 'local', '"access" is "local" for a server with a command');
   } else need(s.access !== 'local', '"access" is "local" only for a server with a command');
   if (s.tools !== undefined) need(Array.isArray(s.tools) && s.tools.length > 0 && s.tools.every((t) => /^[\w.-]{1,64}$/.test(t)), '"tools": the names of its tools, or leave it out');
+  if (s.ask !== undefined) need(isText(s.ask, 40), '"ask": something a person would say to the agent, up to 40 characters');
   if (s.readOnly !== undefined) need(s.readOnly === true, '"readOnly": true, or leave it out');
   if (s.icon !== undefined) need(/^[a-z0-9-]+$/.test(s.icon) && GROUPS.some((g) => g.title === s.group && g.by === 'flisk'), '"icon": only for a Flisk server. Others get their first letter');
   return bad;
@@ -71,6 +72,6 @@ export function readServers(folder = new URL('docs/servers/', import.meta.url)) 
 
 export const groupsOf = (servers) => GROUPS.map((g) => ({ ...g, items: servers.filter((s) => s.group === g.title) })).filter((g) => g.items.length);
 
-const EXAMPLE = { name: 'My Server', text: 'What a person can do with it, in one short sentence.', site: 'https://github.com/me/my-server', group: 'Community servers', access: 'open', url: 'https://my-server.example.com/mcp' };
+const EXAMPLE = { name: 'My Server', text: 'What a person can do with it, in one short sentence.', ask: 'Something to ask your agent', site: 'https://github.com/me/my-server', group: 'Community servers', access: 'open', url: 'https://my-server.example.com/mcp' };
 /** GitHub's page for a new file, with an example in it. GitHub makes the copy of the repository and the pull request. */
 export const ADD_URL = `https://github.com/flisk-sh/awesome-mcp-servers/new/main?filename=${encodeURIComponent('docs/servers/my-server.json')}&value=${encodeURIComponent(`${JSON.stringify(EXAMPLE, null, 2)}\n`)}`;

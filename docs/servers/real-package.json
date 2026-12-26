@@ -1,6 +1,7 @@
 {
   "name": "Real Package",
   "text": "Does this npm or PyPI package exist, and is it looked after? Ask before you install it.",
+  "ask": "Is this npm package real?",
   "site": "https://real-package.flisk.si/",
   "group": "Check your code",
   "access": "open",

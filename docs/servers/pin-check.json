@@ -1,6 +1,7 @@
 {
   "name": "Actions Pin Check",
   "text": "Finds GitHub Actions that are not pinned, and gives the commit to pin.",
+  "ask": "Are my GitHub Actions pinned?",
   "site": "https://pin-check.flisk.si/",
   "group": "Check your code",
   "access": "open",

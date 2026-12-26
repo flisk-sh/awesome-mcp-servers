@@ -1,6 +1,7 @@
 {
   "name": "Linear",
   "text": "Issues, projects and cycles.",
+  "ask": "Make an issue for this bug",
   "site": "https://linear.app/docs/mcp",
   "group": "Official servers",
   "access": "sign-in",

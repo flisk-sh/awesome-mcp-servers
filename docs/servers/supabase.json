@@ -1,6 +1,7 @@
 {
   "name": "Supabase",
   "text": "Postgres databases, functions and logs.",
+  "ask": "Add a table for orders",
   "site": "https://github.com/supabase/mcp",
   "group": "Official servers",
   "access": "sign-in",

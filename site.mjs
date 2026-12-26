@@ -2,10 +2,13 @@
 // Static files only. Cloudflare serves them without a Worker, so a visit costs no Worker request.
 import { cpSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
+import { cardMarkdown, cardOf } from './card.mjs';
 import { ACCESS, APPS } from './commands.mjs';
-import { ADD_URL, groupsOf, readServers } from './list.mjs';
+import { ADD_URL, GROUPS, groupsOf, readServers } from './list.mjs';
 
 const ICONS = 'https://raw.githubusercontent.com/flisk-sh/flisk-emoji/main/apps/';
+// The typeface for the cards: one file of flisk-themes at one commit, the same as in https://flisk.si/assets/fonts/flisk-sans.css
+const FONT = 'https://raw.githubusercontent.com/flisk-sh/flisk-themes/74f6513ef3cd8a1fc40f27742d69591d3f010536/fonts/flisk-sans/flisk-sans-latin.woff2';
 const REPO = 'https://github.com/flisk-sh/awesome-mcp-servers';
 const TITLE = 'MCP servers for your AI agent: Flisk MCPs';
 const ABOUT = (n) => `${n} MCP servers for Claude, Cursor, VS Code, Codex and Gemini CLI. Choose one, copy one line, and ask. Most need no account.`;
@@ -14,12 +17,13 @@ const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replac
 function card(s, maker) {
   const data = { id: s.id, url: s.url, access: s.access, command: s.command };
   const picture = s.icon ? `<img src="/icons/${s.icon}.svg" width="40" height="40" alt="" loading="lazy">` : `<span class="letter" aria-hidden="true">${esc(s.name[0])}</span>`;
-  const search = [s.name, s.text, s.id, maker, ...(s.tools ?? [])].join(' ').toLowerCase();
+  const search = [s.name, s.text, s.ask, s.id, maker, ...(s.tools ?? [])].join(' ').toLowerCase();
   return `<li class="card" id="${s.id}" data-server="${esc(JSON.stringify(data))}" data-maker="${maker}" data-access="${s.access}" data-search="${esc(search)}">
 <div class="top">${picture}<h3><a href="${s.site}">${esc(s.name)}</a></h3></div>
-<p>${esc(s.text)}</p>
+<p>${esc(s.text)}</p>${s.ask ? `\n<p class="ask">“${esc(s.ask)}”</p>` : ''}
 <p class="facts"><span>${ACCESS[s.access]}</span>${s.readOnly ? '<span>Read-only</span>' : ''}</p>
 ${s.tools ? `<details><summary>${s.tools.length} ${s.tools.length === 1 ? 'tool' : 'tools'}</summary><p class="tools">${s.tools.map((t) => `<code>${esc(t)}</code>`).join(' ')}</p></details>` : ''}
+<details class="picture"><summary>Card for a README</summary><img src="/card/${s.id}.svg" width="380" height="200" alt="The card of ${esc(s.name)}" loading="lazy"><div class="copy"><code tabindex="0">${esc(cardMarkdown(s))}</code></div></details>
 <div class="add"><code tabindex="0">${esc(APPS.claude.add(s).copy)}</code></div>
 </li>`;
 }
@@ -79,7 +83,8 @@ ${g.items.map((s) => card(s, g.by)).join('\n')}
 <p id="none" hidden>No server matches that. <button type="button" id="clear">Show all</button></p>
 <section class="more" id="add">
 <h2>Add your server</h2>
-<p>Fill in one small file on GitHub. There is nothing to install. After we merge it, your server is on this page and in the list on GitHub.</p>
+<p>Fill in one small file on GitHub. There is nothing to install. After we merge it, your server is on this page and in the list on GitHub, and it gets a card like this one for your README.</p>
+<p><img class="show" src="/card/citable.svg" width="570" height="300" alt="The card of Get My Site Found by AI" loading="lazy"></p>
 <p><a class="go" href="${esc(ADD_URL)}">Add a server</a> <a href="${REPO}/blob/main/CONTRIBUTING.md">What we accept, and each field</a></p>
 </section>
 <section class="more">
@@ -128,9 +133,9 @@ ${g.items.map((s) => `- [${s.name}](${s.site}): ${s.text} ${ACCESS[s.access]}. A
 - All Flisk products: https://flisk.si
 `;
 
-async function icon(path) {
-  const res = await fetch(ICONS + path, { signal: AbortSignal.timeout(20_000) });
-  if (!res.ok) throw new Error(`${path}: GitHub answered ${res.status}`);
+async function get(url) {
+  const res = await fetch(url, { signal: AbortSignal.timeout(20_000) });
+  if (!res.ok) throw new Error(`${url}: GitHub answered ${res.status}`);
   return Buffer.from(await res.arrayBuffer());
 }
 
@@ -148,6 +153,12 @@ if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
   write('servers.json', JSON.stringify({ servers }, null, 1));
   // The icons have one source, flisk-emoji, so they are fetched for each build and not kept here.
   const names = [...new Set(servers.flatMap((s) => s.icon ?? []))];
-  await Promise.all([icon('flisk-mcp.svg').then((b) => write('icon.svg', b)), ...names.map(async (n) => write(`icons/${n}.svg`, await icon(`small/${n}.svg`)))]);
+  const icons = Object.fromEntries(await Promise.all(names.map(async (n) => [n, await get(`${ICONS}small/${n}.svg`)])));
+  for (const [n, body] of Object.entries(icons)) write(`icons/${n}.svg`, body);
+  write('icon.svg', await get(`${ICONS}flisk-mcp.svg`));
+  const font = (await get(FONT)).toString('base64');
+  mkdirSync(here('dist/card'), { recursive: true });
+  const by = { flisk: 'By Flisk', official: 'Official', community: 'Community' };
+  for (const s of servers) write(`card/${s.id}.svg`, cardOf(s, { by: by[GROUPS.find((g) => g.title === s.group).by], icon: icons[s.icon]?.toString(), font }));
   console.log(`dist/: ${servers.length} servers, ${names.length} icons`);
 }

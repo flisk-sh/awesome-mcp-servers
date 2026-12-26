@@ -1,6 +1,7 @@
 {
   "name": "Personal Demos",
   "text": "Makes a Flisk demo for a person, from what they build.",
+  "ask": "Make a demo for a bakery",
   "site": "https://demo.flisk.si/",
   "group": "More",
   "access": "open",

@@ -1,6 +1,7 @@
 {
   "name": "Sentry",
   "text": "Errors and slow requests in your apps.",
+  "ask": "What broke after the last release?",
   "site": "https://github.com/getsentry/toolkit",
   "group": "Official servers",
   "access": "sign-in",
