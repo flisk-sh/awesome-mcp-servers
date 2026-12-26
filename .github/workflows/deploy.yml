@@ -12,7 +12,7 @@ permissions:
 
 jobs:
   deploy:
-    uses: flisk-sh/.github/.github/workflows/deploy-worker.yml@c6dd8815bb3fa4e953420fdce722d9b2a3fe628f # main
+    uses: flisk-sh/.github/.github/workflows/deploy-worker.yml@8d7e828c5abf3dc327157db14339922a4044aca6 # main
     with:
       url: https://mcps.flisk.si
       checks: |
