@@ -15,4 +15,4 @@ GEL writes this block. Change it [in flisk-sh/gel](https://github.com/flisk-sh/g
 
 ## This repository
 
-`servers.json` is the list and `build.mjs` makes `README.md` from it. Never edit `README.md` by hand. Before you push: `node build.mjs`, `node --test` and `node build.mjs --live`.
+`servers.json` is the list. `build.mjs` makes `README.md` from it, and `site.mjs` makes mcps.flisk.si (`docs/site/` has its styles and script). A merge to main deploys the site. Never edit `README.md` by hand. Before you push: `node build.mjs`, `node --test` and `node build.mjs --live`.

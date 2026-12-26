@@ -9,6 +9,8 @@
 
 20 servers by [Flisk](https://flisk.si), 15 of them free without an account. Then 13 official ones worth having.
 
+**[mcps.flisk.si](https://mcps.flisk.si/)**: search the list and copy the line for your app.
+
 [Build and run](#build-and-run) · [Publish and get found](#publish-and-get-found) · [Check your code](#check-your-code) · [Look things up](#look-things-up) · [More](#more) · [Official servers](#official-servers) · [Other apps](#other-apps)
 
 </div>

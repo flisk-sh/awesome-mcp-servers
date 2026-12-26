@@ -4,19 +4,17 @@
 //   node build.mjs --live    asks every server if it answers, and the open Flisk ones if their tools are still these (once a month)
 import { readFileSync, writeFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
+import { ACCESS, APPS } from './commands.mjs';
 
 const RAW = 'https://raw.githubusercontent.com/flisk-sh/flisk-emoji/main/apps/small/';
-const ACCESS = { open: 'No account', 'sign-in': 'Sign in', key: 'Needs a key', local: 'Runs on your computer' };
 const html = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 
-export const addCommand = (s) => `claude mcp add ${s.url ? `--transport http ${s.id} ${s.url}${s.access === 'key' ? ' --header "Authorization: Bearer YOUR_KEY"' : ''}` : `${s.id} -- ${s.command.map((c) => (c.includes('$') ? `"${c}"` : c)).join(' ')}`}`;
+export const addCommand = (s) => APPS.claude.add(s).copy;
 
 /** One click: only for a server with an address and without a key to paste. */
 export function installLinks(s) {
   if (!s.url || s.access === 'key') return '';
-  const cursor = `https://cursor.com/en/install-mcp?name=${s.id}&config=${encodeURIComponent(Buffer.from(JSON.stringify({ url: s.url })).toString('base64'))}`;
-  const code = `https://insiders.vscode.dev/redirect/mcp/install?name=${s.id}&config=${encodeURIComponent(JSON.stringify({ type: 'http', url: s.url }))}`;
-  return `[Add to Cursor](${cursor}) · [Add to VS Code](${code})`;
+  return `[Add to Cursor](${APPS.cursor.add(s).link}) · [Add to VS Code](${APPS.vscode.add(s).link})`;
 }
 
 const card = (s) => `<td width="50%" valign="top">
@@ -53,6 +51,8 @@ export function render({ flisk, others }) {
 **Tools for your AI agent. Paste one line and ask.**
 
 ${all.length} servers by [Flisk](https://flisk.si), ${easy.length} of them free without an account. Then ${others.length} official ones worth having.
+
+**[mcps.flisk.si](https://mcps.flisk.si/)**: search the list and copy the line for your app.
 
 ${flisk.map((g) => `[${g.title}](#${anchor(g.title)})`).join(' · ')} · [Official servers](#official-servers) · [Other apps](#other-apps)
 

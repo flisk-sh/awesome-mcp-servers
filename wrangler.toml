@@ -1,0 +1,14 @@
+# mcps.flisk.si: static files that site.mjs makes from servers.json. There is no Worker script, so a visit costs no Worker request.
+# A merge to main deploys it (.github/workflows/deploy.yml). Cloudflare makes the DNS record of the custom domain.
+name = "flisk-mcps-site"
+compatibility_date = "2026-11-09"
+workers_dev = false
+preview_urls = false
+routes = [{ pattern = "mcps.flisk.si", custom_domain = true }]
+
+[build]
+command = "bun site.mjs"
+
+[assets]
+directory = "./dist"
+not_found_handling = "404-page"
