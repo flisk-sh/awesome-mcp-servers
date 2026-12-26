@@ -1,8 +1,10 @@
 // The numbers on the cards (docs/adr/0002): node stats.mjs > stats.json, once a day in .github/workflows/stats.yml.
 // Everything is read from its source. A number that cannot be read is left out, never guessed.
+import { execFile } from 'node:child_process';
 import { pathToFileURL } from 'node:url';
+import { promisify } from 'node:util';
 import { rpc } from './build.mjs';
-import { readServers, repoOf } from './list.mjs';
+import { GROUPS, readServers, repoOf } from './list.mjs';
 
 const wait = (ms) => new Promise((done) => { setTimeout(done, ms); });
 const token = process.env.GITHUB_TOKEN;
@@ -50,9 +52,30 @@ async function ofServer(url) {
   return { ms: Math.round(times.sort((a, b) => a - b)[2]) };
 }
 
+// The checks of OpenSSF Scorecard that read the code and its workflows. The others are about how a team works, such as code review.
+const CHECKS = 'Binary-Artifacts,Dangerous-Workflow,Pinned-Dependencies,Security-Policy,Token-Permissions,Vulnerabilities';
+
+/** The score from what the scanner printed: 0 to 10. A check that could not run has -1, and then there is no score. */
+export function securityFrom(json) {
+  const { score, checks = [] } = JSON.parse(json);
+  if (typeof score !== 'number' || score < 0 || !checks.length || checks.some((c) => c.score < 0 && c.name !== 'Pinned-Dependencies')) return undefined;
+  return score;
+}
+
+/** Runs the scanner on a repository. Only where SCORECARD_IMAGE is set, which is in .github/workflows/stats.yml. */
+async function ofScanner(repo) {
+  const { stdout } = await promisify(execFile)('docker', ['run', '--rm', '-e', 'GITHUB_AUTH_TOKEN', process.env.SCORECARD_IMAGE, `--repo=github.com/${repo}`, `--checks=${CHECKS}`, '--format=json'],
+    { env: { ...process.env, GITHUB_AUTH_TOKEN: token }, timeout: 180_000, maxBuffer: 50_000_000 });
+  return { security: securityFrom(stdout) };
+}
+
+// The repository of an official server is often a guide or a client, and not the server that runs. A score of it would be about something else.
+const isScanned = (s) => GROUPS.find((g) => g.title === s.group)?.by !== 'official';
+
 export async function statsOf(s) {
   const repo = repoOf(s);
-  const parts = await Promise.allSettled([repo && ofRepo(repo), s.npm && ofNpm(s.npm), s.access === 'open' && ofServer(s.url)]);
+  const parts = await Promise.allSettled([repo && ofRepo(repo), s.npm && ofNpm(s.npm), s.access === 'open' && ofServer(s.url), repo && process.env.SCORECARD_IMAGE && isScanned(s) && ofScanner(repo)]);
+  for (const p of parts) if (p.status === 'rejected') console.error(`${s.id}: ${String(p.reason?.message).replace(/[\r\n]+/g, ' ').slice(0, 300)}`);
   return Object.assign({}, ...parts.map((p) => p.value || {}));
 }
 

@@ -65,6 +65,14 @@ function chartOf(weeks, colour) {
   }).join('');
 }
 
+/** The last line: the security score with a shield, and the day of the numbers. The colour repeats what the number says. */
+function bottomOf(numbers, security, date) {
+  if (security === undefined) return `<text x="40" y="364" font-size="22" class="soft">${numbers.length && date ? `Numbers of ${esc(date)}` : 'An MCP server for your AI agent'}</text>`;
+  const colour = security >= 7 ? '#1c9c64' : security >= 4 ? '#c27c0e' : '#d14343';
+  return `<path d="M51 341l11 4v8c0 7-4.600 12-11 15c-6.400-3-11-8-11-15v-8z" fill="${colour}"/>${security < 7 ? '' : '<path d="M46 354.500l3.600 3.600l6.800-7.200" fill="none" stroke="#fff" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/>'}`
+    + `<text x="74" y="364" font-size="22">Security ${security.toFixed(1)} / 10</text><text x="${Math.round(74 + widthOf(`Security ${security.toFixed(1)} / 10`, 22) + 14)}" y="364" font-size="22" class="soft">OpenSSF${date ? `, ${esc(date)}` : ''}</text>`;
+}
+
 export function cardOf(s, { by, icon, font, stats, date }) {
   const colour = colourOf(s.id, icon);
   const numbers = numbersOf(s, stats);
@@ -76,7 +84,7 @@ export function cardOf(s, { by, icon, font, stats, date }) {
   while (linesOf(s.text, size, 680).length > most) size -= 1;
   const picture = icon ? icon.replace(/<svg\b([^>]*)>/, (_, a) => `<svg${a.replace(/\s(?:width|height|x|y|role|aria-label)="[^"]*"/g, '')} x="50" y="42" width="60" height="60">`)
     : `<text x="80" y="88" font-size="46" text-anchor="middle" fill="${colour}">${esc(s.name[0])}</text>`;
-  const spoken = [`${s.name}, an MCP server.`, s.text, `${facts}.`, ...numbers.map(([n, what]) => `${n} ${what}.`)].join(' ');
+  const spoken = [`${s.name}, an MCP server.`, s.text, `${facts}.`, ...numbers.map(([n, what]) => `${n} ${what}.`), stats?.security !== undefined && `Security ${stats.security.toFixed(1)} of 10, by OpenSSF Scorecard.`].filter(Boolean).join(' ');
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${esc(spoken)}">
 <style>
 @font-face { font-family: F; src: url(data:font/woff2;base64,${font}) format('woff2'); font-weight: 100 900; }
@@ -95,7 +103,7 @@ ${linesOf(s.text, size, 680).map((line, i) => `<text x="40" y="${(numbers.length
 ${numbers.map(([n, what], i) => `<text x="${40 + i * 146}" y="258" font-size="${sizeFor(n, 42, 134)}" letter-spacing="-0.6">${esc(n)}</text><text x="${40 + i * 146}" y="290" font-size="22" class="soft">${esc(what)}</text>`).join('\n')}
 ${weeks ? `${chartOf(weeks, colour)}<text x="486" y="290" font-size="22" class="soft">Commits, ${weeks.length} weeks</text>` : ''}
 <path d="M40 322H720" stroke="var(--line)" stroke-width="2"/>
-<text x="40" y="364" font-size="22" class="soft">${numbers.length && date ? `Numbers of ${esc(date)}` : 'An MCP server for your AI agent'}</text>
+${bottomOf(numbers, stats?.security, date)}
 <text x="720" y="364" font-size="22" text-anchor="end">mcps.flisk.si</text>
 </svg>
 `;

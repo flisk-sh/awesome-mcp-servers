@@ -53,7 +53,7 @@ A server that runs on the person's own computer has `command` in place of `url`:
 
 ## Your card
 
-After the merge your server has a card. Its numbers come once a day from GitHub, npm and the server itself. Put it at the top of your own README, with the id of your server in both places:
+After the merge your server has a card. Its numbers come once a day from GitHub, npm and the server itself, and its security score from [OpenSSF Scorecard](https://scorecard.dev/). Put it at the top of your own README, with the id of your server in both places:
 
 ```md
 [![My Server MCP server](https://mcps.flisk.si/card/my-server.svg)](https://mcps.flisk.si/#my-server)

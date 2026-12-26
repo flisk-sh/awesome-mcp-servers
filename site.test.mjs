@@ -4,7 +4,7 @@ import { cardMarkdown, cardOf, linesOf, numbersOf, short, weeksOf, widthOf } fro
 import { APPS } from './commands.mjs';
 import { readServers } from './list.mjs';
 import { llms, page } from './site.mjs';
-import { lengthFrom } from './stats.mjs';
+import { lengthFrom, securityFrom } from './stats.mjs';
 
 const all = readServers();
 
@@ -33,7 +33,7 @@ test('a link carries the server, and is not offered where it cannot work', () =>
 });
 
 test('every card holds its text, and nothing in it loads from elsewhere', () => {
-  const big = { downloads: 888_888_888, stars: 888_888, ms: 8888, contributors: 88, commits: 88_888, licence: 'BSD-3-Clause', weeks: Array(26).fill(88) };
+  const big = { downloads: 888_888_888, stars: 888_888, ms: 8888, contributors: 88, commits: 88_888, licence: 'BSD-3-Clause', security: 10, weeks: Array(26).fill(88) };
   for (const s of [...all, { ...all[0], id: 'long', icon: undefined, name: 'W'.repeat(40), text: `${'word '.repeat(25)}end.` }]) {
     for (const stats of [undefined, big, { ms: 8888, contributors: 88, commits: 88_888 }]) {
       const svg = cardOf(s, { by: 'By Flisk', font: '', stats, date: '30 September' });
@@ -62,6 +62,15 @@ test('the chart begins where the project began', () => {
   assert.equal(weeksOf([...Array(24).fill(0), 1, 2]).length, 8);
   assert.equal(weeksOf([0, 0]), undefined);
   assert.equal(weeksOf(), undefined);
+});
+
+test('the security score is shown as it is, and is left out when a check could not run', () => {
+  const checks = [{ name: 'Vulnerabilities', score: 10 }, { name: 'Pinned-Dependencies', score: -1 }];
+  assert.equal(securityFrom(JSON.stringify({ score: 8.4, checks })), 8.4);
+  assert.equal(securityFrom(JSON.stringify({ score: -1, checks })), undefined);
+  assert.equal(securityFrom(JSON.stringify({ score: 9, checks: [{ name: 'Vulnerabilities', score: -1 }] })), undefined);
+  assert.ok(cardOf(all[0], { by: 'By Flisk', font: '', stats: { security: 3 }, date: '1 May' }).includes('Security 3.0 / 10'));
+  assert.ok(!cardOf(all[0], { by: 'By Flisk', font: '', stats: {} }).includes('Security'));
 });
 
 test('the length of a list comes from the link to its last page', () => {
