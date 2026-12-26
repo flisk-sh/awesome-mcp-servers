@@ -16,3 +16,5 @@
 
 /card/*
   Cache-Control: public, max-age=3600
+  ! Content-Security-Policy
+  Content-Security-Policy: default-src 'none'; style-src 'unsafe-inline'; font-src data:
