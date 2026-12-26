@@ -42,7 +42,8 @@ test('every card holds its text, and nothing in it loads from elsewhere', () => 
 
 test('a card cannot carry HTML, and its Markdown points to the server', () => {
   const s = { ...all[0], id: 'x', name: 'A <b> [c]', text: '<script>x</script>.' };
-  assert.ok(!/<b>|<script>/.test(cardOf(s, { by: 'Community', font: '' })));
+  const svg = cardOf(s, { by: 'Community', font: '' });
+  assert.ok(!svg.includes('<b>') && !svg.includes('<script'));
   assert.equal(cardMarkdown(s), '[![A <b> c MCP server](https://mcps.flisk.si/card/x.svg)](https://mcps.flisk.si/#x)');
   assert.deepEqual(linesOf('one two', 100, 200), ['one', 'two']);
 });
