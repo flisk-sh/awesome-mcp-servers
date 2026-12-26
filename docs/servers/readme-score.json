@@ -3,6 +3,7 @@
   "text": "A README scored out of 100, with a fix for every miss.",
   "ask": "How good is my README?",
   "site": "https://readme.flisk.si/",
+  "repo": "flisk-sh/readme-score",
   "group": "Publish and get found",
   "access": "open",
   "url": "https://readme.flisk.si/mcp",

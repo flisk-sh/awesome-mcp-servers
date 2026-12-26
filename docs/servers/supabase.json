@@ -3,6 +3,7 @@
   "text": "Postgres databases, functions and logs.",
   "ask": "Add a table for orders",
   "site": "https://github.com/supabase/mcp",
+  "npm": "@supabase/mcp-server-supabase",
   "group": "Official servers",
   "access": "sign-in",
   "url": "https://mcp.supabase.com/mcp"

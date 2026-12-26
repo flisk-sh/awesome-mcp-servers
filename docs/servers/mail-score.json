@@ -3,6 +3,7 @@
   "text": "Why your mail goes to spam, and the DNS records to add.",
   "ask": "Why does my mail go to spam?",
   "site": "https://mail-score.flisk.si/",
+  "repo": "flisk-sh/mail-score",
   "group": "Publish and get found",
   "access": "open",
   "url": "https://mail-score.flisk.si/mcp",

@@ -3,6 +3,7 @@
   "text": "Finds runtimes and base images that are past their end of support.",
   "ask": "Is Node 18 still supported?",
   "site": "https://eol-check.flisk.si/",
+  "repo": "flisk-sh/eol-check",
   "group": "Check your code",
   "access": "open",
   "url": "https://eol-check.flisk.si/mcp",

@@ -3,6 +3,7 @@
   "text": "Errors and slow requests in your apps.",
   "ask": "What broke after the last release?",
   "site": "https://github.com/getsentry/toolkit",
+  "npm": "@sentry/mcp-server",
   "group": "Official servers",
   "access": "sign-in",
   "url": "https://mcp.sentry.dev/mcp"

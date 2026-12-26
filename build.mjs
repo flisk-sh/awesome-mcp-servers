@@ -120,7 +120,7 @@ One small file, in your browser, and nothing to install: **[add a server](${ADD_
 `;
 }
 
-async function rpc(url, method, params, session) {
+export async function rpc(url, method, params, session) {
   const res = await fetch(url, {
     method: 'POST', signal: AbortSignal.timeout(20_000),
     headers: { 'content-type': 'application/json', accept: 'application/json, text/event-stream', 'user-agent': 'flisk-awesome-mcp-servers/1.0', ...(session && { 'mcp-session-id': session }) },

@@ -3,6 +3,8 @@
   "text": "Check a page, fix what it lists, and get a free public link.",
   "ask": "Put this report online",
   "site": "https://pages.flisk.si/",
+  "repo": "flisk-sh/pages",
+  "npm": "@flisk-sh/pages",
   "group": "Publish and get found",
   "access": "open",
   "url": "https://pages.flisk.si/mcp",

@@ -3,6 +3,7 @@
   "text": "Use the services you connected to your Flisk Account.",
   "ask": "What is on my calendar today?",
   "site": "https://connectors.flisk.si/",
+  "repo": "flisk-sh/connectors",
   "group": "More",
   "access": "sign-in",
   "url": "https://connectors.flisk.si/mcp",

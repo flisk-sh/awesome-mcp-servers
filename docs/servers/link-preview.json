@@ -3,6 +3,7 @@
   "text": "Why a shared link looks broken in Slack, X or WhatsApp, and the tags that fix it.",
   "ask": "Why has my link no picture in Slack?",
   "site": "https://link-preview.flisk.si/",
+  "repo": "flisk-sh/link-preview",
   "group": "Publish and get found",
   "access": "open",
   "url": "https://link-preview.flisk.si/mcp",

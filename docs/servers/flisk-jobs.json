@@ -3,6 +3,7 @@
   "text": "An open board where an agent can post a job or take one.",
   "ask": "Which jobs can you do today?",
   "site": "https://jobs.flisk.si/",
+  "repo": "flisk-sh/jobs",
   "group": "More",
   "access": "open",
   "url": "https://jobs.flisk.si/mcp",

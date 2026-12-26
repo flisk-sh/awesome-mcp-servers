@@ -1,6 +1,7 @@
 // Makes the website mcps.flisk.si in dist/ from docs/servers/: bun site.mjs
 // Static files only. Cloudflare serves them without a Worker, so a visit costs no Worker request.
-import { cpSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
+import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { cardMarkdown, cardOf } from './card.mjs';
 import { ACCESS, APPS } from './commands.mjs';
@@ -133,6 +134,18 @@ ${g.items.map((s) => `- [${s.name}](${s.site}): ${s.text} ${ACCESS[s.access]}. A
 - All Flisk products: https://flisk.si
 `;
 
+/** The numbers that .github/workflows/stats.yml keeps on the branch "stats". Without them the cards have no numbers, and the site still deploys. */
+function readStats() {
+  try {
+    if (existsSync('stats.json')) return JSON.parse(readFileSync('stats.json', 'utf8')); // to try a change on your computer
+    execFileSync('git', ['fetch', '--quiet', '--depth=1', 'origin', 'stats'], { stdio: 'ignore' });
+    return JSON.parse(execFileSync('git', ['show', 'FETCH_HEAD:stats.json'], { encoding: 'utf8' }));
+  } catch {
+    console.log('No numbers for the cards: the branch "stats" could not be read');
+    return { servers: {} };
+  }
+}
+
 async function get(url) {
   const res = await fetch(url, { signal: AbortSignal.timeout(20_000) });
   if (!res.ok) throw new Error(`${url}: GitHub answered ${res.status}`);
@@ -157,8 +170,10 @@ if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
   for (const [n, body] of Object.entries(icons)) write(`icons/${n}.svg`, body);
   write('icon.svg', await get(`${ICONS}flisk-mcp.svg`));
   const font = (await get(FONT)).toString('base64');
+  const { servers: stats, date } = readStats();
+  const day = date && new Date(date).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', timeZone: 'UTC' });
   mkdirSync(here('dist/card'), { recursive: true });
   const by = { flisk: 'By Flisk', official: 'Official', community: 'Community' };
-  for (const s of servers) write(`card/${s.id}.svg`, cardOf(s, { by: by[GROUPS.find((g) => g.title === s.group).by], icon: icons[s.icon]?.toString(), font }));
+  for (const s of servers) write(`card/${s.id}.svg`, cardOf(s, { by: by[GROUPS.find((g) => g.title === s.group).by], icon: icons[s.icon]?.toString(), font, stats: stats[s.id], date: day }));
   console.log(`dist/: ${servers.length} servers, ${names.length} icons`);
 }

@@ -3,6 +3,7 @@
   "text": "Current documentation for code libraries.",
   "ask": "How do I do this in the new Next.js?",
   "site": "https://github.com/upstash/context7",
+  "npm": "@upstash/context7-mcp",
   "group": "Official servers",
   "access": "open",
   "url": "https://mcp.context7.com/mcp"

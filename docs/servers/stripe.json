@@ -3,6 +3,8 @@
   "text": "Payments, customers and the Stripe docs.",
   "ask": "Which payments failed this week?",
   "site": "https://docs.stripe.com/mcp",
+  "repo": "stripe/ai",
+  "npm": "@stripe/mcp",
   "group": "Official servers",
   "access": "sign-in",
   "url": "https://mcp.stripe.com"

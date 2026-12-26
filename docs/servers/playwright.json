@@ -3,6 +3,7 @@
   "text": "Drive a browser and test a website. By Microsoft.",
   "ask": "Test the sign-up on my site",
   "site": "https://github.com/microsoft/playwright-mcp",
+  "npm": "@playwright/mcp",
   "group": "Official servers",
   "access": "local",
   "command": [

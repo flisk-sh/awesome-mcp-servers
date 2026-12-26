@@ -1,9 +1,10 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { cardMarkdown, cardOf, linesOf, widthOf } from './card.mjs';
+import { cardMarkdown, cardOf, linesOf, numbersOf, short, weeksOf, widthOf } from './card.mjs';
 import { APPS } from './commands.mjs';
 import { readServers } from './list.mjs';
 import { llms, page } from './site.mjs';
+import { lengthFrom } from './stats.mjs';
 
 const all = readServers();
 
@@ -32,12 +33,40 @@ test('a link carries the server, and is not offered where it cannot work', () =>
 });
 
 test('every card holds its text, and nothing in it loads from elsewhere', () => {
+  const big = { downloads: 888_888_888, stars: 888_888, ms: 8888, contributors: 88, commits: 88_888, licence: 'BSD-3-Clause', weeks: Array(26).fill(88) };
   for (const s of [...all, { ...all[0], id: 'long', icon: undefined, name: 'W'.repeat(40), text: `${'word '.repeat(25)}end.` }]) {
-    const svg = cardOf(s, { by: 'By Flisk', font: '' });
-    const lines = [...svg.matchAll(/<text x="272" y="(\d+)" font-size="(\d+)"[^>]*>([^<]*)</g)].map(([, y, size, words]) => ({ y: Number(y), wide: widthOf(words.replace(/&\w+;/g, '&'), Number(size)) }));
-    assert.ok(lines.length > 2 && lines.every((l) => l.wide <= 448 && (l.y < 305 || l.y === 355)), s.id);
-    assert.ok(!/(?:href|src)=|url\((?!data:|#)/.test(svg), s.id);
+    for (const stats of [undefined, big, { ms: 8888, contributors: 88, commits: 88_888 }]) {
+      const svg = cardOf(s, { by: 'By Flisk', font: '', stats, date: '30 September' });
+      const texts = [...svg.matchAll(/<text x="(\d+)" y="(\d+)" font-size="(\d+)"([^>]*)>([^<]*)</g)].filter(([, , , , rest]) => !rest.includes('text-anchor'));
+      for (const [, x, y, size, , words] of texts) {
+        const end = Number(x) + widthOf(words.replace(/&\w+;/g, '&'), Number(size));
+        const isNumber = stats && (y === '258' || y === '290') && x !== '486';
+        assert.ok(end <= (isNumber ? Number(x) + 146 : 722), `${s.id}: ${words}`);
+        assert.ok(Number(y) <= 290 || y === '364', `${s.id}: ${words}`);
+      }
+      assert.ok(!/(?:href|src)=|url\((?!data:|#)/.test(svg), s.id);
+    }
   }
+});
+
+test('a card shows the three numbers that say most, and leaves out small ones', () => {
+  const s = { access: 'open', tools: ['a'] };
+  assert.deepEqual(numbersOf(s, { downloads: 50_079_425, stars: 41_490, ms: 44, contributors: 69 }), [['50.1M', 'npm / month'], ['41.5k', 'stars'], ['44 ms', 'to answer']]);
+  assert.deepEqual(numbersOf(s, { downloads: 150, stars: 1, contributors: 1, commits: 3 }), [['1', 'tool']]);
+  assert.deepEqual(numbersOf({ access: 'sign-in' }), []);
+  assert.deepEqual([999, 1000, 31_578, 99_960, 999_600].map(short), ['999', '1k', '31.6k', '100k', '1M']);
+});
+
+test('the chart begins where the project began', () => {
+  assert.deepEqual(weeksOf([0, 0, 0, 1, 2, 3, 4, 5, 6, 7, 8]), [1, 2, 3, 4, 5, 6, 7, 8]);
+  assert.equal(weeksOf([...Array(24).fill(0), 1, 2]).length, 8);
+  assert.equal(weeksOf([0, 0]), undefined);
+  assert.equal(weeksOf(), undefined);
+});
+
+test('the length of a list comes from the link to its last page', () => {
+  assert.equal(lengthFrom('<https://api.github.com/x?per_page=1&page=2>; rel="next", <https://api.github.com/x?per_page=1&page=1782>; rel="last"', [1]), 1782);
+  assert.equal(lengthFrom(null, [1]), 1);
 });
 
 test('a card cannot carry HTML, and its Markdown points to the server', () => {

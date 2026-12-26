@@ -3,6 +3,7 @@
   "text": "Debug a page and measure its speed in a real Chrome.",
   "ask": "Why is this page slow?",
   "site": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
+  "npm": "chrome-devtools-mcp",
   "group": "Official servers",
   "access": "local",
   "command": [

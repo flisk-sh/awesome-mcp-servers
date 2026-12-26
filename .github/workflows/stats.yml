@@ -1,0 +1,44 @@
+name: Stats
+# The numbers on the cards (docs/adr/0002). Once a day, and when a server is added: read them, keep them on the branch "stats", deploy.
+on:
+  schedule:
+    - cron: "41 4 * * *"
+  push:
+    branches: [main]
+    paths: ["docs/servers/**", "stats.mjs", ".github/workflows/stats.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: stats
+  cancel-in-progress: false
+
+jobs:
+  stats:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write # the branch "stats"
+      actions: write # starts the deploy
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - run: node stats.mjs > stats.json
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - name: Add them to the branch "stats"
+        run: |
+          # Numbers for fewer than half of the servers mean that a source was down: keep what is there.
+          node -e 'const all = Object.values(JSON.parse(require("fs").readFileSync("stats.json", "utf8")).servers); if (all.filter((s) => Object.keys(s).length).length * 2 < all.length) { console.error("Too few numbers"); process.exit(1); }'
+          blob=$(git hash-object -w stats.json)
+          tree=$(printf '100644 blob %s\tstats.json\n' "$blob" | git mktree)
+          export GIT_AUTHOR_NAME="github-actions[bot]" GIT_AUTHOR_EMAIL="41898282+github-actions[bot]@users.noreply.github.com"
+          export GIT_COMMITTER_NAME="$GIT_AUTHOR_NAME" GIT_COMMITTER_EMAIL="$GIT_AUTHOR_EMAIL"
+          # The first run has no branch yet, so its commit has no parent.
+          if git fetch --quiet --depth=1 origin stats; then commit=$(git commit-tree "$tree" -p FETCH_HEAD -m "stats: numbers for the cards")
+          else commit=$(git commit-tree "$tree" -m "stats: numbers for the cards"); fi
+          git push origin "$commit:refs/heads/stats"
+      - run: gh workflow run deploy.yml --ref main
+        env:
+          GH_TOKEN: ${{ github.token }}

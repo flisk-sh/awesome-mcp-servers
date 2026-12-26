@@ -3,6 +3,7 @@
   "text": "How to install Run My Agents, a simpler way to use Claude Code.",
   "ask": "How do I run many agents at once?",
   "site": "https://run-my-agents.flisk.si/",
+  "repo": "flisk-sh/run-my-agents",
   "group": "Build and run",
   "access": "open",
   "url": "https://run-my-agents.flisk.si/mcp",

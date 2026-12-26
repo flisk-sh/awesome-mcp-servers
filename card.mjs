@@ -1,4 +1,4 @@
-// The card of a server: a picture for a README, at mcps.flisk.si/card/<id>.svg (docs/adr/0002).
+// The card of a server, with its numbers: a picture for a README, at mcps.flisk.si/card/<id>.svg (docs/adr/0002).
 // GitHub shows an SVG as a picture, so nothing in it can load from elsewhere: the typeface and the icon are inside.
 import { ACCESS } from './commands.mjs';
 
@@ -31,33 +31,72 @@ export function colourOf(id, icon = '') {
   return `hsl(${hue} 45% 50%)`;
 }
 
-export function cardOf(s, { by, icon, font }) {
-  const X = 272;
-  const room = W - X - 40;
+export const short = (n) => {
+  if (n < 1000) return String(n);
+  const [size, letter] = n < 999_500 ? [n / 1000, 'k'] : [n / 1_000_000, 'M'];
+  return `${size < 99.95 ? size.toFixed(1).replace('.0', '') : Math.round(size)}${letter}`;
+};
+
+/** The three numbers that say most about a server. A number that is too small to mean something is left out. */
+export function numbersOf(s, stats = {}) {
+  return [
+    stats.downloads >= 1000 && [short(stats.downloads), 'npm / month'],
+    stats.stars >= 50 && [short(stats.stars), 'stars'],
+    stats.ms && [`${stats.ms} ms`, 'to answer'],
+    stats.contributors >= 3 && [short(stats.contributors), 'contributors'],
+    stats.commits >= 20 && [short(stats.commits), 'commits'],
+    s.access === 'open' && s.tools && [String(s.tools.length), s.tools.length === 1 ? 'tool' : 'tools'],
+  ].filter(Boolean).slice(0, 3);
+}
+
+/** The weeks since the project began, at most 26 and at least 8. undefined when nothing happened in them. */
+export function weeksOf(weeks = []) {
+  const first = weeks.findIndex(Boolean);
+  return first < 0 ? undefined : weeks.slice(Math.max(0, Math.min(first, weeks.length - 8)));
+}
+
+function chartOf(weeks, colour) {
+  const [left, top, width, height] = [486, 206, 234, 62];
+  const step = width / weeks.length;
+  const most = Math.max(...weeks, 1);
+  return weeks.map((n, i) => {
+    const tall = n ? Math.max(4, Math.round(height * n / most)) : 2;
+    return `<rect x="${(left + i * step).toFixed(1)}" y="${top + height - tall}" width="${(step - Math.max(3, step / 4)).toFixed(1)}" height="${tall}" rx="1.5" fill="${n ? colour : 'var(--line)'}"/>`;
+  }).join('');
+}
+
+export function cardOf(s, { by, icon, font, stats, date }) {
   const colour = colourOf(s.id, icon);
-  const size = linesOf(s.text, 26, room).length > 3 ? 23 : 26;
-  const lines = linesOf(s.text, size, room);
-  const facts = [ACCESS[s.access], s.readOnly && 'Read-only'].filter(Boolean).join(', ').toLowerCase().replace(/^./, (c) => c.toUpperCase());
-  const picture = icon ? icon.replace(/<svg\b([^>]*)>/, (_, a) => `<svg${a.replace(/\s(?:width|height|x|y|role|aria-label)="[^"]*"/g, '')} x="44" y="128" width="144" height="144">`)
-    : `<text x="116" y="240" font-size="120" text-anchor="middle" fill="${colour}">${esc(s.name[0])}</text>`;
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${esc(`${s.name}, an MCP server. ${s.text} ${by}. ${facts}.`)}">
+  const numbers = numbersOf(s, stats);
+  const weeks = weeksOf(stats?.weeks);
+  const facts = [by, ACCESS[s.access], s.readOnly && 'Read-only', stats?.licence].filter(Boolean).join('  ·  ');
+  // Two lines when there are numbers below them. Without numbers the sentence has the room.
+  const most = numbers.length ? 2 : 4;
+  let size = numbers.length ? 25 : 30;
+  while (linesOf(s.text, size, 680).length > most) size -= 1;
+  const picture = icon ? icon.replace(/<svg\b([^>]*)>/, (_, a) => `<svg${a.replace(/\s(?:width|height|x|y|role|aria-label)="[^"]*"/g, '')} x="50" y="42" width="60" height="60">`)
+    : `<text x="80" y="88" font-size="46" text-anchor="middle" fill="${colour}">${esc(s.name[0])}</text>`;
+  const spoken = [`${s.name}, an MCP server.`, s.text, `${facts}.`, ...numbers.map(([n, what]) => `${n} ${what}.`)].join(' ');
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${esc(spoken)}">
 <style>
 @font-face { font-family: F; src: url(data:font/woff2;base64,${font}) format('woff2'); font-weight: 100 900; }
 svg { --page: #fff; --ink: #10251f; --soft: #4b6058; --line: #dbe5df; --tint: .13; }
-@media (prefers-color-scheme: dark) { svg { --page: #131416; --ink: #f1f3f2; --soft: #a3aaa7; --line: #2c2f33; --tint: .17; } }
+@media (prefers-color-scheme: dark) { svg { --page: #131416; --ink: #f1f3f2; --soft: #a3aaa7; --line: #2f3337; --tint: .2; } }
 text { font-family: F, system-ui, sans-serif; font-weight: 450; fill: var(--ink); }
 text[fill] { fill: ${colour}; }
 .soft { fill: var(--soft); }
 </style>
-<clipPath id="card"><rect width="${W}" height="${H}" rx="28"/></clipPath>
-<g clip-path="url(#card)"><rect width="${W}" height="${H}" fill="var(--page)"/><rect width="232" height="${H}" fill="${colour}" style="opacity: var(--tint)"/></g>
-<rect x="1" y="1" width="${W - 2}" height="${H - 2}" rx="27" fill="none" stroke="var(--line)" stroke-width="2"/>
+<rect x="1" y="1" width="${W - 2}" height="${H - 2}" rx="27" fill="var(--page)" stroke="var(--line)" stroke-width="2"/>
+<rect x="40" y="32" width="80" height="80" rx="20" fill="${colour}" style="opacity: var(--tint)"/>
 ${picture}
-<text x="${X}" y="88" font-size="${sizeFor(s.name, 46, room)}" letter-spacing="-0.7">${esc(s.name)}</text>
-${lines.map((line, i) => `<text x="${X}" y="${138 + i * Math.round(size * 1.36)}" font-size="${size}" class="soft">${esc(line)}</text>`).join('\n')}
-<path d="M${X} 312H720" stroke="var(--line)" stroke-width="2"/>
-<text x="${X}" y="355" font-size="22">${esc(facts)}</text>
-<text x="720" y="355" font-size="22" text-anchor="end" class="soft">mcps.flisk.si</text>
+<text x="140" y="70" font-size="${sizeFor(s.name, 40, 580)}" letter-spacing="-0.6">${esc(s.name)}</text>
+<text x="140" y="104" font-size="${sizeFor(facts, 23, 580)}" class="soft">${esc(facts)}</text>
+${linesOf(s.text, size, 680).map((line, i) => `<text x="40" y="${(numbers.length ? 152 : 170) + i * Math.round(size * 1.32)}" font-size="${size}">${esc(line)}</text>`).join('\n')}
+${numbers.map(([n, what], i) => `<text x="${40 + i * 146}" y="258" font-size="${sizeFor(n, 42, 134)}" letter-spacing="-0.6">${esc(n)}</text><text x="${40 + i * 146}" y="290" font-size="22" class="soft">${esc(what)}</text>`).join('\n')}
+${weeks ? `${chartOf(weeks, colour)}<text x="486" y="290" font-size="22" class="soft">Commits, ${weeks.length} weeks</text>` : ''}
+<path d="M40 322H720" stroke="var(--line)" stroke-width="2"/>
+<text x="40" y="364" font-size="22" class="soft">${numbers.length && date ? `Numbers of ${esc(date)}` : 'An MCP server for your AI agent'}</text>
+<text x="720" y="364" font-size="22" text-anchor="end">mcps.flisk.si</text>
 </svg>
 `;
 }

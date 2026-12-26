@@ -42,6 +42,8 @@ A server that runs on the person's own computer has `command` in place of `url`:
 | `text` | What a person can do with it, in plain words. Up to 130 characters, with a full stop |
 | `ask` | You can leave it out. Something a person would say to the agent, up to 40 characters |
 | `site` | The https address of its documentation or code |
+| `repo` | You can leave it out. Its code on GitHub as `owner/name`, when `site` is not that repository. The card shows its stars, contributors and commits |
+| `npm` | You can leave it out. The name of its package on npm. The card shows its downloads |
 | `group` | `Community servers`, or `Official servers` when the company behind a well-known product makes and runs it. The other groups are for Flisk's own servers |
 | `access` | `open`: no account. `sign-in`: the browser opens to sign in. `key`: the person pastes a key. `local`: it runs on their computer |
 | `url` | The address of the server (Streamable HTTP), without a query |
@@ -51,7 +53,7 @@ A server that runs on the person's own computer has `command` in place of `url`:
 
 ## Your card
 
-After the merge your server has a card. Put it at the top of your own README, with the id of your server in both places:
+After the merge your server has a card. Its numbers come once a day from GitHub, npm and the server itself. Put it at the top of your own README, with the id of your server in both places:
 
 ```md
 [![My Server MCP server](https://mcps.flisk.si/card/my-server.svg)](https://mcps.flisk.si/#my-server)

@@ -12,7 +12,7 @@ export const GROUPS = [
   { title: 'Official servers', by: 'official', about: 'Made and run by the companies themselves, not by Flisk. A server with "Sign in" opens your browser the first time.' },
   { title: 'Community servers', by: 'community', about: 'Made by people outside Flisk. We looked at each one when it was added, and we do not run them.' },
 ];
-const FIELDS = ['name', 'text', 'ask', 'site', 'group', 'access', 'url', 'command', 'tools', 'readOnly', 'icon'];
+const FIELDS = ['name', 'text', 'ask', 'site', 'repo', 'npm', 'group', 'access', 'url', 'command', 'tools', 'readOnly', 'icon'];
 const PROGRAMS = ['npx', 'uvx', 'bun', 'bunx', 'docker', 'flisk'];
 // People paste these into a terminal, so only characters that mean nothing to a shell. "$PWD/" is the one exception.
 const ADDRESS = /^https:\/\/[a-z0-9.-]+\.[a-z]{2,}(?:\/[\w./~-]*)?$/i;
@@ -28,6 +28,8 @@ export function problemsOf(id, s) {
   need(isText(s.name, 40), '"name": up to 40 characters');
   need(isText(s.text, 130) && /[.?!]$/.test(s.text), '"text": one or two short sentences, up to 130 characters, with a full stop at the end');
   need(ADDRESS.test(s.site ?? ''), '"site": the https address of its documentation or code');
+  if (s.repo !== undefined) need(/^[\w.-]+\/[\w.-]+$/.test(s.repo), '"repo": owner/name on GitHub. Leave it out when "site" is that repository');
+  if (s.npm !== undefined) need(/^(?:@[a-z0-9~-][\w.~-]*\/)?[a-z0-9~-][\w.~-]*$/.test(s.npm), '"npm": the name of its package on npm');
   need(GROUPS.some((g) => g.title === s.group), `"group": one of ${GROUPS.map((g) => g.title).join(', ')}`);
   need(Object.hasOwn(ACCESS, s.access ?? ''), `"access": one of ${Object.keys(ACCESS).join(', ')}`);
   need((s.url === undefined) !== (s.command === undefined), 'give "url" for a server on the internet, or "command" for one that runs on your computer, and not both');
@@ -69,6 +71,9 @@ export function readServers(folder = new URL('docs/servers/', import.meta.url)) 
   if (bad.length) throw new Error(bad.join('\n'));
   return servers.sort((a, b) => a.name.localeCompare(b.name, 'en'));
 }
+
+/** The repository of a server on GitHub, or undefined. */
+export const repoOf = (s) => s.repo ?? /^https:\/\/github\.com\/([\w.-]+\/[\w.-]+)\/?$/.exec(s.site)?.[1];
 
 export const groupsOf = (servers) => GROUPS.map((g) => ({ ...g, items: servers.filter((s) => s.group === g.title) })).filter((g) => g.items.length);
 
