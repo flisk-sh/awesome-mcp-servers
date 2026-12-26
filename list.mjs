@@ -46,7 +46,7 @@ export function problemsOf(id, s) {
 /** Every server, with its id and in the order of its name. Throws with everything that is wrong. */
 export function readServers(folder = new URL('docs/servers/', import.meta.url)) {
   const bad = [];
-  const servers = readdirSync(folder).sort().map((file) => {
+  const servers = readdirSync(folder).sort((a, b) => a.localeCompare(b, 'en')).map((file) => {
     const id = file.replace(/\.json$/, '');
     try {
       const s = JSON.parse(readFileSync(new URL(file, folder), 'utf8'));

@@ -40,7 +40,7 @@ test('Flisk comes first, and every server is in the README', () => {
 test('a community server appears by its file alone', () => {
   assert.ok(!render(servers).includes('## Community servers'));
   const text = render([...servers, { id: 'my-server', ...good, text: 'A | B <img>.' }]);
-  assert.ok(text.includes('## Community servers') && text.includes('A \\| B &lt;img>.'));
+  assert.ok(text.includes('## Community servers') && text.includes('A &#124; B &lt;img>.'));
 });
 
 test('a key is a placeholder in the command, and there is no one-click link for it', () => {

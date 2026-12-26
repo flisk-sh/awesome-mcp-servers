@@ -39,7 +39,7 @@ function board(items) {
   return `<table>\n${rows.join('\n')}\n</table>`;
 }
 
-const row = (s) => `| **[${s.name}](${s.site})** | ${html(s.text).replace(/\|/g, '\\|')} | ${ACCESS[s.access]} | \`${addCommand(s)}\` |`;
+const row = (s) => `| **[${s.name}](${s.site})** | ${html(s.text).replace(/\|/g, '&#124;')} | ${ACCESS[s.access]} | \`${addCommand(s)}\` |`;
 
 export function render(servers) {
   const groups = groupsOf(servers);
@@ -145,6 +145,9 @@ export async function problemOf(s, ask = rpc) {
   }
 }
 
+// A file or a server decides what is in these words, so a line break in them must not look like a line of ours.
+const say = (words) => console.error(words.replace(/[\r\n]+/g, ' '));
+
 if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
   const [mode, ...ids] = process.argv.slice(2);
   try {
@@ -152,13 +155,13 @@ if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
     if (mode === '--live') {
       const asked = ids.length ? servers.filter((s) => ids.includes(s.id)) : servers;
       const bad = (await Promise.all(asked.map(async (s) => [s.name, await problemOf(s)]))).filter(([, why]) => why);
-      for (const [name, why] of bad) console.error(`${name}: ${why}`);
+      for (const [name, why] of bad) say(`${name}: ${why}`);
       console.log(`${asked.length - bad.length} of ${asked.length} are fine`);
       process.exitCode = bad.length ? 1 : 0;
     } else if (mode === '--check') console.log(`${servers.length} servers are written correctly`);
     else writeFileSync(new URL('README.md', import.meta.url), render(servers));
   } catch (e) {
-    console.error(e.message);
+    for (const line of e.message.split('\n')) say(line);
     process.exitCode = 1;
   }
 }
