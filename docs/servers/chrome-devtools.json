@@ -1,0 +1,12 @@
+{
+  "name": "Chrome DevTools",
+  "text": "Debug a page and measure its speed in a real Chrome.",
+  "site": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
+  "group": "Official servers",
+  "access": "local",
+  "command": [
+    "npx",
+    "-y",
+    "chrome-devtools-mcp@latest"
+  ]
+}

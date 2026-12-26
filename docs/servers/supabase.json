@@ -1,0 +1,8 @@
+{
+  "name": "Supabase",
+  "text": "Postgres databases, functions and logs.",
+  "site": "https://github.com/supabase/mcp",
+  "group": "Official servers",
+  "access": "sign-in",
+  "url": "https://mcp.supabase.com/mcp"
+}

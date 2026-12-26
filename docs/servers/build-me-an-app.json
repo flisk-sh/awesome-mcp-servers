@@ -1,0 +1,14 @@
+{
+  "name": "Build Me an App",
+  "text": "Say what you want to build. Get the parts and the exact commands to run it.",
+  "site": "https://build.flisk.si/",
+  "group": "Build and run",
+  "access": "open",
+  "url": "https://build.flisk.si/mcp",
+  "tools": [
+    "plan_app",
+    "list_app_starters"
+  ],
+  "readOnly": true,
+  "icon": "build-me-an-app"
+}

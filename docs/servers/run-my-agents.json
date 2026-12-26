@@ -1,0 +1,13 @@
+{
+  "name": "Run My Agents",
+  "text": "How to install Run My Agents, a simpler way to use Claude Code.",
+  "site": "https://run-my-agents.flisk.si/",
+  "group": "Build and run",
+  "access": "open",
+  "url": "https://run-my-agents.flisk.si/mcp",
+  "tools": [
+    "how_to_install"
+  ],
+  "readOnly": true,
+  "icon": "run-my-agents"
+}

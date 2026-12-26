@@ -1,0 +1,16 @@
+{
+  "name": "Flisk Maps",
+  "text": "Places, directions and a plan for a day out, from open data.",
+  "site": "https://maps.flisk.si/",
+  "group": "Look things up",
+  "access": "open",
+  "url": "https://maps.flisk.si/mcp",
+  "tools": [
+    "get_directions",
+    "find_place",
+    "map_link",
+    "plan_day_out"
+  ],
+  "readOnly": true,
+  "icon": "maps"
+}

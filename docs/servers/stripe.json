@@ -1,0 +1,8 @@
+{
+  "name": "Stripe",
+  "text": "Payments, customers and the Stripe docs.",
+  "site": "https://docs.stripe.com/mcp",
+  "group": "Official servers",
+  "access": "sign-in",
+  "url": "https://mcp.stripe.com"
+}

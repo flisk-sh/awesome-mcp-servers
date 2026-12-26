@@ -15,4 +15,6 @@ GEL writes this block. Change it [in flisk-sh/gel](https://github.com/flisk-sh/g
 
 ## This repository
 
-`servers.json` is the list. `build.mjs` makes `README.md` from it, and `site.mjs` makes mcps.flisk.si (`docs/site/` has its styles and script). A merge to main deploys the site. Never edit `README.md` by hand. Before you push: `node build.mjs`, `node --test` and `node build.mjs --live`.
+One file in `docs/servers/` is one server ([ADR 0001](docs/adr/0001-one-file-for-each-server.md), fields in [CONTRIBUTING.md](CONTRIBUTING.md)). `list.mjs` reads and checks them, `build.mjs` makes `README.md`, `site.mjs` makes mcps.flisk.si (`docs/site/` has its styles and script), and `commands.mjs` holds the line for each app.
+
+A merge to main writes `README.md` and deploys the site. Never edit `README.md` by hand. Before you push: `node --test` and `node build.mjs --check`.

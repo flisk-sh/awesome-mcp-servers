@@ -1,5 +1,6 @@
 name: check
-# Pull requests: README.md comes from servers.json. Once a month: every server still answers.
+# Pull requests: are the files in docs/servers/ right, and do the servers it changes answer? Main: write README.md (docs/adr/0001).
+# Once a month: does every server still answer?
 on:
   pull_request:
   push:
@@ -22,7 +23,36 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
-      - run: node --test
+          fetch-depth: 2 # the merge commit of a pull request and its parents
       - run: node build.mjs --check
+      - run: node --test
+      - name: Ask the servers that this pull request changes
+        if: github.event_name == 'pull_request'
+        run: |
+          # The names passed --check above: small letters, digits and hyphens.
+          ids=$(git diff --name-only --diff-filter=d HEAD^1 HEAD -- docs/servers | xargs -r -n1 basename -s .json)
+          if [ -n "$ids" ]; then echo "$ids" | xargs node build.mjs --live; fi
       - if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
         run: node build.mjs --live
+
+  readme:
+    if: github.event_name == 'push'
+    needs: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write # commits README.md
+    concurrency:
+      group: readme
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: main
+      - run: node build.mjs
+      - name: Commit README.md when it changed
+        run: |
+          git diff --quiet -- README.md && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "docs: README.md from docs/servers" -- README.md
+          git push

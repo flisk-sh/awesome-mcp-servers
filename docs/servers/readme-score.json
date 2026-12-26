@@ -1,0 +1,13 @@
+{
+  "name": "Improve My README",
+  "text": "A README scored out of 100, with a fix for every miss.",
+  "site": "https://readme.flisk.si/",
+  "group": "Publish and get found",
+  "access": "open",
+  "url": "https://readme.flisk.si/mcp",
+  "tools": [
+    "score_readme"
+  ],
+  "readOnly": true,
+  "icon": "readme-checker"
+}

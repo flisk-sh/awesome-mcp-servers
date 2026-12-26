@@ -1,24 +1,22 @@
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { APPS } from './commands.mjs';
+import { readServers } from './list.mjs';
 import { llms, page } from './site.mjs';
 
-const read = (p) => readFileSync(new URL(p, import.meta.url), 'utf8');
-const list = JSON.parse(read('servers.json'));
-const all = [...list.flisk.flatMap((g) => g.items), ...list.others];
+const all = readServers();
 
 test('the page and llms.txt have every server, and the page works without its script', () => {
-  const html = page(list);
+  const html = page(all);
   for (const s of all) {
     assert.ok(html.includes(`id="${s.id}"`), s.id);
-    assert.ok(llms(list).includes(APPS.claude.add(s).copy), s.id);
+    assert.ok(llms(all).includes(APPS.claude.add(s).copy), s.id);
   }
   assert.equal(html.match(/<div class="add"><code/g).length, all.length);
 });
 
 test('text from the list cannot become HTML', () => {
-  const html = page({ flisk: [{ title: 'x', items: [{ id: 'x', name: '<b>', icon: 'x', site: 'https://x.test', text: '"><script>', access: 'open', url: 'https://x.test', tools: ['<i>'] }] }], others: [] });
+  const html = page([{ id: 'x', name: '<b>', icon: 'x', group: 'More', site: 'https://x.test', text: '"><script>', access: 'open', url: 'https://x.test', tools: ['<i>'] }]);
   assert.ok(!html.includes('"><script>') && !html.includes('<b>') && !html.includes('<i>'));
 });
 

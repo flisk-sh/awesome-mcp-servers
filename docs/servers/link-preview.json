@@ -1,0 +1,13 @@
+{
+  "name": "Link Preview Check",
+  "text": "Why a shared link looks broken in Slack, X or WhatsApp, and the tags that fix it.",
+  "site": "https://link-preview.flisk.si/",
+  "group": "Publish and get found",
+  "access": "open",
+  "url": "https://link-preview.flisk.si/mcp",
+  "tools": [
+    "check_link_preview"
+  ],
+  "readOnly": true,
+  "icon": "link-preview"
+}

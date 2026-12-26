@@ -1,0 +1,8 @@
+{
+  "name": "Figma",
+  "text": "Turn a design into code, and read its components and variables.",
+  "site": "https://github.com/figma/mcp-server-guide",
+  "group": "Official servers",
+  "access": "sign-in",
+  "url": "https://mcp.figma.com/mcp"
+}

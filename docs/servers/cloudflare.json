@@ -1,0 +1,8 @@
+{
+  "name": "Cloudflare",
+  "text": "The whole Cloudflare API.",
+  "site": "https://github.com/cloudflare/mcp",
+  "group": "Official servers",
+  "access": "sign-in",
+  "url": "https://mcp.cloudflare.com/mcp"
+}

@@ -1,0 +1,18 @@
+{
+  "name": "Fleet",
+  "text": "Linux computers for agents, on a provider account you own. A computer can cost money there, so stop it when done.",
+  "site": "https://fleet.flisk.si/",
+  "group": "Build and run",
+  "access": "key",
+  "url": "https://fleet.flisk.si/mcp",
+  "tools": [
+    "pod_create",
+    "pod_run",
+    "pod_write_file",
+    "pod_read_file",
+    "pod_list",
+    "pod_stop",
+    "provider_add"
+  ],
+  "icon": "fleet"
+}

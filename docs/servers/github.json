@@ -1,0 +1,8 @@
+{
+  "name": "GitHub",
+  "text": "Repositories, issues, pull requests and Actions.",
+  "site": "https://github.com/github/github-mcp-server",
+  "group": "Official servers",
+  "access": "sign-in",
+  "url": "https://api.githubcopilot.com/mcp/"
+}

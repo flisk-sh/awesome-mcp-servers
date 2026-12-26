@@ -1,10 +1,11 @@
-// servers.json is the list. README.md is made from it.
-//   node build.mjs           writes README.md
-//   node build.mjs --check   fails when README.md is not what servers.json gives (every pull request; no network)
-//   node build.mjs --live    asks every server if it answers, and the open Flisk ones if their tools are still these (once a month)
-import { readFileSync, writeFileSync } from 'node:fs';
+// docs/servers/ is the list. README.md is made from it.
+//   node build.mjs                writes README.md (a merge to main does this by itself)
+//   node build.mjs --check        fails when a file in docs/servers/ is not right
+//   node build.mjs --live [id..]  asks these servers, or all, if they answer, and the open ones if their tools are still the same
+import { writeFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { ACCESS, APPS } from './commands.mjs';
+import { ADD_URL, groupsOf, readServers } from './list.mjs';
 
 const RAW = 'https://raw.githubusercontent.com/flisk-sh/flisk-emoji/main/apps/small/';
 const html = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
@@ -38,10 +39,15 @@ function board(items) {
   return `<table>\n${rows.join('\n')}\n</table>`;
 }
 
-export function render({ flisk, others }) {
+const row = (s) => `| **[${s.name}](${s.site})** | ${html(s.text).replace(/\|/g, '\\|')} | ${ACCESS[s.access]} | \`${addCommand(s)}\` |`;
+
+export function render(servers) {
+  const groups = groupsOf(servers);
+  const flisk = groups.filter((g) => g.by === 'flisk');
+  const rest = groups.filter((g) => g.by !== 'flisk');
   const all = flisk.flatMap((g) => g.items);
   const easy = all.filter((s) => s.access === 'open' && s.url);
-  return `<!-- Made by build.mjs from servers.json. Change servers.json, then run: node build.mjs -->
+  return `<!-- Made by build.mjs from docs/servers/. Do not change it here: see CONTRIBUTING.md -->
 <div align="center">
 
 <img src="${RAW}flisk-mcp.svg" width="88" height="88" alt="">
@@ -50,11 +56,11 @@ export function render({ flisk, others }) {
 
 **Tools for your AI agent. Paste one line and ask.**
 
-${all.length} servers by [Flisk](https://flisk.si), ${easy.length} of them free without an account. Then ${others.length} official ones worth having.
+${all.length} servers by [Flisk](https://flisk.si), ${easy.length} of them free without an account. Then ${rest.map((g) => `${g.items.length} ${g.by}`).join(' and ')} ones.
 
-**[mcps.flisk.si](https://mcps.flisk.si/)**: search the list and copy the line for your app.
+**[mcps.flisk.si](https://mcps.flisk.si/)**: search the list and copy the line for your app · **[Add a server](${ADD_URL})**
 
-${flisk.map((g) => `[${g.title}](#${anchor(g.title)})`).join(' · ')} · [Official servers](#official-servers) · [Other apps](#other-apps)
+${groups.map((g) => `[${g.title}](#${anchor(g.title)})`).join(' · ')} · [Other apps](#other-apps)
 
 </div>
 
@@ -83,13 +89,13 @@ ${easy.map(addCommand).join('\n')}
 
 ${flisk.map((g) => `## ${g.title}\n\n${board(g.items)}\n\n**Claude Code:** copy the line you need.\n\n\`\`\`sh\n${g.items.map(addCommand).join('\n')}\n\`\`\``).join('\n\n')}
 
-## Official servers
+${rest.map((g) => `## ${g.title}
 
-Made and run by the companies themselves, not by Flisk. A server with **Sign in** opens your browser the first time.
+${g.about}
 
 | Server | What your agent can use | Access | Add to Claude Code |
 | --- | --- | --- | --- |
-${others.map((s) => `| **[${s.name}](${s.site})** | ${s.text} | ${ACCESS[s.access]} | \`${addCommand(s)}\` |`).join('\n')}
+${g.items.map(row).join('\n')}`).join('\n\n')}
 
 ## Other apps
 
@@ -100,13 +106,13 @@ ${others.map((s) => `| **[${s.name}](${s.site})** | ${s.text} | ${ACCESS[s.acces
 | **Gemini CLI** | \`gemini mcp add --transport http citable https://citable.flisk.si/mcp\` |
 | **Cursor, VS Code** | The links on each card |
 
-## Before you add a server
+## Before you use a server
 
 A server can see what your agent sends to it, and its answers can steer the agent. Add only servers you trust, and read what a tool wants to do before you allow it. **Read-only** here means that the server marks all its tools as read-only.
 
-## Add yours
+## Add a server
 
-The list is short on purpose: Flisk's own servers, and official servers that very many people use. [CONTRIBUTING.md](CONTRIBUTING.md) says how to suggest one. For the big list of everything, see [punkpeye/awesome-mcp-servers](https://github.com/punkpeye/awesome-mcp-servers).
+One small file, in your browser, and nothing to install: **[add a server](${ADD_URL})**. After it is merged, the server is here and on [mcps.flisk.si](https://mcps.flisk.si/). [CONTRIBUTING.md](CONTRIBUTING.md) explains each field and what we accept.
 
 [MIT](LICENSE)
 `;
@@ -140,16 +146,19 @@ export async function problemOf(s, ask = rpc) {
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
-  const list = JSON.parse(readFileSync(new URL('servers.json', import.meta.url), 'utf8'));
-  const readme = new URL('README.md', import.meta.url);
-  const mode = process.argv[2];
-  if (mode === '--live') {
-    const servers = [...list.flisk.flatMap((g) => g.items), ...list.others];
-    const bad = (await Promise.all(servers.map(async (s) => [s.name, await problemOf(s)]))).filter(([, why]) => why);
-    for (const [name, why] of bad) console.error(`${name}: ${why}`);
-    console.log(`${servers.length - bad.length} of ${servers.length} are fine`);
-    process.exitCode = bad.length ? 1 : 0;
-  } else if (mode === '--check') {
-    if (readFileSync(readme, 'utf8') !== render(list)) { console.error('README.md is not made from servers.json. Run: node build.mjs'); process.exitCode = 1; }
-  } else writeFileSync(readme, render(list));
+  const [mode, ...ids] = process.argv.slice(2);
+  try {
+    const servers = readServers();
+    if (mode === '--live') {
+      const asked = ids.length ? servers.filter((s) => ids.includes(s.id)) : servers;
+      const bad = (await Promise.all(asked.map(async (s) => [s.name, await problemOf(s)]))).filter(([, why]) => why);
+      for (const [name, why] of bad) console.error(`${name}: ${why}`);
+      console.log(`${asked.length - bad.length} of ${asked.length} are fine`);
+      process.exitCode = bad.length ? 1 : 0;
+    } else if (mode === '--check') console.log(`${servers.length} servers are written correctly`);
+    else writeFileSync(new URL('README.md', import.meta.url), render(servers));
+  } catch (e) {
+    console.error(e.message);
+    process.exitCode = 1;
+  }
 }

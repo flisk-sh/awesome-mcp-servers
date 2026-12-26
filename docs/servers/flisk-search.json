@@ -1,0 +1,16 @@
+{
+  "name": "Flisk Search",
+  "text": "Search the web and the map in one place.",
+  "site": "https://search.flisk.si/",
+  "group": "Look things up",
+  "access": "open",
+  "url": "https://search.flisk.si/mcp",
+  "tools": [
+    "search_web",
+    "search_places",
+    "reverse_geocode",
+    "place_details"
+  ],
+  "readOnly": true,
+  "icon": "search"
+}

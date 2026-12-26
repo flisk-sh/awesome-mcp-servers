@@ -1,0 +1,13 @@
+{
+  "name": "Get My Site Found by AI",
+  "text": "Can AI search find, read and cite your site? A score, and a fix for each problem.",
+  "site": "https://citable.flisk.si/",
+  "group": "Publish and get found",
+  "access": "open",
+  "url": "https://citable.flisk.si/mcp",
+  "tools": [
+    "check_site"
+  ],
+  "readOnly": true,
+  "icon": "citable"
+}

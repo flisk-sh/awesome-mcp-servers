@@ -1,15 +1,15 @@
-// Makes the website mcps.flisk.si in dist/ from servers.json: bun site.mjs
+// Makes the website mcps.flisk.si in dist/ from docs/servers/: bun site.mjs
 // Static files only. Cloudflare serves them without a Worker, so a visit costs no Worker request.
-import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { ACCESS, APPS } from './commands.mjs';
+import { ADD_URL, groupsOf, readServers } from './list.mjs';
 
 const ICONS = 'https://raw.githubusercontent.com/flisk-sh/flisk-emoji/main/apps/';
 const REPO = 'https://github.com/flisk-sh/awesome-mcp-servers';
 const TITLE = 'MCP servers for your AI agent: Flisk MCPs';
 const ABOUT = (n) => `${n} MCP servers for Claude, Cursor, VS Code, Codex and Gemini CLI. Choose one, copy one line, and ask. Most need no account.`;
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-const allOf = (list) => [...list.flisk.flatMap((g) => g.items), ...list.others];
 
 function card(s, maker) {
   const data = { id: s.id, url: s.url, access: s.access, command: s.command };
@@ -24,9 +24,8 @@ ${s.tools ? `<details><summary>${s.tools.length} ${s.tools.length === 1 ? 'tool'
 </li>`;
 }
 
-export function page(list) {
-  const all = allOf(list);
-  const groups = [...list.flisk.map((g) => ({ ...g, maker: 'flisk' })), { title: 'Official servers', about: 'Made and run by the companies themselves, not by Flisk.', items: list.others, maker: 'official' }];
+export function page(all) {
+  const groups = groupsOf(all);
   const facts = { '@context': 'https://schema.org', '@type': 'ItemList', name: 'MCP servers', numberOfItems: all.length, itemListElement: all.map((s, i) => ({ '@type': 'ListItem', position: i + 1, name: s.name, url: `https://mcps.flisk.si/#${s.id}` })) };
   return `<!doctype html>
 <html lang="en">
@@ -67,21 +66,26 @@ export function page(list) {
 <label class="hidden" for="q">Search the servers</label>
 <input id="q" type="search" placeholder="Search: website, email, Figma" autocomplete="off">
 <fieldset><legend>Your app</legend><div class="pills">${Object.entries(APPS).map(([id, a], i) => `<label><input type="radio" name="app" value="${id}"${i ? '' : ' checked'}><span>${a.name}</span></label>`).join('')}</div></fieldset>
-<fieldset><legend>Show</legend><div class="pills">${[['all', 'All'], ['free', 'No account'], ['flisk', 'By Flisk'], ['official', 'Official']].map(([id, name], i) => `<label><input type="radio" name="show" value="${id}"${i ? '' : ' checked'}><span>${name}</span></label>`).join('')}</div></fieldset>
+<fieldset><legend>Show</legend><div class="pills">${[['all', 'All'], ['free', 'No account'], ...[['flisk', 'By Flisk'], ['official', 'Official'], ['community', 'Community']].filter(([by]) => groups.some((g) => g.by === by))].map(([id, name], i) => `<label><input type="radio" name="show" value="${id}"${i ? '' : ' checked'}><span>${name}</span></label>`).join('')}</div></fieldset>
 <p id="note" class="note" hidden></p>
 <p id="count" class="note" role="status"></p>
 </form>
 ${groups.map((g) => `<section>
 <h2>${esc(g.title)}</h2>${g.about ? `\n<p class="note">${esc(g.about)}</p>` : ''}
 <ul class="cards">
-${g.items.map((s) => card(s, g.maker)).join('\n')}
+${g.items.map((s) => card(s, g.by)).join('\n')}
 </ul>
 </section>`).join('\n')}
 <p id="none" hidden>No server matches that. <button type="button" id="clear">Show all</button></p>
+<section class="more" id="add">
+<h2>Add your server</h2>
+<p>Fill in one small file on GitHub. There is nothing to install. After we merge it, your server is on this page and in the list on GitHub.</p>
+<p><a class="go" href="${esc(ADD_URL)}">Add a server</a> <a href="${REPO}/blob/main/CONTRIBUTING.md">What we accept, and each field</a></p>
+</section>
 <section class="more">
-<h2>Before you add a server</h2>
+<h2>Before you use a server</h2>
 <p>A server can see what your agent sends to it, and its answers can steer the agent. Add only servers you trust, and read what a tool wants to do before you allow it. Read-only means that the server marks all its tools as read-only.</p>
-<p>The list is on <a href="${REPO}">GitHub</a>, and you can <a href="${REPO}/blob/main/CONTRIBUTING.md">suggest a server</a>. The same list for a program: <a href="/servers.json">servers.json</a>.</p>
+<p>The list is on <a href="${REPO}">GitHub</a>. The same list for a program: <a href="/servers.json">servers.json</a>.</p>
 <p>The typeface, Flisk Sans, loads from GitHub (raw.githubusercontent.com), which receives your IP address.</p>
 </section>
 </main>
@@ -107,19 +111,20 @@ const notFound = `<!doctype html>
 </html>
 `;
 
-export const llms = (list) => `# Flisk MCPs
+export const llms = (all) => `# Flisk MCPs
 
-> ${ABOUT(allOf(list).length)}
+> ${ABOUT(all.length)}
 
 An MCP server gives an AI agent tools. "No account" servers answer at once. The whole list as JSON: https://mcps.flisk.si/servers.json
 
-${[...list.flisk, { title: 'Official servers, made and run by the companies themselves', items: list.others }].map((g) => `## ${g.title}
+${groupsOf(all).map((g) => `## ${g.title}
 
 ${g.items.map((s) => `- [${s.name}](${s.site}): ${s.text} ${ACCESS[s.access]}. Add to Claude Code: \`${APPS.claude.add(s).copy}\``).join('\n')}`).join('\n\n')}
 
 ## Links
 
 - Source: ${REPO}
+- Add a server: one file in docs/servers/, see ${REPO}/blob/main/CONTRIBUTING.md
 - All Flisk products: https://flisk.si
 `;
 
@@ -131,18 +136,18 @@ async function icon(path) {
 
 if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
   const here = (p) => new URL(p, import.meta.url);
-  const list = JSON.parse(readFileSync(here('servers.json'), 'utf8'));
+  const servers = readServers();
   rmSync(here('dist'), { recursive: true, force: true });
   mkdirSync(here('dist/icons'), { recursive: true });
   cpSync(here('docs/site'), here('dist'), { recursive: true });
   cpSync(here('commands.mjs'), here('dist/commands.js'));
   const write = (name, body) => writeFileSync(here(`dist/${name}`), body);
-  write('index.html', page(list));
+  write('index.html', page(servers));
   write('404.html', notFound);
-  write('llms.txt', llms(list));
-  write('servers.json', JSON.stringify(list, null, 1));
+  write('llms.txt', llms(servers));
+  write('servers.json', JSON.stringify({ servers }, null, 1));
   // The icons have one source, flisk-emoji, so they are fetched for each build and not kept here.
-  const names = [...new Set(list.flisk.flatMap((g) => g.items.map((s) => s.icon)))];
+  const names = [...new Set(servers.flatMap((s) => s.icon ?? []))];
   await Promise.all([icon('flisk-mcp.svg').then((b) => write('icon.svg', b)), ...names.map(async (n) => write(`icons/${n}.svg`, await icon(`small/${n}.svg`)))]);
-  console.log(`dist/: ${allOf(list).length} servers, ${names.length} icons`);
+  console.log(`dist/: ${servers.length} servers, ${names.length} icons`);
 }

@@ -1,0 +1,14 @@
+{
+  "name": "Still Supported",
+  "text": "Finds runtimes and base images that are past their end of support.",
+  "site": "https://eol-check.flisk.si/",
+  "group": "Check your code",
+  "access": "open",
+  "url": "https://eol-check.flisk.si/mcp",
+  "tools": [
+    "check_eol",
+    "eol_dates"
+  ],
+  "readOnly": true,
+  "icon": "eol-check"
+}

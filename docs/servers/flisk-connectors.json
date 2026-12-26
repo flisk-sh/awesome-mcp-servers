@@ -1,0 +1,15 @@
+{
+  "name": "Flisk Connectors",
+  "text": "Use the services you connected to your Flisk Account.",
+  "site": "https://connectors.flisk.si/",
+  "group": "More",
+  "access": "sign-in",
+  "url": "https://connectors.flisk.si/mcp",
+  "tools": [
+    "list_connections",
+    "describe",
+    "call",
+    "request_status"
+  ],
+  "icon": "connectors"
+}

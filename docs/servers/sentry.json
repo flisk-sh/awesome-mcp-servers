@@ -1,0 +1,8 @@
+{
+  "name": "Sentry",
+  "text": "Errors and slow requests in your apps.",
+  "site": "https://github.com/getsentry/toolkit",
+  "group": "Official servers",
+  "access": "sign-in",
+  "url": "https://mcp.sentry.dev/mcp"
+}

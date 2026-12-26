@@ -1,0 +1,13 @@
+{
+  "name": "Real Package",
+  "text": "Does this npm or PyPI package exist, and is it looked after? Ask before you install it.",
+  "site": "https://real-package.flisk.si/",
+  "group": "Check your code",
+  "access": "open",
+  "url": "https://real-package.flisk.si/mcp",
+  "tools": [
+    "check_packages"
+  ],
+  "readOnly": true,
+  "icon": "real-package"
+}

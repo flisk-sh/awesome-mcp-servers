@@ -1,0 +1,13 @@
+{
+  "name": "Personal Demos",
+  "text": "Makes a Flisk demo for a person, from what they build.",
+  "site": "https://demo.flisk.si/",
+  "group": "More",
+  "access": "open",
+  "url": "https://demo.flisk.si/mcp",
+  "tools": [
+    "make_demo",
+    "get_unfollowers"
+  ],
+  "icon": "personal-demos"
+}

@@ -1,0 +1,13 @@
+{
+  "name": "Actions Pin Check",
+  "text": "Finds GitHub Actions that are not pinned, and gives the commit to pin.",
+  "site": "https://pin-check.flisk.si/",
+  "group": "Check your code",
+  "access": "open",
+  "url": "https://pin-check.flisk.si/mcp",
+  "tools": [
+    "check_actions"
+  ],
+  "readOnly": true,
+  "icon": "pin-check"
+}

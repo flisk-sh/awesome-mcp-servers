@@ -1,0 +1,11 @@
+{
+  "name": "Playwright",
+  "text": "Drive a browser and test a website. By Microsoft.",
+  "site": "https://github.com/microsoft/playwright-mcp",
+  "group": "Official servers",
+  "access": "local",
+  "command": [
+    "npx",
+    "@playwright/mcp@latest"
+  ]
+}

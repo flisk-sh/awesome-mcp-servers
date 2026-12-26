@@ -1,26 +1,46 @@
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { addCommand, installLinks, problemOf, render } from './build.mjs';
+import { ADD_URL, problemsOf, readServers } from './list.mjs';
 
-const list = JSON.parse(readFileSync(new URL('servers.json', import.meta.url), 'utf8'));
-const all = [...list.flisk.flatMap((g) => g.items), ...list.others];
+const servers = readServers();
+const good = { name: 'My Server', text: 'Does one thing.', site: 'https://github.com/me/my-server', group: 'Community servers', access: 'open', url: 'https://my-server.example.com/mcp' };
 
-test('every server has a name of its own, a way to add it and a known access', () => {
-  assert.equal(new Set(all.map((s) => s.id)).size, all.length);
-  for (const s of all) {
-    assert.match(s.id, /^[a-z0-9-]+$/);
-    assert.ok(Boolean(s.url) !== Boolean(s.command), `${s.id}: an address or a command`);
-    assert.match(s.url ?? s.site, /^https:\/\//);
-    assert.ok(['open', 'sign-in', 'key', 'local'].includes(s.access), s.id);
-  }
+test('the example behind "Add a server" is right as it is', () => {
+  const q = new URL(ADD_URL).searchParams;
+  assert.equal(q.get('filename'), 'docs/servers/my-server.json');
+  assert.deepEqual(problemsOf('my-server', JSON.parse(q.get('value'))), []);
 });
 
-test('Flisk comes first, and the official servers are in the order of the alphabet', () => {
-  const text = render(list);
+test('a mistake in a file is named', () => {
+  const says = (change, words, id = 'my-server') => assert.match(problemsOf(id, { ...good, ...change }).join('\n'), words);
+  assert.deepEqual(problemsOf('my-server', good), []);
+  says({}, /name of the file/, 'My Server');
+  says({ group: 'Mine' }, /"group": one of Build and run/);
+  says({ access: 'free' }, /"access": one of open/);
+  says({ access: 'toString' }, /"access": one of open/);
+  says({ colour: 'red' }, /"colour" is not a field/);
+  says({ command: ['npx', 'x'] }, /not both/);
+  says({ url: undefined }, /not both/);
+  says({ text: 'No full stop' }, /"text"/);
+  says({ icon: 'citable' }, /"icon": only for a Flisk server/);
+});
+
+test('nothing from a file can start a second command in a terminal', () => {
+  for (const url of ['https://x.example.com/mcp;rm', 'https://x.example.com/$(id)', 'https://x.example.com/`id`', 'https://x.example.com/a b', 'http://x.example.com/', 'https://x.example.com/\nid']) assert.notDeepEqual(problemsOf('x', { ...good, url }), [], url);
+  for (const command of [['npx', 'a; id'], ['npx', '$(id)'], ['npx', '`id`'], ['npx', 'a&&b'], ['npx', '$HOME/x'], ['npx', 'a|b'], ['npx', 'a\nid'], ['sh', '-c'], ['curl', 'x']]) assert.notDeepEqual(problemsOf('x', { ...good, url: undefined, access: 'local', command }), [], command.join(' '));
+});
+
+test('Flisk comes first, and every server is in the README', () => {
+  const text = render(servers);
   assert.ok(text.indexOf('## Build and run') < text.indexOf('## Official servers'));
-  const names = list.others.map((s) => s.name);
-  assert.deepEqual(names, [...names].sort((a, b) => a.localeCompare(b)));
+  for (const s of servers) assert.ok(text.includes(addCommand(s)), s.id);
+});
+
+test('a community server appears by its file alone', () => {
+  assert.ok(!render(servers).includes('## Community servers'));
+  const text = render([...servers, { id: 'my-server', ...good, text: 'A | B <img>.' }]);
+  assert.ok(text.includes('## Community servers') && text.includes('A \\| B &lt;img>.'));
 });
 
 test('a key is a placeholder in the command, and there is no one-click link for it', () => {

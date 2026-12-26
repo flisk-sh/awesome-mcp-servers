@@ -1,0 +1,8 @@
+{
+  "name": "Notion",
+  "text": "Pages and databases.",
+  "site": "https://github.com/makenotion/notion-mcp-server",
+  "group": "Official servers",
+  "access": "sign-in",
+  "url": "https://mcp.notion.com/mcp"
+}

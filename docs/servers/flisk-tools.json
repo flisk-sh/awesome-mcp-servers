@@ -1,0 +1,14 @@
+{
+  "name": "Flisk Tools",
+  "text": "Search a store of tools that run on your own GitHub.",
+  "site": "https://tools.flisk.si/",
+  "group": "More",
+  "access": "open",
+  "url": "https://tools.flisk.si/mcp",
+  "tools": [
+    "search_store",
+    "get_listing"
+  ],
+  "readOnly": true,
+  "icon": "flisk-tools"
+}
