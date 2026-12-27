@@ -85,3 +85,12 @@ test('a card cannot carry HTML, and its Markdown points to the server', () => {
   assert.equal(cardMarkdown(s), '[![A <b> c MCP server](https://mcps.flisk.si/card/x.svg)](https://mcps.flisk.si/#x)');
   assert.deepEqual(linesOf('one two', 100, 200), ['one', 'two']);
 });
+
+test('a row shows its numbers and carries what the page ranks by', () => {
+  const s = { id: 'x', name: 'X', group: 'More', site: 'https://x.test', text: 'Does one thing.', access: 'open', url: 'https://x.test/mcp' };
+  const html = page([s], { x: { downloads: 31_578, stars: 60, weeks: [0, 2, 3], security: 8.6 } });
+  assert.ok(html.includes('data-downloads="31578" data-stars="60" data-commits="5"'));
+  assert.ok(html.includes('<strong>31.6k</strong> <small>npm a month</small>'));
+  assert.ok(html.includes('★ 60') && html.includes('Security 8.6') && html.includes('<svg class="spark"'));
+  assert.ok(page([s]).includes('data-downloads="0" data-stars="0" data-commits="0"'));
+});
