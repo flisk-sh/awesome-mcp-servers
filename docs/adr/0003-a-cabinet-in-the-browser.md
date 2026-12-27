@@ -12,13 +12,13 @@ There is a second kind of thing that belongs in a cabinet: which agents signed i
 
 ## Options
 
-ICE is impact, confidence and ease, each from 1 to 10, multiplied.
+ICE is impact, confidence and ease, each from 1 to 10, multiplied. Nobody has used any of them yet, so no confidence is above 6.
 
 | Option | Impact | Confidence | Ease | ICE |
 |---|---|---|---|---|
-| **A. The servers you keep stay in the browser here. What is private is shown in Platform, where people are signed in already.** | 8 | 8 | 7 | **448** |
+| **A. The servers you keep stay in the browser here. What is private is shown in Platform, where people are signed in already.** | 8 | 6 | 7 | **336** |
 | B. This site gets a Worker, a sign-in and a database, and shows both | 9 | 6 | 3 | 162 |
-| C. The new look, and links to Flisk Account | 3 | 9 | 9 | 243 |
+| C. The new look, and links to Flisk Account | 3 | 6 | 9 | 162 |
 
 ## Decision
 
