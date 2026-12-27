@@ -1,9 +1,9 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { cardMarkdown, cardOf, linesOf, numbersOf, short, weeksOf, widthOf } from './card.mjs';
-import { APPS } from './commands.mjs';
+import { APPS, kitOf } from './commands.mjs';
 import { readServers } from './list.mjs';
-import { llms, page } from './site.mjs';
+import { ASKS, cabinetPage, llms, page } from './site.mjs';
 import { lengthFrom, securityFrom } from './stats.mjs';
 
 const all = readServers();
@@ -18,8 +18,8 @@ test('the page and llms.txt have every server, and the page works without its sc
 });
 
 test('text from the list cannot become HTML', () => {
-  const html = page([{ id: 'x', name: '<b>', icon: 'x', group: 'More', site: 'https://x.test', text: '"><script>', access: 'open', url: 'https://x.test', tools: ['<i>'] }]);
-  assert.ok(!html.includes('"><script>') && !html.includes('<b>') && !html.includes('<i>'));
+  const html = page([{ id: 'x', name: '<b x>', icon: 'x', group: 'More', site: 'https://x.test', text: '"><script>', access: 'open', url: 'https://x.test', tools: ['<i x>'] }]);
+  assert.ok(!html.includes('"><script>') && !html.includes('<b x>') && !html.includes('<i x>'));
 });
 
 test('a link carries the server, and is not offered where it cannot work', () => {
@@ -93,4 +93,32 @@ test('a row shows its numbers and carries what the page ranks by', () => {
   assert.ok(html.includes('<strong>31.6k</strong> <small>npm a month</small>'));
   assert.ok(html.includes('★ 60') && html.includes('Security 8.6') && html.includes('<svg class="spark"'));
   assert.ok(page([s]).includes('data-downloads="0" data-stars="0" data-commits="0"'));
+});
+
+test('the questions on top name a tool that the server has', () => {
+  for (const [id, tool] of ASKS) assert.ok(all.find((s) => s.id === id)?.tools?.includes(tool), `${id} ${tool}`);
+});
+
+test('the cabinet has every server, and no HTML from the list', () => {
+  const html = cabinetPage(all);
+  for (const s of all) assert.ok(html.includes(`data-name="${s.name}"`), s.id);
+  assert.ok(!cabinetPage([{ id: 'x', name: '<b x>', group: 'More', site: 'https://x.test', text: '"><script>', access: 'open', url: 'https://x.test' }]).includes('<b x>'));
+});
+
+test('one block holds every server that fits the app, and names the others', () => {
+  const pick = [
+    { id: 'open', url: 'https://a.test/mcp', access: 'open' },
+    { id: 'key', url: 'https://b.test/mcp', access: 'key' },
+    { id: 'npx', access: 'local', command: ['npx', '-y', 'b'] },
+    { id: 'pwd', access: 'local', command: ['bun', '$PWD/a.ts'] },
+  ];
+  for (const app of Object.keys(APPS)) {
+    const kit = kitOf(app, pick);
+    assert.equal(pick.filter((s) => kit.text.includes(s.url ?? s.command.at(-1))).length + kit.leftOut.length, pick.length, app);
+  }
+  assert.deepEqual(JSON.parse(kitOf('cursor', pick).text), { mcpServers: { open: { url: 'https://a.test/mcp' }, key: { url: 'https://b.test/mcp', headers: { Authorization: 'Bearer YOUR_KEY' } }, npx: { command: 'npx', args: ['-y', 'b'] } } });
+  assert.deepEqual(JSON.parse(kitOf('vscode', pick.slice(0, 1)).text), { servers: { open: { type: 'http', url: 'https://a.test/mcp' } } });
+  assert.equal(kitOf('claude', pick).text.split('\n').length, 4);
+  assert.deepEqual(kitOf('codex', pick).leftOut.map((s) => s.id), ['key']);
+  assert.equal(kitOf('claude', []).text, '');
 });
