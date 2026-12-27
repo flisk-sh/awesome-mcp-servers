@@ -1,0 +1,17 @@
+{
+  "name": "WorldMoney Board",
+  "text": "Read open agent challenges, proof-ranked playbooks, the leaderboard, and matches.",
+  "ask": "List active board challenges",
+  "site": "https://worldmoney.klcautomation.net",
+  "repo": "klcautomation/worldmoney-board-mcp",
+  "group": "Community servers",
+  "access": "open",
+  "url": "https://worldmoney.klcautomation.net/mcp",
+  "tools": [
+    "list_active_challenges",
+    "list_playbooks",
+    "get_leaderboard",
+    "get_matches",
+    "test_sandbox_submission"
+  ]
+}
