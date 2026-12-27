@@ -3,7 +3,7 @@
 import { execFileSync } from 'node:child_process';
 import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
-import { cardMarkdown, cardOf } from './card.mjs';
+import { cardMarkdown, cardOf, short, weeksOf } from './card.mjs';
 import { ACCESS, APPS } from './commands.mjs';
 import { ADD_URL, GROUPS, groupsOf, readServers } from './list.mjs';
 
@@ -15,22 +15,55 @@ const TITLE = 'MCP servers for your AI agent: Flisk MCPs';
 const ABOUT = (n) => `${n} MCP servers for Claude, Cursor, VS Code, Codex and Gemini CLI. Choose one, copy one line, and ask. Most need no account.`;
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
-function card(s, maker) {
+const MAKER = { flisk: 'By Flisk', official: 'Official', community: 'Community' };
+
+/** The commits of each week as small bars, like the trend line on ranker.flisk.si. */
+function spark(weeks) {
+  const shown = weeksOf(weeks);
+  if (!shown) return '<span class="spark"></span>';
+  const most = Math.max(...shown);
+  const step = 120 / shown.length;
+  return `<svg class="spark" viewBox="0 0 120 36" width="120" height="36" role="img" aria-label="Commits of the last ${shown.length} weeks">${shown.map((n, i) => {
+    const tall = n ? Math.max(3, Math.round(34 * n / most)) : 1;
+    return `<rect x="${(i * step).toFixed(1)}" y="${36 - tall}" width="${(step * 0.7).toFixed(1)}" height="${tall}"/>`;
+  }).join('')}</svg>`;
+}
+
+/** The one large number of a row: the best sign of use that we have for this server. */
+function figureOf(s, n = {}) {
+  if (n.downloads >= 1000) return [short(n.downloads), 'npm a month'];
+  if (n.stars >= 50) return [short(n.stars), 'stars'];
+  if (n.ms) return [`${n.ms} ms`, 'to answer'];
+  if (n.commits >= 20) return [short(n.commits), 'commits'];
+  return s.tools ? [String(s.tools.length), s.tools.length === 1 ? 'tool' : 'tools'] : ['', ''];
+}
+
+function card(s, maker, n = {}) {
   const data = { id: s.id, url: s.url, access: s.access, command: s.command };
   const picture = s.icon ? `<img src="/icons/${s.icon}.svg" width="40" height="40" alt="" loading="lazy">` : `<span class="letter" aria-hidden="true">${esc(s.name[0])}</span>`;
   const search = [s.name, s.text, s.ask, s.id, maker, ...(s.tools ?? [])].join(' ').toLowerCase();
-  return `<li class="card" id="${s.id}" data-server="${esc(JSON.stringify(data))}" data-maker="${maker}" data-access="${s.access}" data-search="${esc(search)}">
-<div class="top">${picture}<h3><a href="${s.site}">${esc(s.name)}</a></h3></div>
+  const [big, label] = figureOf(s, n);
+  const chips = [
+    ACCESS[s.access], s.readOnly && 'Read-only', n.licence, n.stars >= 50 && `★ ${short(n.stars)}`, n.contributors >= 3 && `${n.contributors} contributors`,
+  ].filter(Boolean).map((c) => `<span>${esc(c)}</span>`).join('') + (n.security === undefined ? '' : `<span class="safe">Security ${n.security.toFixed(1)}</span>`);
+  return `<li class="card" id="${s.id}" data-server="${esc(JSON.stringify(data))}" data-maker="${maker}" data-access="${s.access}" data-search="${esc(search)}" data-downloads="${n.downloads ?? 0}" data-stars="${n.stars ?? 0}" data-commits="${(n.weeks ?? []).reduce((a, b) => a + b, 0)}">
+<span class="tile">${picture}</span>
+<div class="about"><h3><a href="${s.site}">${esc(s.name)}</a> <span class="maker">${MAKER[maker]}</span></h3>
 <p>${esc(s.text)}</p>${s.ask ? `\n<p class="ask">“${esc(s.ask)}”</p>` : ''}
-<p class="facts"><span>${ACCESS[s.access]}</span>${s.readOnly ? '<span>Read-only</span>' : ''}</p>
-${s.tools ? `<details><summary>${s.tools.length} ${s.tools.length === 1 ? 'tool' : 'tools'}</summary><p class="tools">${s.tools.map((t) => `<code>${esc(t)}</code>`).join(' ')}</p></details>` : ''}
-<details class="picture"><summary>Card for a README</summary><img src="/card/${s.id}.svg" width="380" height="200" alt="The card of ${esc(s.name)}" loading="lazy"><div class="copy"><code tabindex="0">${esc(cardMarkdown(s))}</code></div></details>
-<div class="add"><code tabindex="0">${esc(APPS.claude.add(s).copy)}</code></div>
+<p class="facts">${chips}</p></div>
+${spark(n.weeks)}
+<p class="figure">${big ? `<strong>${esc(big)}</strong> <small>${label}</small>` : ''}</p>
+<div class="foot"><div class="add"><code tabindex="0">${esc(APPS.claude.add(s).copy)}</code></div>
+<details class="picture"><summary>${s.tools ? `${s.tools.length} ${s.tools.length === 1 ? 'tool' : 'tools'} and card` : 'Card for a README'}</summary>${s.tools ? `<p class="tools">${s.tools.map((x) => `<code>${esc(x)}</code>`).join(' ')}</p>` : ''}<img src="/card/${s.id}.svg" width="380" height="200" alt="The card of ${esc(s.name)}" loading="lazy"><div class="copy"><code tabindex="0">${esc(cardMarkdown(s))}</code></div></details></div>
 </li>`;
 }
 
-export function page(all) {
+const pills = (name, choices) => `<div class="pills">${choices.map(([id, text], i) => `<label><input type="radio" name="${name}" value="${id}"${i ? '' : ' checked'}><span>${text}</span></label>`).join('')}</div>`;
+
+export function page(all, stats = {}) {
   const groups = groupsOf(all);
+  const tiles = groups.filter((g) => g.by === 'flisk').flatMap((g) => g.items).filter((s) => s.icon).slice(0, 9);
+  const numbers = [[all.length, 'Servers listed'], [all.filter((s) => s.access === 'open').length, 'Need no account'], [all.filter((s) => GROUPS.find((g) => g.title === s.group).by === 'flisk').length, 'Made by Flisk']];
   const facts = { '@context': 'https://schema.org', '@type': 'ItemList', name: 'MCP servers', numberOfItems: all.length, itemListElement: all.map((s, i) => ({ '@type': 'ListItem', position: i + 1, name: s.name, url: `https://mcps.flisk.si/#${s.id}` })) };
   return `<!doctype html>
 <html lang="en">
@@ -40,8 +73,8 @@ export function page(all) {
 <title>${TITLE}</title>
 <meta name="description" content="${ABOUT(all.length)}">
 <link rel="canonical" href="https://mcps.flisk.si/">
-<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f4faf6">
-<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#090a0b">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#fff7e3">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#000000">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Flisk MCPs">
 <meta property="og:title" content="Give your AI agent new tools">
@@ -64,22 +97,32 @@ export function page(all) {
 <a class="skip" href="#main">Skip to content</a>
 <main id="main">
 <header class="hero">
-<h1>Give your AI agent new tools</h1>
-<p>${all.length} MCP servers. Choose one, copy one line, and ask.</p>
+<div class="pitch">
+<p class="eyebrow">Flisk MCPs</p>
+<h1>Give your agent new tools. One line each.</h1>
+<p class="lede">${all.length} MCP servers. Choose one, copy one line, and ask.</p>
+<p class="actions"><a class="go" href="#board">Browse servers</a> <a class="plain" href="#add">Add yours, free</a></p>
+</div>
+<ul class="tiles" aria-hidden="true">${tiles.map((s) => `<li><img src="/icons/${s.icon}.svg" width="48" height="48" alt=""></li>`).join('')}</ul>
 </header>
-<form class="find" role="search">
+<dl class="numbers">${numbers.map(([n, what]) => `<div><dt>${what}</dt><dd>${n}</dd></div>`).join('')}</dl>
+<form class="find" role="search" id="board">
 <label class="hidden" for="q">Search the servers</label>
 <input id="q" type="search" placeholder="Search: website, email, Figma" autocomplete="off">
-<fieldset><legend>Your app</legend><div class="pills">${Object.entries(APPS).map(([id, a], i) => `<label><input type="radio" name="app" value="${id}"${i ? '' : ' checked'}><span>${a.name}</span></label>`).join('')}</div></fieldset>
-<fieldset><legend>Show</legend><div class="pills">${[['all', 'All'], ['free', 'No account'], ...[['flisk', 'By Flisk'], ['official', 'Official'], ['community', 'Community']].filter(([by]) => groups.some((g) => g.by === by))].map(([id, name], i) => `<label><input type="radio" name="show" value="${id}"${i ? '' : ' checked'}><span>${name}</span></label>`).join('')}</div></fieldset>
+<div class="bar">
+<fieldset><legend>Rank by</legend>${pills('sort', [['flisk', 'Flisk first'], ['downloads', 'Downloads'], ['stars', 'Stars'], ['commits', 'Active']])}</fieldset>
+<fieldset><legend>Show</legend>${pills('show', [['all', 'All'], ['free', 'No account'], ...[['flisk', 'By Flisk'], ['official', 'Official'], ['community', 'Community']].filter(([by]) => groups.some((g) => g.by === by))])}</fieldset>
+<fieldset><legend>Your app</legend>${pills('app', Object.entries(APPS).map(([id, a]) => [id, a.name]))}</fieldset>
+</div>
 <p id="note" class="note" hidden></p>
 <p id="count" class="note" role="status"></p>
 </form>
-${groups.map((g) => `<section>
+<section id="ranked" hidden><h2 class="hidden">Ranked servers</h2><ol class="cards"></ol></section>
+${groups.map((g) => `<section class="group">
 <h2>${esc(g.title)}</h2>${g.about ? `\n<p class="note">${esc(g.about)}</p>` : ''}
-<ul class="cards">
-${g.items.map((s) => card(s, g.by)).join('\n')}
-</ul>
+<ol class="cards">
+${g.items.map((s) => card(s, g.by, stats[s.id])).join('\n')}
+</ol>
 </section>`).join('\n')}
 <p id="none" hidden>No server matches that. <button type="button" id="clear">Show all</button></p>
 <section class="more" id="add">
@@ -160,8 +203,7 @@ if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
   cpSync(here('docs/site'), here('dist'), { recursive: true });
   cpSync(here('commands.mjs'), here('dist/commands.js'));
   const write = (name, body) => writeFileSync(here(`dist/${name}`), body);
-  write('index.html', page(servers));
-  write('404.html', notFound);
+    write('404.html', notFound);
   write('llms.txt', llms(servers));
   write('servers.json', JSON.stringify({ servers }, null, 1));
   // The icons have one source, flisk-emoji, so they are fetched for each build and not kept here.
@@ -172,6 +214,7 @@ if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
   const font = (await get(FONT)).toString('base64');
   const { servers: stats, date } = readStats();
   const day = date && new Date(date).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', timeZone: 'UTC' });
+  write('index.html', page(servers, stats));
   mkdirSync(here('dist/card'), { recursive: true });
   const by = { flisk: 'By Flisk', official: 'Official', community: 'Community' };
   for (const s of servers) write(`card/${s.id}.svg`, cardOf(s, { by: by[GROUPS.find((g) => g.title === s.group).by], icon: icons[s.icon]?.toString(), font, stats: stats[s.id], date: day }));

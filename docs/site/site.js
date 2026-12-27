@@ -38,6 +38,16 @@ function drawApp() {
   }
 }
 
+const groups = cards.map(({ el }) => el.parentElement);
+const ranked = document.querySelector('#ranked ol');
+
+// "Flisk first" is the page as it was built. Any other order puts every row in one list.
+function drawOrder() {
+  const by = chosen('sort');
+  if (by === 'flisk') cards.forEach(({ el }, i) => groups[i].append(el));
+  else ranked.append(...[...cards].sort((a, b) => b.el.dataset[by] - a.el.dataset[by]).map(({ el }) => el));
+}
+
 function drawList() {
   const words = q.value.toLowerCase().split(/\s+/).filter(Boolean);
   const show = chosen('show');
@@ -48,24 +58,26 @@ function drawList() {
     el.hidden = !fits;
     if (fits) count += 1;
   }
-  for (const section of document.querySelectorAll('main > section:not(.more)')) section.hidden = !section.querySelector('.card:not([hidden])');
+  for (const section of document.querySelectorAll('section.group, #ranked')) section.hidden = !section.querySelector('.card:not([hidden])');
   document.getElementById('none').hidden = count > 0;
   document.getElementById('count').textContent = count === cards.length ? '' : `${count} of ${cards.length} servers`;
 }
 
 form.addEventListener('submit', (e) => e.preventDefault());
 form.addEventListener('change', (e) => {
+  if (e.target.name === 'sort') drawOrder();
   if (e.target.name !== 'app') return drawList();
   try { localStorage.setItem('app', e.target.value); } catch { /* a private window: the choice lasts for this visit */ }
   drawApp();
 });
 q.addEventListener('input', drawList);
-document.getElementById('clear').addEventListener('click', () => { form.reset(); drawApp(); drawList(); q.focus(); });
+document.getElementById('clear').addEventListener('click', () => { form.reset(); drawOrder(); drawApp(); drawList(); q.focus(); });
 
 try {
   const last = [...form.elements.app].find((r) => r.value === localStorage.getItem('app'));
   if (last) last.checked = true;
 } catch { /* a private window */ }
+drawOrder();
 drawApp();
 drawList();
 for (const { el } of cards) {
