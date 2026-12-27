@@ -11,6 +11,9 @@
 /servers.json
   Access-Control-Allow-Origin: *
 
+/kits.json
+  Access-Control-Allow-Origin: *
+
 /icons/*
   Cache-Control: public, max-age=86400
 

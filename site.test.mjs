@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { cardMarkdown, cardOf, linesOf, numbersOf, short, weeksOf, widthOf } from './card.mjs';
-import { APPS, kitOf } from './commands.mjs';
+import { APPS, kitOf, kitsData } from './commands.mjs';
 import { readServers } from './list.mjs';
 import { ASKS, cabinetPage, llms, page } from './site.mjs';
 import { lengthFrom, securityFrom } from './stats.mjs';
@@ -126,4 +126,13 @@ test('one block holds every server that fits the app, and names the others', () 
 test('the cabinet and the page lead to the agents in Platform, and a yes is given on Flisk Account', () => {
   for (const html of [page(all), cabinetPage(all)]) assert.ok(html.includes('href="https://platform.flisk.si/agents"'));
   assert.ok(cabinetPage(all).includes('href="https://account.flisk.si/waiting"'));
+});
+
+test('kits.json builds the same blocks as the cabinet here', () => {
+  const data = kitsData(all);
+  for (const { id, key } of data.apps) {
+    const fits = data.servers.filter((s) => s.add[id] !== undefined);
+    const text = key ? JSON.stringify({ [key]: Object.fromEntries(fits.map((s) => [s.id, s.add[id]])) }, null, 2) : fits.map((s) => s.add[id]).join('\n');
+    assert.equal(text, kitOf(id, all).text, id);
+  }
 });

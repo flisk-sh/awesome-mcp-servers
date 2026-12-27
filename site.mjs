@@ -4,7 +4,7 @@ import { execFileSync } from 'node:child_process';
 import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { cardMarkdown, cardOf, short, weeksOf } from './card.mjs';
-import { ACCESS, APPS } from './commands.mjs';
+import { ACCESS, APPS, kitsData } from './commands.mjs';
 import { ADD_URL, GROUPS, groupsOf, readServers } from './list.mjs';
 
 const ICONS = 'https://raw.githubusercontent.com/flisk-sh/flisk-emoji/main/apps/';
@@ -258,6 +258,7 @@ if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
   write('404.html', notFound);
   write('llms.txt', llms(servers));
   write('servers.json', JSON.stringify({ servers }, null, 1));
+  write('kits.json', JSON.stringify(kitsData(servers)));
   // The icons have one source, flisk-emoji, so they are fetched for each build and not kept here.
   const names = [...new Set([...servers.flatMap((s) => s.icon ?? []), ...TICKS.map(([icon]) => icon)])];
   const icons = Object.fromEntries(await Promise.all(names.map(async (n) => [n, await get(`${ICONS}small/${n}.svg`)])));
