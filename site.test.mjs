@@ -122,3 +122,8 @@ test('one block holds every server that fits the app, and names the others', () 
   assert.deepEqual(kitOf('codex', pick).leftOut.map((s) => s.id), ['key', 'pwd']);
   assert.equal(kitOf('claude', []).text, '');
 });
+
+test('the cabinet and the page lead to the agents in Platform, and a yes is given on Flisk Account', () => {
+  for (const html of [page(all), cabinetPage(all)]) assert.ok(html.includes('href="https://platform.flisk.si/agents"'));
+  assert.ok(cabinetPage(all).includes('href="https://account.flisk.si/waiting"'));
+});
