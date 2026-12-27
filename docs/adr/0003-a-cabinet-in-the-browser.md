@@ -26,7 +26,7 @@ ICE is impact, confidence and ease, each from 1 to 10, multiplied. Nobody has us
 2. **The list of names is in `localStorage`** and is not sent to us. It holds no key: a server that needs one gets `YOUR_KEY` in the block, and the page says for which.
 3. **The block says what it leaves out.** An app that cannot add a server this way gets the others, and the page names the rest.
 4. **A set can be shared with a link**, `/cabinet/#citable,stripe`. The page names the servers and asks first. A link never changes a cabinet by itself, and it can only name servers that are in the list.
-5. **Agents that signed in and changes that wait** are linked from the cabinet. Platform shows them, read only (ADR 0170 in flisk-sh/connectors). A yes, a no and a disconnect stay on Flisk Account.
+5. **Agents that signed in and changes that wait** are linked from the cabinet. Platform shows them at `platform.flisk.si/agents`, read only (ADR 0170 in flisk-sh/connectors). A yes, a no and a disconnect stay on Flisk Account.
 6. **The look** is the one of the family: the grid with lines, big calm headings with one word in Handjet, one accent colour (teal, from the icon), a 3D mark on the first screen, and the shared Flisk bar and footer.
 7. **The first screen shows real questions**, each with the server that answers it and the tool that it runs. A test checks that the server has that tool. All numbers come from the list.
 

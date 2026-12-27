@@ -119,7 +119,7 @@ const one = () => `<section id="one"><div class="wrap"><h2>One address for <em>a
 <div class="duo"><div><h3>It reads at once</h3><ul>${TICKS.map(([icon, name, does]) => `<li><span class="logo"><img src="/icons/${icon}.svg" width="24" height="24" alt="" loading="lazy"></span><b>${name}</b><span>${does}</span></li>`).join('')}</ul></div><span class="arrow" aria-hidden="true">→</span>
 <div class="glow"><h3>It asks before it changes something</h3><div class="paper"><p class="cap">Example</p><p class="line"><span>Claude wants to</span></p><p class="big">Deploy my-shop</p><p class="line dim"><span>Ship</span><span>waits 10 minutes</span></p><p class="sum"><span class="cap">Without your yes</span><b>nothing</b></p></div></div></div>
 <div class="term"><code><i>$</i> claude mcp add --transport http <b>flisk-connectors</b> https://connectors.flisk.si/mcp</code></div>
-<p class="note mid">See your agents, what they did and what waits for you on <a href="https://account.flisk.si/">Flisk Account</a>.</p>
+<p class="note mid">See your agents, what they did and what waits for you on <a href="https://platform.flisk.si/agents">Flisk Platform</a>.</p>
 </div></section>`;
 
 export function page(all, stats = {}) {
@@ -199,7 +199,7 @@ export function cabinetPage(all) {
 </div></section>
 <section><div class="wrap"><h2>Agents that <em>signed in</em></h2>
 <ul class="trio">
-<li><h3>Your agents</h3><p>Which agents use Flisk Connectors for you, what each may use, and its last calls.</p><a class="b" href="https://account.flisk.si/">Open Flisk Account</a></li>
+<li><h3>Your agents</h3><p>Which agents use Flisk Connectors for you, what each may use, and its last calls.</p><a class="b" href="https://platform.flisk.si/agents">See your agents</a></li>
 <li><h3>Waiting for your yes</h3><p>A change that an agent asks for waits 10 minutes. Without your yes it never runs.</p><a class="b" href="https://account.flisk.si/waiting">See what waits</a></li>
 <li><h3>Connect one</h3><p>One address for all of Flisk. You sign in and tick what the agent may use.</p><a class="b" href="/#one">See how it works</a></li>
 </ul>
