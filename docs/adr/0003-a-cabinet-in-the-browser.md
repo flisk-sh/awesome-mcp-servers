@@ -41,3 +41,5 @@ ICE is impact, confidence and ease, each from 1 to 10, multiplied.
 - A server that leaves the list also leaves every cabinet.
 - `/cabinet/` needs JavaScript. The list with a line for each server works without it.
 - With "reduce motion" on, nothing moves and nothing is missing.
+
+![The site before, the new first screen, and the cabinet in light and dark](0003-before-and-after.jpg)

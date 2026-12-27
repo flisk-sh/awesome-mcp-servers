@@ -118,7 +118,7 @@ test('one block holds every server that fits the app, and names the others', () 
   }
   assert.deepEqual(JSON.parse(kitOf('cursor', pick).text), { mcpServers: { open: { url: 'https://a.test/mcp' }, key: { url: 'https://b.test/mcp', headers: { Authorization: 'Bearer YOUR_KEY' } }, npx: { command: 'npx', args: ['-y', 'b'] } } });
   assert.deepEqual(JSON.parse(kitOf('vscode', pick.slice(0, 1)).text), { servers: { open: { type: 'http', url: 'https://a.test/mcp' } } });
-  assert.equal(kitOf('claude', pick).text.split('\n').length, 4);
-  assert.deepEqual(kitOf('codex', pick).leftOut.map((s) => s.id), ['key']);
+  assert.equal(kitOf('claude', pick).text.split('\n').length, 3);
+  assert.deepEqual(kitOf('codex', pick).leftOut.map((s) => s.id), ['key', 'pwd']);
   assert.equal(kitOf('claude', []).text, '');
 });
