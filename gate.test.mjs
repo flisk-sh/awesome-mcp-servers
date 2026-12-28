@@ -18,6 +18,11 @@ test('a blocked account is found in every form of its GitHub address', () => {
     assert.deepEqual(allowed([{ ...server, site }], blocked({ github: ['someone'] })), [], site);
 });
 
+test('an archive or file-service copy of a blocked account is blocked', () => {
+  for (const site of ['https://web.archive.org/web/2024/https://github.com/someone/tool', 'https://cdn.jsdelivr.net/gh/someone/tool@1/a.js'])
+    assert.deepEqual(allowed([{ ...server, site }], blocked({ github: ['someone'] })), [], site);
+});
+
 test('README.md and the website follow the live list, and the copy when it cannot be read', async () => {
   const all = readServers();
   const other = all.find((s) => s.group === 'Official servers');
