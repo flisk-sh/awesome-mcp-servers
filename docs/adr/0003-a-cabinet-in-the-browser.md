@@ -29,6 +29,7 @@ ICE is impact, confidence and ease, each from 1 to 10, multiplied. Nobody has us
 5. **Agents that signed in and changes that wait** are linked from the cabinet. Platform shows them at `platform.flisk.si/agents`, read only (ADR 0170 in flisk-sh/connectors). A yes, a no and a disconnect stay on Flisk Account.
 6. **The look** is the one of the family: the grid with lines, big calm headings with one word in Handjet, one accent colour (teal, from the icon), a 3D mark on the first screen, and the shared Flisk bar and footer.
 7. **The first screen shows real questions**, each with the server that answers it and the tool that it runs. A test checks that the server has that tool. All numbers come from the list.
+8. **Flisk Code gets a link in place of a block** (added 2026-12-28, [its ADR-188](https://github.com/flisk-sh/code/blob/main/docs/adr/0188-cabinet-of-mcp-servers.md)): `flisk-code://cabinet?add=<ids>`. It carries ids only; the app reads the rest from `servers.json` and turns a server on after a yes. Programs that run on the computer are left out. Platform's `kits.json` has no entry for it.
 
 ## Alternatives for the 3D mark
 

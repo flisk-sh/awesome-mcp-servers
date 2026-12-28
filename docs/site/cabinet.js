@@ -39,13 +39,16 @@ function drawShelf() {
 }
 
 function drawKit() {
-  const { where, file, text, leftOut, needsKey } = kitOf(app, mine().map((id) => byId.get(id).server));
+  const { where, file, text, link, fits, leftOut, needsKey } = kitOf(app, mine().map((id) => byId.get(id).server));
   for (const t of tabs) t.setAttribute('aria-pressed', t.dataset.app === app);
-  $('where').textContent = text ? where : '';
-  $('block').textContent = text || (mine().length ? 'None of your servers can be added here this way.' : 'Keep a server, and its line appears here.');
-  $('copy').disabled = !text;
-  $('save').hidden = !file || !text;
   const names = (list) => list.map((s) => byId.get(s.id).name).join(', ');
+  $('where').textContent = text || link ? where : '';
+  $('block').textContent = text || (link && fits.map((s) => byId.get(s.id).name).join('\n')) || (mine().length ? 'None of your servers can be added here this way.' : 'Keep a server, and its line appears here.');
+  $('copy').disabled = !text;
+  $('copy').hidden = Boolean(link);
+  $('open').hidden = !link;
+  if (link) $('open').href = link;
+  $('save').hidden = !file || !text;
   const notes = [];
   if (needsKey.length) notes.push(`Put your own key in place of YOUR_KEY: ${names(needsKey)}.`);
   if (leftOut.length) notes.push(`Not in this block, because this app cannot add it this way: ${names(leftOut)}. Their pages say how.`);
@@ -58,6 +61,7 @@ async function copy(button, text) {
   setTimeout(() => { button.textContent = label; }, 1600);
 }
 $('copy').addEventListener('click', async () => { await copy($('copy'), $('block').textContent); if ($('copy').textContent === 'Copied') window.flisk?.('install_copied'); });
+$('open').addEventListener('click', () => window.flisk?.('install_copied'));
 $('share').addEventListener('click', () => copy($('share'), `${location.origin}/cabinet/#${mine().join(',')}`));
 $('save').addEventListener('click', () => {
   const { file, text } = kitOf(app, mine().map((id) => byId.get(id).server));

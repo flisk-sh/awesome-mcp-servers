@@ -14,7 +14,10 @@ export const APPS = {
   vscode: { name: 'VS Code', add: (s) => (canLink(s) ? { link: `https://insiders.vscode.dev/redirect/mcp/install?name=${s.id}&config=${encodeURIComponent(JSON.stringify(s.url ? { type: 'http', url: s.url } : local(s)))}` } : undefined) },
   codex: { name: 'Codex', add: (s) => (s.access === 'key' ? undefined : { copy: `codex mcp add ${s.id} ${s.url ? `--url ${s.url}` : `-- ${quoted(s)}`}` }) },
   gemini: { name: 'Gemini CLI', add: (s) => ({ copy: s.url ? `gemini mcp add --transport http ${s.id} ${s.url}${s.access === 'key' ? ` --header ${KEY}` : ''}` : `gemini mcp add ${s.id} ${quoted(s)}` }) },
+  // Flisk Code reads the address and the rest from servers.json, so its link carries ids only (its ADR-188). It starts no programs.
+  'flisk-code': { name: 'Flisk Code', note: 'It opens the Flisk Code app on your Mac. The server is off there until you say yes.', add: (s) => (s.url ? { link: inFliskCode([s]) } : undefined) },
 };
+const inFliskCode = (list) => `flisk-code://cabinet?add=${list.map((s) => s.id).join(',')}`;
 export const ACCESS = { open: 'No account', 'sign-in': 'Sign in', key: 'Needs a key', local: 'Runs on your computer' };
 
 // ---- several servers at once: one block for an app (docs/adr/0003)
@@ -28,11 +31,11 @@ const canFile = (s) => !s.command?.some((c) => c.includes('$'));
 /** The same kits as data, so that another Flisk site (Platform) can show them without a copy of these rules: a block is the lines of the
  *  chosen servers, one per line, or for an app with `key` the JSON { [key]: { id: entry } }. A server without an app's entry is left out. */
 export const kitsData = (servers) => ({
-  apps: Object.entries(KITS).map(([id, k]) => ({ id, name: APPS[id].name, where: k.where, ...(k.file ? { file: k.file, key: id === 'cursor' ? 'mcpServers' : 'servers' } : {}) })),
+  apps: Object.entries(KITS).filter(([, k]) => k.text).map(([id, k]) => ({ id, name: APPS[id].name, where: k.where, ...(k.file ? { file: k.file, key: id === 'cursor' ? 'mcpServers' : 'servers' } : {}) })),
   servers: servers.map((s) => ({ id: s.id, name: s.name, text: s.text, icon: s.icon, access: s.access,
-    add: Object.fromEntries(Object.entries(KITS).filter(([, k]) => k.can(s)).map(([id, k]) => [id, k.file ? inFile(id === 'vscode')(s) : APPS[id].add(s).copy])) })),
+    add: Object.fromEntries(Object.entries(KITS).filter(([, k]) => k.text && k.can(s)).map(([id, k]) => [id, k.file ? inFile(id === 'vscode')(s) : APPS[id].add(s).copy])) })),
 });
-/** where: what to do with the block. file: the name for a download. can: which servers fit in it. */
+/** where: what to do with the block. file: the name for a download. can: which servers fit in it. link: an app that takes them all from one link. */
 const KITS = {
   claude: { where: 'Paste this in a terminal.', can: canFile, text: lines('claude') },
   'claude-app': { where: 'In Claude, open Settings, Connectors, Add custom connector. Paste one address at a time.', can: (s) => Boolean(APPS['claude-app'].add(s)), text: lines('claude-app') },
@@ -40,9 +43,10 @@ const KITS = {
   vscode: { where: 'Save this as .vscode/mcp.json in your project. If you have that file, add the servers to it.', file: 'mcp.json', can: canFile, text: jsonOf('servers', inFile(true)) },
   codex: { where: 'Paste this in a terminal.', can: (s) => canFile(s) && Boolean(APPS.codex.add(s)), text: lines('codex') },
   gemini: { where: 'Paste this in a terminal.', can: canFile, text: lines('gemini') },
+  'flisk-code': { where: 'This opens the Flisk Code app on your Mac. They are off there until you say yes to each one.', can: (s) => Boolean(s.url), link: inFliskCode },
 };
 export function kitOf(app, servers) {
   const kit = KITS[app];
   const fits = servers.filter(kit.can);
-  return { where: kit.where, file: kit.file, text: fits.length ? kit.text(fits) : '', leftOut: servers.filter((s) => !kit.can(s)), needsKey: fits.filter((s) => s.access === 'key') };
+  return { where: kit.where, file: kit.file, text: fits.length && kit.text ? kit.text(fits) : '', link: fits.length && kit.link ? kit.link(fits) : '', fits, leftOut: servers.filter((s) => !kit.can(s)), needsKey: kit.link ? [] : fits.filter((s) => s.access === 'key') };
 }

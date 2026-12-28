@@ -115,6 +115,7 @@ test('one block holds every server that fits the app, and names the others', () 
   ];
   for (const app of Object.keys(APPS)) {
     const kit = kitOf(app, pick);
+    if (kit.link) continue;
     assert.equal(pick.filter((s) => kit.text.includes(s.url ?? s.command.at(-1))).length + kit.leftOut.length, pick.length, app);
   }
   assert.deepEqual(JSON.parse(kitOf('cursor', pick).text), { mcpServers: { open: { url: 'https://a.test/mcp' }, key: { url: 'https://b.test/mcp', headers: { Authorization: 'Bearer YOUR_KEY' } }, npx: { command: 'npx', args: ['-y', 'b'] } } });
@@ -122,6 +123,11 @@ test('one block holds every server that fits the app, and names the others', () 
   assert.equal(kitOf('claude', pick).text.split('\n').length, 3);
   assert.deepEqual(kitOf('codex', pick).leftOut.map((s) => s.id), ['key', 'pwd']);
   assert.equal(kitOf('claude', []).text, '');
+  // Flisk Code takes ids in one link, and no address, key or program.
+  const kit = kitOf('flisk-code', pick);
+  assert.deepEqual([kit.link, kit.text, kit.needsKey, kit.leftOut.map((s) => s.id)], ['flisk-code://cabinet?add=open,key', '', [], ['npx', 'pwd']]);
+  assert.equal(kitOf('flisk-code', []).link, '');
+  assert.equal(kitsData(pick).apps.some((a) => a.id === 'flisk-code'), false);
 });
 
 test('the cabinet and the page lead to the agents in Platform, and a yes is given on Flisk Account', () => {

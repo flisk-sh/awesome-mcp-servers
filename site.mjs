@@ -191,7 +191,7 @@ export function cabinetPage(all) {
 <p class="sets" id="sets"></p></div>
 <div class="dark" id="kit"><div class="tabs" role="group" aria-label="Your app">${Object.entries(APPS).map(([id, a], i) => `<button type="button" data-app="${id}" aria-pressed="${!i}">${a.name}</button>`).join('')}</div>
 <p class="where" id="where"></p><pre tabindex="0"><code id="block"></code></pre>
-<p class="acts"><button class="b" type="button" id="copy">Copy</button><button class="b" type="button" id="save" hidden>Download</button></p>
+<p class="acts"><a class="b" id="open" hidden>Open in Flisk Code</a><button class="b" type="button" id="copy">Copy</button><button class="b" type="button" id="save" hidden>Download</button></p>
 <ul class="left-out" id="left-out"></ul></div>
 </div></div></section>
 <section class="alt"><div class="wrap">
