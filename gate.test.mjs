@@ -13,6 +13,11 @@ test('a blocked account, project, site or address leaves the list', () => {
   assert.deepEqual(allowed([{ ...server, site: 'https://tool.example', url: undefined, repo: 'Someone/tool' }], blocked({ github: ['someone'] })), []);
 });
 
+test('a blocked account is found in every form of its GitHub address', () => {
+  for (const site of ['https://github.com/%53omeone/tool', 'https://github.com/orgs/someone/repositories', 'https://api.github.com/repos/someone/tool', 'https://codeload.github.com/someone/tool/zip/main'])
+    assert.deepEqual(allowed([{ ...server, site }], blocked({ github: ['someone'] })), [], site);
+});
+
 test('README.md and the website follow the live list, and the copy when it cannot be read', async () => {
   const all = readServers();
   const other = all.find((s) => s.group === 'Official servers');
