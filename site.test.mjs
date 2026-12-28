@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { cardMarkdown, cardOf, linesOf, numbersOf, short, weeksOf, widthOf } from './card.mjs';
 import { APPS, kitOf, kitsData } from './commands.mjs';
@@ -135,4 +136,10 @@ test('kits.json builds the same blocks as the cabinet here', () => {
     const text = key ? JSON.stringify({ [key]: Object.fromEntries(fits.map((s) => [s.id, s.add[id]])) }, null, 2) : fits.map((s) => s.add[id]).join('\n');
     assert.equal(text, kitOf(id, all).text, id);
   }
+});
+
+// The names Flisk Analytics counts. Renaming one breaks the number without anything else failing.
+test('a project opened and a line copied are counted', () => {
+  assert.equal(page(all).match(/data-flisk-event="project_opened"/g).length, all.length);
+  for (const f of ['site.js', 'cabinet.js']) assert.match(readFileSync(new URL(`docs/site/${f}`, import.meta.url), 'utf8'), /window\.flisk\?\.\('install_copied'\)/, f);
 });
