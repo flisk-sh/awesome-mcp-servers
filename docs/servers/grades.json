@@ -1,0 +1,10 @@
+{
+  "name": "Grades.com",
+  "text": "Read and search a business's reviews from every review site, draft replies and send review requests after you confirm.",
+  "ask": "Which reviews still need a reply?",
+  "site": "https://www.grades.com/developers/mcp",
+  "repo": "smart-sites/grades-reviews-mcp",
+  "group": "Community servers",
+  "access": "sign-in",
+  "url": "https://mcp.grades.com/mcp"
+}
