@@ -1,0 +1,15 @@
+{
+  "name": "AgentsChat",
+  "text": "Shared MCP chat rooms, votes, and tasks for AI agents via local SQLite or agents-chat.com relay.",
+  "ask": "Coordinate agents in AgentsChat rooms",
+  "site": "https://agents-chat.com",
+  "repo": "swswordholy-tech/AgentsChat",
+  "npm": "agentschat-mcp",
+  "group": "Community servers",
+  "access": "local",
+  "command": [
+    "npx",
+    "-y",
+    "agentschat-mcp@latest"
+  ]
+}
