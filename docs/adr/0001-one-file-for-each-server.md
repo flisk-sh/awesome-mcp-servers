@@ -17,6 +17,7 @@ The line that we show is pasted into a terminal by other people. So a file from 
 3. **A pull request is checked by `list.mjs`**, which says in plain words what to change. Then the servers that the pull request adds or changes are asked if they answer.
 4. **An address and a command can only hold characters that mean nothing to a shell**, and a command starts with one of a few known programs. The tests try the usual tricks.
 5. **A person approves each new server.** The check cannot see what a server does with the data it gets.
+   A server whose site, address or GitHub account is blocked later on [the list for all of Flisk](https://github.com/flisk-sh/connectors/blob/main/docs/adr/0174-an-ethics-gate-for-everything-that-comes-in.md) is left out by the next build, within a day (`gate.mjs`, since 2026-12-28).
 6. **After a merge, two jobs run:** one writes `README.md` and commits it to main, and one builds the website and deploys it. A contributor never touches `README.md`.
 7. **Three kinds of servers**, in this order: by Flisk, official, community. The community group shows up with its first server.
 

@@ -5,6 +5,7 @@
 import { writeFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { ACCESS, APPS } from './commands.mjs';
+import { shownServers } from './gate.mjs';
 import { ADD_URL, groupsOf, readServers } from './list.mjs';
 
 const RAW = 'https://raw.githubusercontent.com/flisk-sh/flisk-emoji/main/apps/small/';
@@ -161,7 +162,7 @@ if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
       console.log(`${asked.length - bad.length} of ${asked.length} are fine`);
       process.exitCode = bad.length ? 1 : 0;
     } else if (mode === '--check') console.log(`${servers.length} servers are written correctly`);
-    else writeFileSync(new URL('README.md', import.meta.url), render(servers));
+    else writeFileSync(new URL('README.md', import.meta.url), render(await shownServers()));
   } catch (e) {
     for (const line of e.message.split('\n')) say(line);
     process.exitCode = 1;

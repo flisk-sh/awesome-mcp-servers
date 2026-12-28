@@ -5,7 +5,8 @@ import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } fr
 import { pathToFileURL } from 'node:url';
 import { cardMarkdown, cardOf, short, weeksOf } from './card.mjs';
 import { ACCESS, APPS, kitsData } from './commands.mjs';
-import { ADD_URL, GROUPS, groupsOf, readServers } from './list.mjs';
+import { shownServers } from './gate.mjs';
+import { ADD_URL, GROUPS, groupsOf } from './list.mjs';
 
 const ICONS = 'https://raw.githubusercontent.com/flisk-sh/flisk-emoji/main/apps/';
 // The typeface for the cards: one file of flisk-themes at one commit, the same as in https://flisk.si/assets/fonts/flisk-sans.css
@@ -249,7 +250,7 @@ async function get(url) {
 
 if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
   const here = (p) => new URL(p, import.meta.url);
-  const servers = readServers();
+  const servers = await shownServers();
   rmSync(here('dist'), { recursive: true, force: true });
   mkdirSync(here('dist/icons'), { recursive: true });
   cpSync(here('docs/site'), here('dist'), { recursive: true });
