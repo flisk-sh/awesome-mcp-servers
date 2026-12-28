@@ -9,7 +9,11 @@ const note = document.getElementById('note');
 const chosen = (name) => form.elements[name].value;
 
 async function copy(button, text) {
-  try { await navigator.clipboard.writeText(text); button.textContent = 'Copied'; } catch { button.textContent = 'Not copied'; }
+  try {
+    await navigator.clipboard.writeText(text); button.textContent = 'Copied';
+    // Counted by Flisk Analytics: a person took a line that adds a server.
+    if (button.closest('.add')) window.flisk?.('install_copied');
+  } catch { button.textContent = 'Not copied'; }
   setTimeout(() => { button.textContent = 'Copy'; }, 1600);
 }
 

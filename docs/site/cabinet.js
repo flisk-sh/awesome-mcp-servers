@@ -57,7 +57,7 @@ async function copy(button, text) {
   try { await navigator.clipboard.writeText(text); button.textContent = 'Copied'; } catch { button.textContent = 'Not copied'; }
   setTimeout(() => { button.textContent = label; }, 1600);
 }
-$('copy').addEventListener('click', () => copy($('copy'), $('block').textContent));
+$('copy').addEventListener('click', async () => { await copy($('copy'), $('block').textContent); if ($('copy').textContent === 'Copied') window.flisk?.('install_copied'); });
 $('share').addEventListener('click', () => copy($('share'), `${location.origin}/cabinet/#${mine().join(',')}`));
 $('save').addEventListener('click', () => {
   const { file, text } = kitOf(app, mine().map((id) => byId.get(id).server));

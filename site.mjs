@@ -49,7 +49,7 @@ function card(s, maker, n = {}) {
     ACCESS[s.access], s.readOnly && 'Read-only', n.licence, n.stars >= 50 && `★ ${short(n.stars)}`, n.contributors >= 3 && `${n.contributors} contributors`,
   ].filter(Boolean).map((c) => `<span>${esc(c)}</span>`).join('') + (n.security === undefined ? '' : `<span class="safe">Security ${n.security.toFixed(1)}</span>`);
   return `<li class="card" id="${s.id}" data-server="${dataOf(s)}" data-maker="${maker}" data-access="${s.access}" data-search="${searchOf(s, maker)}" data-downloads="${n.downloads ?? 0}" data-stars="${n.stars ?? 0}" data-commits="${(n.weeks ?? []).reduce((a, b) => a + b, 0)}">
-<div class="who">${logo(s)}<div><h3><a href="${s.site}">${esc(s.name)}</a></h3><span class="cap">${MAKER[maker]}</span></div><p class="figure">${big ? `<strong>${esc(big)}</strong> <small>${label}</small>` : ''}${spark(n.weeks)}</p></div>
+<div class="who">${logo(s)}<div><h3><a href="${s.site}" data-flisk-event="project_opened">${esc(s.name)}</a></h3><span class="cap">${MAKER[maker]}</span></div><p class="figure">${big ? `<strong>${esc(big)}</strong> <small>${label}</small>` : ''}${spark(n.weeks)}</p></div>
 <p>${esc(s.text)}</p>${s.ask ? `\n<p class="quote">“${esc(s.ask)}”</p>` : ''}
 <p class="facts">${chips}</p>
 <div class="add"><code tabindex="0">${esc(APPS.claude.add(s).copy)}</code></div>
