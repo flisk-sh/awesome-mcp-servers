@@ -38,8 +38,9 @@ test('Flisk comes first, and every server is in the README', () => {
 });
 
 test('a community server appears by its file alone', () => {
-  assert.ok(!render(servers).includes('## Community servers'));
-  const text = render([...servers, { id: 'my-server', ...good, text: 'A | B <img>.' }]);
+  const withoutCommunity = servers.filter((s) => s.group !== 'Community servers');
+  assert.ok(!render(withoutCommunity).includes('## Community servers'));
+  const text = render([...withoutCommunity, { id: 'my-server', ...good, text: 'A | B <img>.' }]);
   assert.ok(text.includes('## Community servers') && text.includes('A &#124; B &lt;img>.'));
 });
 
