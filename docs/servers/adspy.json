@@ -1,0 +1,9 @@
+{
+  "name": "Adspy",
+  "text": "Search brands' public Meta and Google ads, TikTok and Pinterest ads by region, and their organic posts, with dates and analysis.",
+  "ask": "Show a brand's newest Meta ads",
+  "site": "https://www.adspy.sh/connect",
+  "group": "Community servers",
+  "access": "sign-in",
+  "url": "https://www.adspy.sh/mcp"
+}
