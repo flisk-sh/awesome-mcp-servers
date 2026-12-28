@@ -1,0 +1,12 @@
+{
+  "name": "Blender",
+  "text": "Build 3D scenes in Blender. Install its add-on first with uvx mcp-for-blender install-addon.",
+  "ask": "Make a low-poly house",
+  "site": "https://github.com/ahujasid/mcp-for-blender",
+  "group": "Community servers",
+  "access": "local",
+  "command": [
+    "uvx",
+    "mcp-for-blender"
+  ]
+}

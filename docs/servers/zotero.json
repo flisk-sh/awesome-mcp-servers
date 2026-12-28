@@ -1,0 +1,13 @@
+{
+  "name": "Zotero",
+  "text": "Search and read your Zotero research library. Needs Zotero on your computer.",
+  "ask": "Find my papers about attention",
+  "site": "https://github.com/54yyyu/zotero-mcp",
+  "group": "Community servers",
+  "access": "local",
+  "command": [
+    "uvx",
+    "zotero-mcp-server",
+    "serve"
+  ]
+}

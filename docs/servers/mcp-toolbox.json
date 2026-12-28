@@ -1,0 +1,16 @@
+{
+  "name": "MCP Toolbox for Databases",
+  "text": "Query PostgreSQL. Set POSTGRES_HOST, POSTGRES_DATABASE, POSTGRES_USER and POSTGRES_PASSWORD first. By Google.",
+  "ask": "Which tables grew this week?",
+  "site": "https://github.com/googleapis/mcp-toolbox",
+  "npm": "@toolbox-sdk/server",
+  "group": "Official servers",
+  "access": "local",
+  "command": [
+    "npx",
+    "-y",
+    "@toolbox-sdk/server",
+    "--prebuilt=postgres",
+    "--stdio"
+  ]
+}

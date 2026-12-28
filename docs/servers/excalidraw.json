@@ -1,0 +1,14 @@
+{
+  "name": "Excalidraw",
+  "text": "Draw and edit diagrams on a canvas on your computer.",
+  "ask": "Draw how my app works",
+  "site": "https://github.com/yctimlin/mcp_excalidraw",
+  "npm": "mcp-excalidraw-server",
+  "group": "Community servers",
+  "access": "local",
+  "command": [
+    "npx",
+    "-y",
+    "mcp-excalidraw-server"
+  ]
+}

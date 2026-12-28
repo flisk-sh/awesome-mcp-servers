@@ -1,6 +1,10 @@
 {
+  "blender": "assess",
   "eventtia": "trial",
+  "excalidraw": "assess",
   "improvado-mcp": "trial",
   "martllm": "assess",
-  "overdrive-lab-agent": "assess"
+  "mcp-toolbox": "assess",
+  "overdrive-lab-agent": "assess",
+  "zotero": "assess"
 }
