@@ -1,0 +1,9 @@
+{
+  "name": "Altworthy",
+  "text": "Find alternatives to Big Tech apps and compare who owns them, what they cost and which licenses they use.",
+  "ask": "Who owns these alternatives to Gmail?",
+  "site": "https://altworthy.com/agents",
+  "group": "Community servers",
+  "access": "open",
+  "url": "https://altworthy.com/mcp"
+}
