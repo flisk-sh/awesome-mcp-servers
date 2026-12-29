@@ -3,7 +3,7 @@
   "text": "Search a store of tools that run on your own GitHub.",
   "ask": "Is there a tool that shrinks images?",
   "site": "https://tools.flisk.si/",
-  "repo": "flisk-sh/flisk-tools",
+  "repo": "flisk-sh/awesome-claude-skills",
   "group": "More",
   "access": "open",
   "url": "https://tools.flisk.si/mcp",
