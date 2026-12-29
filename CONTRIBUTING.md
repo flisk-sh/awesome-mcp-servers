@@ -68,7 +68,7 @@ This list is short on purpose. It is for a person who wants to add a server in o
 A server is in when all of these are true:
 
 1. **It is useful.** It does one clear thing for a person who does not work for you.
-2. **It works today.** The check on your pull request asks it.
+2. **It works today.** The check on your pull request asks a server with a `url`. It does not start one with a `command`: a person does that, in a container.
 3. **We know who is behind it.** `site` names the company or person, and your pull request says if you are one of them.
 4. **`site` explains it.** What it does, how to start, and what is free and what costs money.
 5. **It says where data goes.** A public page says what is kept from the requests an agent sends, for how long, and who else gets it. "Nothing is kept" is a good answer.

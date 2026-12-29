@@ -5,7 +5,7 @@ Status: Proposed (2026-12-29). The owner decides with the merge of this file.
 ## Context
 
 The list is three days old and people from outside send new servers every day. CONTRIBUTING.md had four short lines about what we accept, so each
-pull request was a new discussion. The check sees if a file is right and if the server answers. It cannot see who is behind it or what
+pull request was a new discussion. The check sees if a file is right and if a server on the internet answers. It does not start a local one, and it cannot see who is behind it or what
 it is for ([ADR 0001](0001-one-file-for-each-server.md)).
 
 ## Options
