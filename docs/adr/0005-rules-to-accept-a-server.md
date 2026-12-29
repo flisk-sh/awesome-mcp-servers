@@ -14,8 +14,8 @@ ICE is impact, confidence and ease, each from 1 to 10, multiplied. The scores ar
 
 | Option | Impact | Confidence | Ease | ICE | Why |
 | --- | --- | --- | --- | --- | --- |
-| **A. Numbered rules, and three answers: merge, ask, close** | 8 | 7 | 8 | **448** | A review is a list to go through, and a refusal names its rule |
-| B. Accept everything that answers | 3 | 7 | 10 | 210 | No work, but it is a second registry, and our name is next to anything |
+| **A. Numbered rules, and three answers: merge, ask, close** | 8 | 6 | 8 | **384** | A review is a list to go through, and a refusal names its rule |
+| B. Accept everything that answers | 3 | 6 | 10 | 180 | No work, but it is a second registry, and our name is next to anything |
 | C. Only servers that we use | 6 | 6 | 5 | 180 | Very short and safe. Good new servers have no way in |
 
 ## Decision
