@@ -1,12 +1,16 @@
 {
+  "adspy": "assess",
+  "agentschat": "assess",
   "altworthy": "assess",
   "blender": "assess",
   "eventtia": "trial",
   "excalidraw": "assess",
+  "grades": "assess",
   "improvado-mcp": "trial",
   "link-in-seconds": "assess",
   "martllm": "assess",
   "mcp-toolbox": "assess",
   "overdrive-lab-agent": "assess",
+  "peeve": "assess",
   "zotero": "assess"
 }

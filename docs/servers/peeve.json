@@ -3,7 +3,7 @@
   "text": "Answer hand-offs, look up customers, work leads, and manage a Peeve workspace.",
   "ask": "Show open customer hand-offs",
   "site": "https://docs.peeve.ai/mcp/overview",
-  "group": "Official servers",
+  "group": "Community servers",
   "access": "sign-in",
   "url": "https://mcp.peeve.ai/mcp"
 }
