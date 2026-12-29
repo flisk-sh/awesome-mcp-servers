@@ -63,14 +63,42 @@ After the merge your server has a card. Its numbers come once a day from GitHub,
 
 ## What we accept
 
-A server from outside also gets a badge that we choose: **Adopt** (we use it), **Trial** (worth a try) or **Assess** (new to us, and we are watching it).
+This list is short on purpose. It is for a person who wants to add a server in one line, get a result in the first minute, and know who receives what their agent sends. The [official MCP Registry](https://registry.modelcontextprotocol.io/) lists everything. We choose.
 
-- It works today, and `site` says what it does and how to use it.
-- It does one clear thing for a person, and `text` says so without advertising.
-- It asks for no more access than it needs, and it says where data goes.
-- One server for each pull request.
+A server is in when all of these are true:
 
-We say no to a server that hides what it does, that copies the name of another product, or that nobody looks after. We remove a server that stops answering.
+1. **It is useful.** It does one clear thing for a person who does not work for you.
+2. **It works today.** The check on your pull request asks it.
+3. **We know who is behind it.** `site` names the company or person, and your pull request says if you are one of them.
+4. **`site` explains it.** What it does, how to start, and what is free and what costs money.
+5. **It says where data goes.** A public page says what is kept from the requests an agent sends, for how long, and who else gets it. "Nothing is kept" is a good answer.
+6. **`text` is true.** No advertising, and no promise that a setting can switch off.
+7. **A person stays in charge.** It asks for no more access than it needs. If it can pay, publish, send, file or delete, `site` says when it asks the person first.
+8. **The pull request is one server.** One new file in `docs/servers/`, and nothing else.
+
+We say no when one of these is true:
+
+- **N1. It breaks another service's rules.** For example shared or resold accounts, or a way around limits or a ban.
+- **N2. It is mostly there to sell.** For example a price comparison by a shop that is in the comparison. Paid places are fine when each one is labelled and they do not change the order.
+- **N3. It hides something.** What it does, who runs it, or instructions to the agent that the person does not see.
+- **N4. It uses the name of another product** as if it were that product.
+- **N5. It pays, trades or bets** without a yes from the person each time.
+- **N6. It is for adult content, gambling, spam or breaking into systems.**
+- **N7. Nobody looks after it.** We also remove a server that stops answering.
+
+These are not reasons to say no: it is new, its maker is small, its code is closed, it costs money, it does the same as a Flisk server, or it is not in English.
+
+### How we decide
+
+| What we see | What we do |
+| --- | --- |
+| 1 to 8 are true, and no N | Merge, with a badge |
+| Something in 1 to 8 is missing | One comment with the number and what to change. After 14 days without an answer we close it, and you can open it again |
+| An N is true | Close, with its number and one sentence that says why |
+
+A server from outside also gets a badge that we choose: **Adopt** (we use it), **Trial** (worth a try) or **Assess** (new to us, and we are watching it). It starts at Assess, unless a known company runs it and says on a clear page where the data goes.
+
+The same rules hold for the servers that are already here. Why these rules: [ADR 0005](docs/adr/0005-rules-to-accept-a-server.md).
 
 ## On your computer
 
