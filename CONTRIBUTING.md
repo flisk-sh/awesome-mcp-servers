@@ -75,6 +75,7 @@ A server is in when all of these are true:
 6. **`text` is true.** No advertising, and no promise that a setting can switch off.
 7. **A person stays in charge.** It asks for no more access than it needs. If it can pay, publish, send, file or delete, `site` says when it asks the person first.
 8. **The pull request is one server.** One new file in `docs/servers/`, and nothing else.
+9. **A licensed person checked the health content.** Only for a server that gives medical information, a dose or a health calculator. `site` names who checked it, with their profession and a license number or hospital, and links the source of each dose or formula. "Not medical advice" is not enough.
 
 We say no when one of these is true:
 
@@ -92,8 +93,8 @@ These are not reasons to say no: it is new, its maker is small, its code is clos
 
 | What we see | What we do |
 | --- | --- |
-| 1 to 8 are true, and no N | Merge, with a badge |
-| Something in 1 to 8 is missing | One comment with the number and what to change. After 14 days without an answer we close it, and you can open it again |
+| 1 to 9 are true, and no N | Merge, with a badge |
+| Something in 1 to 9 is missing | One comment with the number and what to change. After 14 days without an answer we close it, and you can open it again |
 | An N is true | Close, with its number and one sentence that says why |
 
 A server from outside also gets a badge that we choose: **Adopt** (we use it), **Trial** (worth a try) or **Assess** (new to us, and we are watching it). It starts at Assess, unless a known company runs it and says on a clear page where the data goes.

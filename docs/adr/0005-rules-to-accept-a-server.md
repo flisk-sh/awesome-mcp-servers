@@ -20,7 +20,7 @@ ICE is impact, confidence and ease, each from 1 to 10, multiplied. The scores ar
 
 ## Decision
 
-- **Option A.** The rules are in [CONTRIBUTING.md](../../CONTRIBUTING.md#what-we-accept), and only there. 1 to 8 must be true. N1 to N7 are a no.
+- **Option A.** The rules are in [CONTRIBUTING.md](../../CONTRIBUTING.md#what-we-accept), and only there. 1 to 9 must be true (9 is only for health content). N1 to N7 are a no.
 - **What the list is for:** a person adds a server in one line, gets a result in the first minute, and knows who receives what the agent sends.
 - New, small, paid or closed source is not a reason to refuse. The badge says how well we know a server
   ([ADR 0004](0004-a-badge-says-how-well-we-know-a-server.md)).
@@ -32,4 +32,5 @@ ICE is impact, confidence and ease, each from 1 to 10, multiplied. The scores ar
 
 - A person still reads the page of each new server. The rules make that a few minutes, not a discussion.
 - Servers that were merged before this were not checked against the rules. Some may need a change.
+- Rule 9 came after the first day: a health server was merged and taken out again (#13, #48), because nobody was named who had checked its medical content.
 - If the same question comes back twice and no rule answers it, we add or change a rule here.
