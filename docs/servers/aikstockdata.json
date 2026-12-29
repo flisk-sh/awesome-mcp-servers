@@ -1,0 +1,11 @@
+{
+  "name": "AI K-Stock Data",
+  "text": "Look up Korean stock closing prices, DART filings, periodic earnings, and price history (KOSPI/KOSDAQ/KONEX).",
+  "ask": "Samsung Electronics latest DART filings",
+  "site": "https://aikstockdata.com/en/api",
+  "repo": "na77tech-creator/aikstockdata",
+  "group": "Community servers",
+  "access": "open",
+  "url": "https://mcp.aikstockdata.com/mcp",
+  "readOnly": true
+}
