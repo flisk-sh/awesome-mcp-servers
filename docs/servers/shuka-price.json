@@ -1,0 +1,11 @@
+{
+  "name": "Shuka Price",
+  "text": "Check and compare AI subscription prices, with sources and check dates.",
+  "ask": "Compare ChatGPT Plus prices",
+  "site": "https://shukaplanet.com/developers/mcp/",
+  "repo": "xwdeshenghuo/shuka-price",
+  "group": "Community servers",
+  "access": "open",
+  "url": "https://shukaplanet.com/mcp",
+  "readOnly": true
+}
