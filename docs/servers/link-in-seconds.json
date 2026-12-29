@@ -1,0 +1,9 @@
+{
+  "name": "Link in Seconds",
+  "text": "Share a PDF, video or audio file with a browser link and check its view count.",
+  "ask": "Share this PDF with my reviewer",
+  "site": "https://linkinseconds.com/docs/mcp",
+  "group": "Community servers",
+  "access": "sign-in",
+  "url": "https://linkinseconds.com/api/mcp"
+}
