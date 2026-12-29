@@ -1,6 +1,6 @@
 # 0005. Rules to accept or refuse a server from outside
 
-Status: Proposed (2026-12-29). The owner decides with the merge of this file.
+Status: Accepted (2026-12-29)
 
 ## Context
 
