@@ -1,8 +1,10 @@
 {
   "adspy": "assess",
   "agentschat": "assess",
+  "aikstockdata": "assess",
   "altworthy": "assess",
   "blender": "assess",
+  "corpusiq": "assess",
   "eventtia": "trial",
   "excalidraw": "assess",
   "grades": "assess",
