@@ -6,6 +6,7 @@ import { APPS, kitOf, kitsData } from './commands.mjs';
 import { render } from './build.mjs';
 import { readServers, repoOf } from './list.mjs';
 import { loadCatalog, readCatalog, weeksFrom } from './ranker.mjs';
+import { similar } from './similar.mjs';
 import { ASKS, cabinetPage, llms, page } from './site.mjs';
 import { lengthFrom, securityFrom } from './stats.mjs';
 
@@ -170,4 +171,11 @@ test('the numbers are read from the Ranker repository on GitHub, and a failed re
   // Not ranker.flisk.si: it answers 403 to a GitHub runner.
   assert.deepEqual(asked, ['https://raw.githubusercontent.com/flisk-sh/awesome-github-repos/catalog/catalog.json']);
   await assert.rejects(loadCatalog(answer(false, 404)), /answered 404/);
+});
+
+test('each card offers at most three other servers, the alike ones first, and never itself', () => {
+  const entry = (id, text, group = 'A', stars = 0) => ({ id, name: id, text, group, stars });
+  const list = [entry('a', 'reads calendar events', 'A'), entry('b', 'writes calendar events', 'B'), entry('c', 'sends mail', 'A', 1), entry('d', 'sends texts', 'A', 9), entry('e', 'draws maps', 'C'), entry('f', 'plays music', 'C')];
+  assert.deepEqual(similar(list)(list[0]).map((s) => s.id), ['b', 'd', 'c']);
+  assert.deepEqual(similar(list)(list[4]).map((s) => s.id), ['f']);
 });
