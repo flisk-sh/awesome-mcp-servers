@@ -71,8 +71,7 @@ function shell({ title, about, path, index = true, scripts = '', body, facts = '
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${title}</title>
 <meta name="description" content="${about}">${index ? `\n<link rel="canonical" href="https://mcps.flisk.si${path}">` : '\n<meta name="robots" content="noindex">'}
-<meta name="theme-color" media="(prefers-color-scheme: light)" content="#fcfbf8">
-<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#10110f">
+<meta name="theme-color" content="#000">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Flisk MCPs">
 <meta property="og:title" content="Give your AI agent new tools">
@@ -84,14 +83,16 @@ function shell({ title, about, path, index = true, scripts = '', body, facts = '
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="https://flisk.si/assets/fonts/flisk-sans.css?v=2">
+<script src="/theme.js"></script>
 <link rel="stylesheet" href="/site.css" data-flisk-bar-font>${facts}
+<script type="module" src="/switch.js"></script>
 <script defer data-domain="mcps.flisk.si" src="https://analytics.flisk.si/a.js"></script>
 <script src="https://flisk.si/assets/bar.js" data-product="Flisk MCPs" data-icon="/icon.svg" data-text="Tools for your AI agent." defer></script>
 <script src="https://flisk.si/assets/footer.js" defer></script>${scripts}
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="top"><a class="brand" href="/">MCPs</a><nav aria-label="Flisk MCPs"><a href="/#board">Servers</a><a href="/#one">One address</a><a href="/#add">Add yours</a></nav><a class="b inv cta" href="/cabinet/"${path === '/cabinet/' ? ' aria-current="page"' : ''}>My cabinet<span id="kept" hidden></span></a></header>
+<header class="top"><a class="brand" href="/">MCPs</a><nav aria-label="Flisk MCPs"><a href="/#board">Servers</a><a href="/#one">One address</a><a href="/#add">Add yours</a><a href="https://skills.flisk.si">Skills</a><a href="https://apps.flisk.si">Apps</a><a href="https://agents.flisk.si">Agents</a></nav><button type="button" class="theme" id="theme" aria-label="Light colours" aria-pressed="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button><a class="b inv cta" href="/cabinet/"${path === '/cabinet/' ? ' aria-current="page"' : ''}>My cabinet<span id="kept" hidden></span></a></header>
 <main id="main">
 ${body}
 </main>
