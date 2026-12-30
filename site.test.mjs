@@ -188,3 +188,10 @@ test('each card offers at most three other servers, the alike ones first, and ne
   assert.deepEqual(similar(list)(list[0]).map((s) => s.id), ['b', 'd', 'c']);
   assert.deepEqual(similar(list)(list[4]).map((s) => s.id), ['f']);
 });
+
+test('the Ranker badge is not in a table, where GitHub shrinks it to nothing', () => {
+  const s = { id: 'x', name: 'X', group: 'Community servers', site: 'https://github.com/me/x', text: 'Does one thing.', access: 'open', url: 'https://x.test/mcp' };
+  const text = render([...all, s], { x: { slug: 'me-x' } });
+  const line = text.split('\n').find((l) => l.includes('ranker.flisk.si/badge/me-x.svg'));
+  assert.ok(line && !line.trimStart().startsWith('|') && !line.includes('<td'), line);
+});

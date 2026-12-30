@@ -44,7 +44,8 @@ function board(items) {
 // Ranker's badge is a picture that stays up to date, so a new number needs no commit.
 const badge = (r) => (r ? `[![Flisk Ranker](https://ranker.flisk.si/badge/${r.slug}.svg?period=weekly&size=small)](https://ranker.flisk.si/p/${r.slug})` : '');
 
-const row = (s, r) => `| **[${s.name}](${s.site})**${s.rank ? ` · ${RANKS[s.rank].name}` : ''} | ${html(s.text).replace(/\|/g, '&#124;')} | ${ACCESS[s.access]} | ${badge(r)} | \`${addCommand(s)}\` |`;
+// A list, not a table: GitHub shrinks a picture in a table cell, and the badge came out 42 by 2 pixels.
+const row = (s, r) => [`- **[${s.name}](${s.site})**${s.rank ? ` · ${RANKS[s.rank].name}` : ''} · ${ACCESS[s.access]}`, html(s.text).replace(/\|/g, '&#124;'), badge(r), `\`${addCommand(s)}\``].filter(Boolean).join('<br>\n  ');
 
 export function render(servers, ranked = {}) {
   const groups = groupsOf(servers);
@@ -98,8 +99,6 @@ ${rest.map((g) => `## ${g.title}
 
 ${g.about}
 
-| Server | What your agent can use | Access | This week | Add to Claude Code |
-| --- | --- | --- | --- | --- |
 ${g.items.map((s) => row(s, ranked[s.id])).join('\n')}`).join('\n\n')}
 
 ## Other apps

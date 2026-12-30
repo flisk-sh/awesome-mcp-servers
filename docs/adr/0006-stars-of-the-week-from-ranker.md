@@ -10,7 +10,7 @@ The list says how many stars a server has in total, not which ones grow now. The
 
 1. `ranker.mjs` reads Ranker's `catalog.json`, the same way as the apps and agents catalogs.
 2. The website shows the week's stars on a card, with a link to Ranker, and can rank by them ("Rising").
-3. In the README, the tables of official and community servers have Ranker's live badge, so a new number needs no commit.
+3. In the README, the lists of official and community servers have Ranker's live badge, so a new number needs no commit. They were tables until 2026-12-30: GitHub shrinks a picture in a table cell, and the 384 pixel badge came out 42 by 2.
 4. **Without Ranker the site is still made**, only without these numbers. The gate of this list is its own ([gate.mjs](../../gate.mjs)), so nothing blocked is shown then.
 
 ## Alternatives
