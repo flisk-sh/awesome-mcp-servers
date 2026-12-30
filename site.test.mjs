@@ -1,3 +1,4 @@
+import { existsSync } from 'node:fs';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
@@ -170,4 +171,12 @@ test('the numbers are read from the Ranker repository on GitHub, and a failed re
   // Not ranker.flisk.si: it answers 403 to a GitHub runner.
   assert.deepEqual(asked, ['https://raw.githubusercontent.com/flisk-sh/awesome-github-repos/catalog/catalog.json']);
   await assert.rejects(loadCatalog(answer(false, 404)), /answered 404/);
+});
+
+test('the look: dark by default, with a light switch whose script runs before the page is drawn', () => {
+  const html = page(readServers());
+  assert.ok(html.indexOf('<script src="/theme.js"></script>') < html.indexOf('href="/site.css"'));
+  assert.match(html, /<button type="button" class="theme" id="theme"[^>]*aria-pressed="false" hidden>/);
+  assert.match(html, /<script type="module" src="\/switch\.js"><\/script>/);
+  for (const f of ['theme.js', 'switch.js']) assert.ok(existsSync(new URL(`docs/site/${f}`, import.meta.url)), f);
 });
