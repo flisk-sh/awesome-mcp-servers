@@ -1,0 +1,11 @@
+{
+  "name": "Kleap",
+  "text": "Build, edit, publish and host a website or web app from an AI agent.",
+  "ask": "Build a site for my bakery",
+  "site": "https://kleap.co/mcp",
+  "repo": "kleaphq/cli",
+  "npm": "kleap-cli",
+  "group": "Community servers",
+  "access": "sign-in",
+  "url": "https://kleap.co/api/mcp"
+}
