@@ -22,7 +22,7 @@
   ! Content-Security-Policy
   Content-Security-Policy: default-src 'none'; style-src 'unsafe-inline'; font-src data:
 
-/handjet.woff2
+/fonts/*
   Cache-Control: public, max-age=604800
 
 /three.min.js
