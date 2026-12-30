@@ -8,6 +8,7 @@ import { ACCESS, APPS, kitsData } from './commands.mjs';
 import { shownServers } from './gate.mjs';
 import { ADD_URL, GROUPS, groupsOf, RANKS, repoOf } from './list.mjs';
 import { weeksFrom } from './ranker.mjs';
+import { similar } from './similar.mjs';
 
 const ICONS = 'https://raw.githubusercontent.com/flisk-sh/flisk-emoji/main/apps/';
 // The typeface for the cards: one file of flisk-themes at one commit, the same as in https://flisk.si/assets/fonts/flisk-sans.css
@@ -45,18 +46,22 @@ const logo = (s, size = 26) => `<span class="logo">${s.icon ? `<img src="/icons/
 const dataOf = (s) => esc(JSON.stringify({ id: s.id, url: s.url, access: s.access, command: s.command }));
 const searchOf = (s, maker) => esc([s.name, s.text, s.ask, s.id, maker, ...(s.tools ?? [])].join(' ').toLowerCase());
 
-function card(s, maker, n = {}) {
+// Shown by site.css while the pointer or the keyboard rests on the card.
+const beside = (others) => (others.length ? `\n<div class="sim"><p class="cap">Similar</p>${others.map((o) => `<a href="${o.site}"><b>${esc(o.name)}</b><span>${esc(o.text)}</span></a>`).join('')}</div>` : '');
+
+function card(s, maker, n = {}, others = []) {
   const [big, label] = figureOf(s, n);
   const chips = [
     ACCESS[s.access], s.readOnly && 'Read-only', n.licence, n.stars >= 50 && `★ ${short(n.stars)}`, n.contributors >= 3 && `${n.contributors} contributors`,
   ].filter(Boolean).map((c) => `<span>${esc(c)}</span>`).join('') + (n.week ? `<a href="https://ranker.flisk.si/p/${n.slug}">+${n.week.toLocaleString('en-US')} stars this week</a>` : '')
+    + (repoOf(s) ? `<button type="button" class="readme" data-repo="${esc(repoOf(s))}" data-name="${esc(s.name)}" hidden>README</button>` : '')
     + (s.rank ? `<span class="rank ${s.rank}">${RANKS[s.rank].name}</span>` : '') + (n.security === undefined ? '' : `<span class="safe">Security ${n.security.toFixed(1)}</span>`);
   return `<li class="card" id="${s.id}" data-server="${dataOf(s)}" data-maker="${maker}" data-access="${s.access}" data-search="${searchOf(s, maker)}" data-downloads="${n.downloads ?? 0}" data-stars="${n.stars ?? 0}" data-week="${n.week ?? 0}" data-commits="${(n.weeks ?? []).reduce((a, b) => a + b, 0)}">
 <div class="who">${logo(s)}<div><h3><a href="${s.site}" data-flisk-event="project_opened">${esc(s.name)}</a></h3><span class="cap">${MAKER[maker]}</span></div><p class="figure">${big ? `<strong>${esc(big)}</strong> <small>${label}</small>` : ''}${spark(n.weeks)}</p></div>
 <p>${esc(s.text)}</p>${s.ask ? `\n<p class="quote">“${esc(s.ask)}”</p>` : ''}
 <p class="facts">${chips}</p>
 <div class="add"><code tabindex="0">${esc(APPS.claude.add(s).copy)}</code></div>
-<details class="picture"><summary>${s.tools ? `${s.tools.length} ${s.tools.length === 1 ? 'tool' : 'tools'} and card` : 'Card for a README'}</summary>${s.tools ? `<p class="tools">${s.tools.map((x) => `<code>${esc(x)}</code>`).join(' ')}</p>` : ''}<img src="/card/${s.id}.svg" width="380" height="200" alt="The card of ${esc(s.name)}" loading="lazy"><div class="copy"><code tabindex="0">${esc(cardMarkdown(s))}</code></div></details>
+<details class="picture"><summary>${s.tools ? `${s.tools.length} ${s.tools.length === 1 ? 'tool' : 'tools'} and card` : 'Card for a README'}</summary>${s.tools ? `<p class="tools">${s.tools.map((x) => `<code>${esc(x)}</code>`).join(' ')}</p>` : ''}<img src="/card/${s.id}.svg" width="380" height="200" alt="The card of ${esc(s.name)}" loading="lazy"><div class="copy"><code tabindex="0">${esc(cardMarkdown(s))}</code></div></details>${beside(others)}
 </li>`;
 }
 
@@ -127,12 +132,13 @@ const one = () => `<section id="one"><div class="wrap"><h2>One address for <em>a
 
 export function page(all, stats = {}) {
   const groups = groupsOf(all);
+  const like = similar(all.map((s) => ({ ...s, stars: stats[s.id]?.stars })));
   const numbers = [[all.length, 'servers listed'], [all.filter((s) => s.access === 'open').length, 'need no account'], [all.filter((s) => GROUPS.find((g) => g.title === s.group).by === 'flisk').length, 'made by Flisk']];
   const facts = { '@context': 'https://schema.org', '@type': 'ItemList', name: 'MCP servers', numberOfItems: all.length, itemListElement: all.map((s, i) => ({ '@type': 'ListItem', position: i + 1, name: s.name, url: `https://mcps.flisk.si/#${s.id}` })) };
   return shell({
     title: TITLE, about: ABOUT(all.length), path: '/',
     facts: `\n<script type="application/ld+json">${JSON.stringify(facts).replace(/</g, '\\u003c')}</script>`,
-    scripts: '\n<script type="module" src="/site.js"></script>\n<script src="/hero.js" data-three="/three.min.js" data-mark="/mark.js" defer></script>',
+    scripts: '\n<script type="module" src="/site.js"></script>\n<script src="/readme.js" defer></script>\n<script src="/hero.js" data-three="/three.min.js" data-mark="/mark.js" defer></script>',
     body: `${hero(all)}
 <section class="alt list"><div class="wrap">
 <h2>Find the tool, <em>copy one line</em></h2>
@@ -150,7 +156,7 @@ export function page(all, stats = {}) {
 ${groups.map((g) => `<section class="group">
 <h3>${esc(g.title)} <span>${g.items.length}</span></h3>${g.about ? `\n<p class="note">${esc(g.about)}</p>` : ''}
 <ol class="cards">
-${g.items.map((s) => card(s, g.by, stats[s.id])).join('\n')}
+${g.items.map((s) => card(s, g.by, stats[s.id], like(s))).join('\n')}
 </ol>
 </section>`).join('\n')}
 <p id="none" hidden>No server matches that. <button class="b" type="button" id="clear">Show all</button></p>
