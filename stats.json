@@ -73,11 +73,11 @@
     6,
     7
    ],
-   "ms": 18,
+   "ms": 26,
    "security": 7.1
   },
   "altworthy": {
-   "ms": 243
+   "ms": 178
   },
   "atlassian": {
    "stars": 1230,
@@ -150,7 +150,7 @@
    ]
   },
   "build-me-an-app": {
-   "ms": 42
+   "ms": 46
   },
   "chrome-devtools": {
    "stars": 65002,
@@ -294,8 +294,9 @@
     7
    ],
    "downloads": 6191265,
-   "ms": 59
+   "ms": 9
   },
+  "corpusiq": {},
   "eol-check": {
    "stars": 0,
    "forks": 0,
@@ -330,7 +331,7 @@
     35,
     12
    ],
-   "ms": 29,
+   "ms": 36,
    "security": 9.6
   },
   "eventtia": {
@@ -621,7 +622,7 @@
    "security": 9.8
   },
   "flisk-demo": {
-   "ms": 16
+   "ms": 29
   },
   "flisk-jobs": {
    "stars": 1,
@@ -657,7 +658,7 @@
     47,
     19
    ],
-   "ms": 32,
+   "ms": 36,
    "security": 9.8
   },
   "flisk-maps": {
@@ -694,7 +695,7 @@
     54,
     9
    ],
-   "ms": 32,
+   "ms": 35,
    "security": 8.9
   },
   "flisk-search": {
@@ -731,7 +732,7 @@
     67,
     42
    ],
-   "ms": 28,
+   "ms": 34,
    "security": 8
   },
   "flisk-tools": {
@@ -768,7 +769,7 @@
     68,
     24
    ],
-   "ms": 41,
+   "ms": 37,
    "security": 9.2
   },
   "github": {
@@ -877,7 +878,7 @@
     37,
     12
    ],
-   "ms": 32,
+   "ms": 31,
    "security": 9.8
   },
   "mail-score": {
@@ -914,7 +915,7 @@
     32,
     9
    ],
-   "ms": 28,
+   "ms": 35,
    "security": 9.6
   },
   "martllm": {},
@@ -1025,7 +1026,7 @@
     13
    ],
    "downloads": 626,
-   "ms": 37,
+   "ms": 68,
    "security": 8.4
   },
   "peeve": {},
@@ -1063,7 +1064,7 @@
     38,
     9
    ],
-   "ms": 32,
+   "ms": 43,
    "security": 10
   },
   "playwright": {
@@ -1173,7 +1174,7 @@
     38,
     8
    ],
-   "ms": 21,
+   "ms": 40,
    "security": 9.6
   },
   "run-my-agents": {
@@ -1210,7 +1211,7 @@
     72,
     10
    ],
-   "ms": 28,
+   "ms": 22,
    "security": 9.4
   },
   "sentry": {
