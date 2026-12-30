@@ -1,0 +1,10 @@
+{
+  "name": "Robot Speed",
+  "text": "Audit SEO, read traffic and backlinks, and work with a site's content.",
+  "ask": "Audit the SEO of my site",
+  "site": "https://www.robot-speed.com/mcp",
+  "repo": "robot-speed/mcp",
+  "group": "Community servers",
+  "access": "sign-in",
+  "url": "https://www.robot-speed.com/api/mcp"
+}
