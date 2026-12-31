@@ -11,3 +11,7 @@ mcps.flisk.si is a set of static files. It has no accounts, no forms that send d
 - **The MCP servers in the list** are separate services. When you add one, your agent talks to that server, and its own privacy policy applies.
 
 The shared policy of all Flisk sites: https://flisk.si/privacy/
+
+## Trending today
+
+The home page asks `ranker.flisk.si` which repositories gained the most stars today, and shows their owners' pictures from `avatars.githubusercontent.com`. Both receive your IP address, as any server you load from does.

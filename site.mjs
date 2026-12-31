@@ -139,7 +139,7 @@ export function page(all, stats = {}) {
   return shell({
     title: TITLE, about: ABOUT(all.length), path: '/',
     facts: `\n<script type="application/ld+json">${JSON.stringify(facts).replace(/</g, '\\u003c')}</script>`,
-    scripts: '\n<script type="module" src="/site.js"></script>\n<script src="/readme.js" defer></script>\n<script src="/hero.js" data-three="/three.min.js" data-mark="/mark.js" defer></script>',
+    scripts: '\n<script type="module" src="/site.js"></script>\n<script src="/readme.js" defer></script>\n<script src="/rising.js" data-kind="agents/mcp" defer></script>\n<script src="/hero.js" data-three="/three.min.js" data-mark="/mark.js" defer></script>',
     body: `${hero(all)}
 <section class="alt list"><div class="wrap">
 <h2>Find the tool, <em>copy one line</em></h2>
