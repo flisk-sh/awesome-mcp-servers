@@ -195,3 +195,10 @@ test('the Ranker badge is not in a table, where GitHub shrinks it to nothing', (
   const line = text.split('\n').find((l) => l.includes('ranker.flisk.si/badge/me-x.svg'));
   assert.ok(line && !line.trimStart().startsWith('|') && !line.includes('<td'), line);
 });
+
+test('the home page loads the trending band and its headers let it ask Ranker', () => {
+  assert.match(readFileSync(new URL('site.mjs', import.meta.url), 'utf8'), /<script src="\/rising\.js" data-kind="agents\/mcp" defer>/);
+  const headers = readFileSync(new URL('docs/site/_headers', import.meta.url), 'utf8');
+  assert.ok(headers.includes('https://ranker.flisk.si') && headers.includes('https://avatars.githubusercontent.com'));
+  assert.ok(!readFileSync(new URL('docs/site/rising.js', import.meta.url), 'utf8').includes('innerHTML'));
+});
