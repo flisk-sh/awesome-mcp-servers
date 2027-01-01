@@ -90,6 +90,18 @@ h3 { font-size: 20px; line-height: 1.2; font-weight: 500; letter-spacing: -0.02e
 .find input::placeholder { color: var(--dim); opacity: 1; }
 .find .note { margin: 0; }
 .find select { min-height: 44px; padding: 0 15px; border: 1px solid var(--rule); border-radius: 99px; background: var(--card); color: inherit; font: inherit; font-size: 14px; cursor: pointer; }
+/* Select boxes: our own arrow with room beside it. Where the browser can style the open list, it looks like the page. */
+.find select { appearance: none; -webkit-appearance: none; padding-right: 38px; background: linear-gradient(45deg, transparent 50%, #8a9099 50%) no-repeat right 19px center / 5px 5px, linear-gradient(135deg, #8a9099 50%, transparent 50%) no-repeat right 14px center / 5px 5px, var(--card); text-overflow: ellipsis; cursor: pointer; }
+.find select option { background-color: var(--card); color: var(--ink); }
+@supports (appearance: base-select) {
+  .find select, .find select::picker(select) { appearance: base-select; }
+  .find select { display: inline-flex; align-items: center; white-space: nowrap; }
+  .find select::picker-icon { display: none; }
+  .find select::picker(select) { max-height: min(360px, 60vh); overflow-y: auto; margin-block: 6px; padding: 6px; border: 1px solid var(--rule); border-radius: 12px; background: var(--alt); color: var(--ink); box-shadow: 0 10px 30px rgba(0, 0, 0, .25); }
+  .find select option { min-height: 0; gap: 12px; padding: 8px 10px; border-radius: 8px; background-color: transparent; }
+  .find select option:hover, .find select option:focus-visible { background-color: var(--line); }
+  .find select option::checkmark { order: 1; margin-left: auto; }
+}
 fieldset { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin: 0; padding: 0; border: 0; }
 legend { float: left; width: 6.5rem; padding: 0; }
 .pills { display: flex; flex-wrap: wrap; gap: 6px; }
