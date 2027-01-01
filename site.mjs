@@ -53,10 +53,10 @@ function card(s, maker, n = {}, others = []) {
   const [big, label] = figureOf(s, n);
   const chips = [
     ACCESS[s.access], s.readOnly && 'Read-only', n.licence, n.stars >= 50 && `★ ${short(n.stars)}`, n.contributors >= 3 && `${n.contributors} contributors`,
-  ].filter(Boolean).map((c) => `<span>${esc(c)}</span>`).join('') + (n.week ? `<a href="https://ranker.flisk.si/p/${n.slug}">+${n.week.toLocaleString('en-US')} stars this week</a>` : '')
+  ].filter(Boolean).map((c) => `<span>${esc(c)}</span>`).join('') + (n.slug && PERIODS.some(([id]) => n[id]) ? `<a class="gain" href="https://ranker.flisk.si/p/${n.slug}"${n.week ? '' : ' hidden'}>+${(n.week ?? 0).toLocaleString('en-US')} stars this week</a>` : '') + (n.verified ? '<span class="safe">&#10003; Verified</span>' : '')
     + (repoOf(s) ? `<button type="button" class="readme" data-repo="${esc(repoOf(s))}" data-name="${esc(s.name)}" hidden>README</button>` : '')
     + (s.rank ? `<span class="rank ${s.rank}">${RANKS[s.rank].name}</span>` : '') + (n.security === undefined ? '' : `<span class="safe">Security ${n.security.toFixed(1)}</span>`);
-  return `<li class="card" id="${s.id}" data-server="${dataOf(s)}" data-maker="${maker}" data-access="${s.access}" data-search="${searchOf(s, maker)}" data-downloads="${n.downloads ?? 0}" data-stars="${n.stars ?? 0}" data-week="${n.week ?? 0}" data-commits="${(n.weeks ?? []).reduce((a, b) => a + b, 0)}">
+  return `<li class="card" id="${s.id}" data-server="${dataOf(s)}" data-maker="${maker}" data-access="${s.access}" data-search="${searchOf(s, maker)}" data-downloads="${n.downloads ?? 0}" data-stars="${n.stars ?? 0}" data-week="${n.week ?? 0}" data-commits="${(n.weeks ?? []).reduce((a, b) => a + b, 0)}" data-lang="${esc(n.language ?? '')}" data-verified="${n.verified ? 1 : 0}" data-day="${n.day ?? 0}" data-month="${n.month ?? 0}" data-year="${n.year ?? 0}">
 <div class="who">${logo(s)}<div><h3><a href="${s.site}" data-flisk-event="project_opened">${esc(s.name)}</a></h3><span class="cap">${MAKER[maker]}</span></div><p class="figure">${big ? `<strong>${esc(big)}</strong> <small>${label}</small>` : ''}${spark(n.weeks)}</p></div>
 <p>${esc(s.text)}</p>${s.ask ? `\n<p class="quote">“${esc(s.ask)}”</p>` : ''}
 <p class="facts">${chips}</p>
@@ -65,7 +65,7 @@ function card(s, maker, n = {}, others = []) {
 </li>`;
 }
 
-const pills = (name, choices) => `<div class="pills">${choices.map(([id, text], i) => `<label><input type="radio" name="${name}" value="${id}"${i ? '' : ' checked'}><span>${text}</span></label>`).join('')}</div>`;
+const pills = (name, choices, first = choices[0][0]) => `<div class="pills">${choices.map(([id, text]) => `<label><input type="radio" name="${name}" value="${id}"${id === first ? ' checked' : ''}><span>${text}</span></label>`).join('')}</div>`;
 
 // The head and the header of both pages. The shared header and footer of Flisk are bar.js and footer.js.
 function shell({ title, about, path, index = true, scripts = '', body, facts = '' }) {
@@ -131,6 +131,25 @@ const one = () => `<section id="one"><div class="wrap"><h2>One address for <em>a
 <p class="note mid">See your agents, what they did and what waits for you on <a href="https://platform.flisk.si/agents">Flisk Platform</a>.</p>
 </div></section>`;
 
+// The periods and the filters of ranker.flisk.si. A control that would change nothing is left out.
+const PERIODS = [['day', 'Today'], ['week', 'This week'], ['month', 'This month'], ['year', 'This year']];
+const STARS = [['0', 'Stars: any'], ['1000', 'Stars: 1k+'], ['10000', 'Stars: 10k+'], ['50000', 'Stars: 50k+']];
+const select = (name, label, options) => `<select name="${name}" aria-label="${label}">${options.map(([v, words]) => `<option value="${esc(v)}">${esc(words)}</option>`).join('')}</select>`;
+const flag = (name, words) => `<div class="pills"><label><input type="checkbox" name="${name}" value="1"><span>${words}</span></label></div>`;
+
+function filters(all, stats) {
+  const of = all.map((s) => stats[s.id] ?? {});
+  const languages = [...new Set(of.map((n) => n.language).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'en'));
+  const gains = of.some((n) => PERIODS.some(([id]) => n[id]));
+  return `${gains ? `<fieldset><legend class="cap">Rising</legend>${pills('period', PERIODS, 'week')}</fieldset>\n` : ''}<fieldset><legend class="cap">Filter</legend>${[
+    languages.length > 1 && select('lang', 'Language', [['', 'Language: all'], ...languages.map((l) => [l, l])]),
+    of.some((n) => n.stars) && select('stars', 'Minimum stars', STARS),
+    of.some((n) => n.verified) && flag('verified', '&#10003; Verified'),
+    gains && flag('rising', '&#8599; Rising'),
+    '<button class="b" type="reset">Reset</button>',
+  ].filter(Boolean).join('')}</fieldset>`;
+}
+
 export function page(all, stats = {}) {
   const groups = groupsOf(all);
   const like = similar(all.map((s) => ({ ...s, stars: stats[s.id]?.stars })));
@@ -149,7 +168,8 @@ export function page(all, stats = {}) {
 <input id="q" type="search" placeholder="Search: website, email, Figma" autocomplete="off">
 <fieldset><legend class="cap">Your app</legend>${pills('app', Object.entries(APPS).map(([id, a]) => [id, a.name]))}</fieldset>
 <fieldset><legend class="cap">Show</legend>${pills('show', [['all', 'All'], ['free', 'No account'], ...[['flisk', 'By Flisk'], ['official', 'Official'], ['community', 'Community']].filter(([by]) => groups.some((g) => g.by === by))])}</fieldset>
-<fieldset><legend class="cap">Rank by</legend>${pills('sort', [['flisk', 'Flisk first'], ['downloads', 'Downloads'], ['stars', 'Stars'], ['week', 'Rising'], ['commits', 'Active']])}</fieldset>
+<fieldset><legend class="cap">Rank by</legend>${pills('sort', [['flisk', 'Flisk first'], ['downloads', 'Downloads'], ['stars', 'Stars'], ['gain', 'Rising'], ['commits', 'Active']])}</fieldset>
+${filters(all, stats)}
 <p id="note" class="note" hidden></p>
 <p id="count" class="note" role="status"></p>
 </form>
