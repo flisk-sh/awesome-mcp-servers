@@ -105,7 +105,7 @@ test('the stars of the week come from Flisk Ranker, and the site is made without
   const catalog = (state) => async () => readCatalog({ version: 1, updated: new Date().toISOString(), items: [{ repo: 'me/x', state, gain_week: 1200, page: 'https://ranker.flisk.si/p/me-x' }] });
   const weeks = await weeksFrom([s], repoOf, catalog('listed'));
   assert.deepEqual(weeks, { x: { slug: 'me-x', week: 1200 } });
-  assert.ok(page([s], weeks).includes('<a href="https://ranker.flisk.si/p/me-x">+1,200 stars this week</a>'));
+  assert.ok(page([s], weeks).includes('<a class="gain" href="https://ranker.flisk.si/p/me-x">+1,200 stars this week</a>'));
   assert.deepEqual(await weeksFrom([s], repoOf, catalog('blocked')), {});
   assert.deepEqual(await weeksFrom([s], repoOf, async () => { throw new Error('down'); }), {});
   assert.ok(render([...all, { ...s, group: 'Community servers' }], weeks).includes('https://ranker.flisk.si/badge/me-x.svg?period=weekly&size=small'));
@@ -202,4 +202,14 @@ test('the home page loads the trending band and its headers let it ask Ranker', 
   const allowed = new Set(headers.split(/[\s;]+/));
   assert.ok(allowed.has('https://ranker.flisk.si') && allowed.has('https://avatars.githubusercontent.com'));
   assert.ok(!readFileSync(new URL('docs/site/rising.js', import.meta.url), 'utf8').includes('innerHTML'));
+});
+
+test('the list sorts and filters like Ranker', () => {
+  const s = readServers()[0];
+  const html = page([s], { [s.id]: { slug: 'me-x', stars: 2000, day: 5, week: 0, month: 40, year: 90, language: 'Go', verified: true } });
+  for (const control of ['name="period" value="day"', 'name="period" value="week" checked', 'name="sort" value="gain"', 'name="stars"', 'name="verified"', 'name="rising"', 'type="reset"']) assert.ok(html.includes(control), control);
+  assert.ok(html.includes('data-lang="Go" data-verified="1" data-day="5" data-month="40" data-year="90"'));
+  assert.match(html, /<a class="gain" href="https:\/\/ranker\.flisk\.si\/p\/me-x" hidden>/);
+  assert.ok(!html.includes('name="lang"'), 'one language, so no language filter');
+  for (const control of ['name="period"', 'name="stars"', 'name="verified"', 'name="rising"']) assert.ok(!page([s]).includes(control), control);
 });
