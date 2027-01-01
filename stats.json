@@ -1,13 +1,13 @@
 {
- "date": "2026-12-31",
+ "date": "2027-01-01",
  "servers": {
   "adspy": {},
   "agentschat": {
    "stars": 4,
-   "forks": 1,
+   "forks": 2,
    "licence": "Apache-2.0",
    "contributors": 1,
-   "commits": 450,
+   "commits": 452,
    "weeks": [
     0,
     0,
@@ -34,17 +34,17 @@
     10,
     6,
     14,
-    35
+    37
    ],
-   "downloads": 6725,
+   "downloads": 6887,
    "security": 7.8
   },
   "aikstockdata": {
-   "stars": 6,
-   "forks": 4,
+   "stars": 7,
+   "forks": 5,
    "licence": "MIT",
-   "contributors": 2,
-   "commits": 56,
+   "contributors": 3,
+   "commits": 60,
    "weeks": [
     0,
     0,
@@ -71,17 +71,17 @@
     0,
     1,
     6,
-    9
+    12
    ],
-   "ms": 27,
+   "ms": 20,
    "security": 7.1
   },
   "altworthy": {
-   "ms": 179
+   "ms": 197
   },
   "atlassian": {
-   "stars": 1231,
-   "forks": 170,
+   "stars": 1234,
+   "forks": 172,
    "licence": "Apache-2.0",
    "contributors": 17,
    "commits": 153,
@@ -115,8 +115,8 @@
    ]
   },
   "blender": {
-   "stars": 42832,
-   "forks": 4095,
+   "stars": 42998,
+   "forks": 4123,
    "licence": "GPL-3.0",
    "contributors": 53,
    "commits": 338,
@@ -150,11 +150,11 @@
    ]
   },
   "build-me-an-app": {
-   "ms": 44
+   "ms": 45
   },
   "chrome-devtools": {
-   "stars": 65049,
-   "forks": 4628,
+   "stars": 65092,
+   "forks": 4635,
    "licence": "BSD-3-Clause",
    "commits": 1896,
    "weeks": [
@@ -185,14 +185,14 @@
     21,
     48
    ],
-   "downloads": 14442677
+   "downloads": 14391256
   },
   "citable": {
    "stars": 1,
    "forks": 3,
    "licence": "MIT",
    "contributors": 7,
-   "commits": 201,
+   "commits": 207,
    "weeks": [
     0,
     0,
@@ -219,15 +219,15 @@
     14,
     15,
     52,
-    22
+    28
    ],
-   "downloads": 151,
+   "downloads": 152,
    "ms": 27,
    "security": 8.9
   },
   "cloudflare": {
-   "stars": 1334,
-   "forks": 219,
+   "stars": 1335,
+   "forks": 222,
    "licence": "Apache-2.0",
    "contributors": 21,
    "commits": 317,
@@ -261,8 +261,8 @@
    ]
   },
   "context7": {
-   "stars": 67199,
-   "forks": 3450,
+   "stars": 67232,
+   "forks": 3458,
    "licence": "MIT",
    "commits": 1462,
    "weeks": [
@@ -293,8 +293,8 @@
     54,
     14
    ],
-   "downloads": 6174325,
-   "ms": 4
+   "downloads": 6061505,
+   "ms": 36
   },
   "corpusiq": {},
   "eol-check": {
@@ -302,7 +302,7 @@
    "forks": 0,
    "licence": "MIT",
    "contributors": 2,
-   "commits": 65,
+   "commits": 70,
    "weeks": [
     0,
     0,
@@ -329,9 +329,9 @@
     4,
     9,
     35,
-    15
+    19
    ],
-   "ms": 14,
+   "ms": 25,
    "security": 9.6
   },
   "eventtia": {
@@ -370,7 +370,7 @@
    ]
   },
   "excalidraw": {
-   "stars": 2792,
+   "stars": 2795,
    "forks": 326,
    "licence": "MIT",
    "contributors": 35,
@@ -403,11 +403,11 @@
     2,
     6
    ],
-   "downloads": 13741,
+   "downloads": 15574,
    "security": 4.5
   },
   "figma": {
-   "stars": 2686,
+   "stars": 2691,
    "forks": 256,
    "contributors": 25,
    "commits": 105,
@@ -445,7 +445,7 @@
    "forks": 4,
    "licence": "MIT",
    "contributors": 7,
-   "commits": 344,
+   "commits": 349,
    "weeks": [
     0,
     0,
@@ -472,16 +472,16 @@
     19,
     13,
     84,
-    34
+    38
    ],
    "security": 9.8
   },
   "flisk": {
    "stars": 14,
-   "forks": 61,
+   "forks": 62,
    "licence": "MIT",
-   "contributors": 54,
-   "commits": 1928,
+   "contributors": 55,
+   "commits": 1983,
    "weeks": [
     0,
     0,
@@ -508,17 +508,17 @@
     359,
     209,
     504,
-    120
+    162
    ],
-   "downloads": 33683,
-   "security": 7.9
+   "downloads": 33890,
+   "security": 8.1
   },
   "flisk-analytics": {
    "stars": 0,
    "forks": 4,
    "licence": "MIT",
    "contributors": 7,
-   "commits": 305,
+   "commits": 307,
    "weeks": [
     0,
     0,
@@ -545,7 +545,7 @@
     26,
     36,
     105,
-    49
+    51
    ],
    "security": 9.2
   },
@@ -554,7 +554,7 @@
    "forks": 6,
    "licence": "MIT",
    "contributors": 10,
-   "commits": 213,
+   "commits": 220,
    "weeks": [
     0,
     0,
@@ -581,16 +581,16 @@
     31,
     31,
     26,
-    10
+    16
    ],
-   "security": 9.2
+   "security": 8.9
   },
   "flisk-connectors": {
    "stars": 1,
    "forks": 1,
    "licence": "MIT",
    "contributors": 4,
-   "commits": 477,
+   "commits": 482,
    "weeks": [
     0,
     0,
@@ -617,19 +617,19 @@
     21,
     3,
     118,
-    45
+    50
    ],
    "security": 9.8
   },
   "flisk-demo": {
-   "ms": 25
+   "ms": 14
   },
   "flisk-jobs": {
    "stars": 1,
    "forks": 3,
    "licence": "MIT",
    "contributors": 6,
-   "commits": 145,
+   "commits": 147,
    "weeks": [
     0,
     0,
@@ -656,9 +656,9 @@
     5,
     13,
     47,
-    25
+    27
    ],
-   "ms": 49,
+   "ms": 19,
    "security": 9.8
   },
   "flisk-maps": {
@@ -666,7 +666,7 @@
    "forks": 2,
    "licence": "MIT",
    "contributors": 4,
-   "commits": 132,
+   "commits": 134,
    "weeks": [
     0,
     0,
@@ -693,9 +693,9 @@
     2,
     4,
     54,
-    11
+    13
    ],
-   "ms": 36,
+   "ms": 23,
    "security": 8.9
   },
   "flisk-search": {
@@ -703,7 +703,7 @@
    "forks": 3,
    "licence": "MIT",
    "contributors": 5,
-   "commits": 207,
+   "commits": 211,
    "weeks": [
     0,
     0,
@@ -730,17 +730,17 @@
     7,
     8,
     67,
-    46
+    50
    ],
-   "ms": 27,
+   "ms": 31,
    "security": 8
   },
   "flisk-tools": {
    "stars": 0,
-   "forks": 12,
+   "forks": 13,
    "licence": "MIT",
    "contributors": 14,
-   "commits": 224,
+   "commits": 234,
    "weeks": [
     0,
     0,
@@ -767,14 +767,14 @@
     2,
     9,
     68,
-    30
+    39
    ],
-   "ms": 22,
+   "ms": 33,
    "security": 9.2
   },
   "github": {
-   "stars": 35665,
-   "forks": 5670,
+   "stars": 35680,
+   "forks": 5680,
    "licence": "MIT",
    "commits": 1290,
    "weeks": [
@@ -808,7 +808,7 @@
   },
   "grades": {
    "stars": 0,
-   "forks": 2,
+   "forks": 3,
    "licence": "Apache-2.0",
    "contributors": 1,
    "commits": 7,
@@ -849,7 +849,7 @@
    "forks": 0,
    "licence": "MIT",
    "contributors": 2,
-   "commits": 62,
+   "commits": 64,
    "weeks": [
     0,
     0,
@@ -876,9 +876,9 @@
     5,
     5,
     37,
-    15
+    17
    ],
-   "ms": 40,
+   "ms": 42,
    "security": 9.8
   },
   "mail-score": {
@@ -886,7 +886,7 @@
    "forks": 0,
    "licence": "MIT",
    "contributors": 2,
-   "commits": 53,
+   "commits": 55,
    "weeks": [
     0,
     0,
@@ -913,15 +913,15 @@
     4,
     6,
     32,
-    11
+    13
    ],
-   "ms": 24,
+   "ms": 32,
    "security": 9.6
   },
   "martllm": {},
   "mcp-toolbox": {
-   "stars": 17400,
-   "forks": 1884,
+   "stars": 17408,
+   "forks": 1885,
    "licence": "Apache-2.0",
    "commits": 2688,
    "weeks": [
@@ -952,7 +952,7 @@
     16,
     50
    ],
-   "downloads": 237138
+   "downloads": 235912
   },
   "notion": {
    "stars": 4764,
@@ -988,7 +988,7 @@
     0,
     0
    ],
-   "downloads": 1873885
+   "downloads": 1872424
   },
   "overdrive-lab-agent": {},
   "pages": {
@@ -996,7 +996,7 @@
    "forks": 6,
    "licence": "MIT",
    "contributors": 6,
-   "commits": 262,
+   "commits": 266,
    "weeks": [
     0,
     0,
@@ -1023,10 +1023,10 @@
     14,
     20,
     59,
-    18
+    22
    ],
-   "downloads": 629,
-   "ms": 39,
+   "downloads": 628,
+   "ms": 36,
    "security": 8
   },
   "peeve": {},
@@ -1035,7 +1035,7 @@
    "forks": 0,
    "licence": "MIT",
    "contributors": 2,
-   "commits": 60,
+   "commits": 62,
    "weeks": [
     0,
     0,
@@ -1062,14 +1062,14 @@
     5,
     7,
     38,
-    10
+    12
    ],
-   "ms": 26,
+   "ms": 35,
    "security": 10
   },
   "playwright": {
-   "stars": 41712,
-   "forks": 3723,
+   "stars": 41734,
+   "forks": 3731,
    "licence": "Apache-2.0",
    "contributors": 69,
    "commits": 658,
@@ -1101,14 +1101,14 @@
     4,
     2
    ],
-   "downloads": 50394405
+   "downloads": 49489381
   },
   "readme-score": {
    "stars": 1,
    "forks": 6,
    "licence": "MIT",
    "contributors": 8,
-   "commits": 188,
+   "commits": 189,
    "weeks": [
     0,
     0,
@@ -1135,9 +1135,9 @@
     10,
     15,
     53,
-    14
+    15
    ],
-   "ms": 29,
+   "ms": 25,
    "security": 8.9
   },
   "real-package": {
@@ -1145,7 +1145,7 @@
    "forks": 0,
    "licence": "MIT",
    "contributors": 2,
-   "commits": 60,
+   "commits": 61,
    "weeks": [
     0,
     0,
@@ -1172,9 +1172,9 @@
     4,
     9,
     38,
-    9
+    10
    ],
-   "ms": 30,
+   "ms": 22,
    "security": 9.6
   },
   "run-my-agents": {
@@ -1182,7 +1182,7 @@
    "forks": 4,
    "licence": "MIT",
    "contributors": 9,
-   "commits": 460,
+   "commits": 461,
    "weeks": [
     0,
     0,
@@ -1209,14 +1209,14 @@
     8,
     2,
     72,
-    11
+    12
    ],
-   "ms": 28,
+   "ms": 22,
    "security": 9.4
   },
   "sentry": {
-   "stars": 1023,
-   "forks": 212,
+   "stars": 1024,
+   "forks": 213,
    "commits": 3504,
    "weeks": [
     3,
@@ -1246,11 +1246,11 @@
     144,
     6
    ],
-   "downloads": 1049729
+   "downloads": 1028856
   },
   "stripe": {
-   "stars": 2181,
-   "forks": 416,
+   "stars": 2187,
+   "forks": 418,
    "licence": "MIT",
    "contributors": 38,
    "commits": 541,
@@ -1282,11 +1282,11 @@
     5,
     0
    ],
-   "downloads": 87484
+   "downloads": 87506
   },
   "supabase": {
-   "stars": 3077,
-   "forks": 492,
+   "stars": 3076,
+   "forks": 493,
    "licence": "Apache-2.0",
    "contributors": 53,
    "commits": 618,
@@ -1318,11 +1318,11 @@
     14,
     1
    ],
-   "downloads": 683481
+   "downloads": 677273
   },
   "vercel": {},
   "zotero": {
-   "stars": 6755,
+   "stars": 6767,
    "forks": 557,
    "licence": "MIT",
    "commits": 1772,
