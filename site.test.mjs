@@ -213,3 +213,9 @@ test('the list sorts and filters like Ranker', () => {
   assert.ok(!html.includes('name="lang"'), 'one language, so no language filter');
   for (const control of ['name="period"', 'name="stars"', 'name="verified"', 'name="rising"']) assert.ok(!page([s]).includes(control), control);
 });
+
+// docs/gel.json says what counts as finished (docs/adr/0110 of flisk-sh/gel). A renamed event would count nobody.
+test('the event that counts as finished is sent by the page', () => {
+  const { event } = JSON.parse(readFileSync(new URL('docs/gel.json', import.meta.url), 'utf8')).finished;
+  for (const file of ['docs/site/site.js', 'docs/site/cabinet.js']) assert.ok(readFileSync(new URL(file, import.meta.url), 'utf8').includes(`window.flisk?.('${event}')`), file);
+});
