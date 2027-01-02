@@ -1,0 +1,10 @@
+{
+  "name": "OpeningsFirst",
+  "text": "Search new jobs from employers' own career pages in the US and India, tailor a résumé and track applications.",
+  "ask": "Find new director jobs in Texas",
+  "site": "https://openingsfirst.com/ai",
+  "repo": "arpitpatel25/openingsfirst-mcp",
+  "group": "Community servers",
+  "access": "sign-in",
+  "url": "https://openingsfirst.com/mcp"
+}
