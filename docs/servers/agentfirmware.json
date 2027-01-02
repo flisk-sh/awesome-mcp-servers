@@ -1,0 +1,10 @@
+{
+  "name": "AgentFirmware",
+  "text": "One-use tools for AI agents: exact math, dates, lists and text, with a receipt for every run.",
+  "ask": "Be my bookkeeper",
+  "site": "https://agentfirmware.com",
+  "repo": "SweetKenneth/agentfirmware-mcp",
+  "group": "Community servers",
+  "access": "sign-in",
+  "url": "https://agentfirmware.com/mcp"
+}
