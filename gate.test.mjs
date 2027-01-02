@@ -20,7 +20,8 @@ test('a blocked account is found in every form of its GitHub address', () => {
 });
 
 test('an archive or file-service copy of a blocked account is blocked', () => {
-  for (const site of ['https://web.archive.org/web/2024/https://github.com/someone/tool', 'https://cdn.jsdelivr.net/gh/someone/tool@1/a.js'])
+  for (const site of ['https://web.archive.org/web/2024/https://github.com/someone/tool', 'https://cdn.jsdelivr.net/gh/someone/tool@1/a.js', 'https://archive.ph/newest/https://github.com/someone/tool',
+    'https://r.jina.ai/https://github.com/someone/tool', 'https://raw.githack.com/someone/tool/main/a.html', 'https://github-com.translate.goog/someone/tool'])
     assert.deepEqual(allowed([{ ...server, site }], blocked({ github: ['someone'] })), [], site);
 });
 
