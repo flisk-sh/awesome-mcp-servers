@@ -1,0 +1,9 @@
+{
+  "name": "Octobooks",
+  "text": "Read your company books, VAT and bank lines, and propose bookings for you to approve. For UK, German and Austrian firms.",
+  "ask": "Which bank lines are not booked yet?",
+  "site": "https://octobooks.ai/docs/connector.html",
+  "group": "Community servers",
+  "access": "sign-in",
+  "url": "https://mcp.octobooks.ai/octobooks/mcp"
+}
