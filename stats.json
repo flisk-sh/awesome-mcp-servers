@@ -2,6 +2,41 @@
  "date": "2027-01-02",
  "servers": {
   "adspy": {},
+  "agentfirmware": {
+   "stars": 1,
+   "forks": 0,
+   "licence": "Apache-2.0",
+   "contributors": 1,
+   "commits": 3,
+   "weeks": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    3
+   ]
+  },
   "agentschat": {
    "stars": 5,
    "forks": 2,
@@ -73,11 +108,11 @@
     6,
     12
    ],
-   "ms": 24,
+   "ms": 25,
    "security": 7.1
   },
   "altworthy": {
-   "ms": 245
+   "ms": 196
   },
   "atlassian": {
    "stars": 1236,
@@ -150,7 +185,7 @@
    ]
   },
   "build-me-an-app": {
-   "ms": 42
+   "ms": 35
   },
   "chrome-devtools": {
    "stars": 65171,
@@ -222,7 +257,7 @@
     29
    ],
    "downloads": 147,
-   "ms": 30,
+   "ms": 42,
    "security": 8.9
   },
   "cloudflare": {
@@ -294,7 +329,7 @@
     14
    ],
    "downloads": 5971775,
-   "ms": 62
+   "ms": 9
   },
   "corpusiq": {},
   "eol-check": {
@@ -331,7 +366,7 @@
     35,
     20
    ],
-   "ms": 20,
+   "ms": 35,
    "security": 9.6
   },
   "eventtia": {
@@ -622,7 +657,7 @@
    "security": 9.8
   },
   "flisk-demo": {
-   "ms": 30
+   "ms": 18
   },
   "flisk-jobs": {
    "stars": 1,
@@ -658,7 +693,7 @@
     47,
     31
    ],
-   "ms": 33,
+   "ms": 24,
    "security": 9.8
   },
   "flisk-maps": {
@@ -695,7 +730,7 @@
     54,
     14
    ],
-   "ms": 35,
+   "ms": 21,
    "security": 8.9
   },
   "flisk-search": {
@@ -769,7 +804,7 @@
     68,
     42
    ],
-   "ms": 36,
+   "ms": 25,
    "security": 9.2
   },
   "github": {
@@ -914,7 +949,7 @@
     37,
     18
    ],
-   "ms": 33,
+   "ms": 36,
    "security": 9.8
   },
   "mail-score": {
@@ -951,7 +986,7 @@
     32,
     13
    ],
-   "ms": 32,
+   "ms": 40,
    "security": 9.6
   },
   "martllm": {},
@@ -1133,7 +1168,7 @@
     25
    ],
    "downloads": 633,
-   "ms": 42,
+   "ms": 57,
    "security": 8
   },
   "peeve": {},
@@ -1171,7 +1206,7 @@
     38,
     14
    ],
-   "ms": 32,
+   "ms": 34,
    "security": 10
   },
   "playwright": {
@@ -1244,7 +1279,7 @@
     53,
     16
    ],
-   "ms": 29,
+   "ms": 33,
    "security": 8.9
   },
   "real-package": {
@@ -1281,7 +1316,7 @@
     38,
     11
    ],
-   "ms": 19,
+   "ms": 41,
    "security": 9.6
   },
   "robot-speed": {
@@ -1353,7 +1388,7 @@
     72,
     13
    ],
-   "ms": 27,
+   "ms": 29,
    "security": 9.4
   },
   "sentry": {
