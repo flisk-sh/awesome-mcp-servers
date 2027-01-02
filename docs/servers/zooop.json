@@ -1,0 +1,11 @@
+{
+  "name": "ZOOOP",
+  "text": "Make AI videos and images from templates or prompts. Runs use credits, and it can price a run first.",
+  "ask": "Turn this photo into a birthday video",
+  "site": "https://zooop.ai/api-docs#mcp",
+  "repo": "zooopai/zooop-mcp",
+  "group": "Community servers",
+  "access": "sign-in",
+  "url": "https://mcp.zooop.ai/mcp",
+  "tools": ["search_templates", "get_template", "run_template", "list_models", "generate_image", "generate_video", "estimate_cost", "upload_media", "get_task", "list_tasks", "cancel_task", "get_account"]
+}
