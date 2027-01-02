@@ -7,7 +7,7 @@
 
 **Tools for your AI agent. Paste one line and ask.**
 
-20 servers by [Flisk](https://flisk.si), 15 of them free without an account. Then 16 official and 16 community ones.
+20 servers by [Flisk](https://flisk.si), 15 of them free without an account. Then 17 official and 16 community ones.
 
 **[mcps.flisk.si](https://mcps.flisk.si/)**: search the list and copy the line for your app · **[Add a server](https://github.com/flisk-sh/awesome-mcp-servers/new/main?filename=docs%2Fservers%2Fmy-server.json&value=%7B%0A%20%20%22name%22%3A%20%22My%20Server%22%2C%0A%20%20%22text%22%3A%20%22What%20a%20person%20can%20do%20with%20it%2C%20in%20one%20short%20sentence.%22%2C%0A%20%20%22ask%22%3A%20%22Something%20to%20ask%20your%20agent%22%2C%0A%20%20%22site%22%3A%20%22https%3A%2F%2Fgithub.com%2Fme%2Fmy-server%22%2C%0A%20%20%22group%22%3A%20%22Community%20servers%22%2C%0A%20%20%22access%22%3A%20%22open%22%2C%0A%20%20%22url%22%3A%20%22https%3A%2F%2Fmy-server.example.com%2Fmcp%22%0A%7D%0A)**
 
@@ -446,6 +446,9 @@ Made and run by the companies themselves, not by Flisk. A server with "Sign in" 
   Query PostgreSQL. Set POSTGRES_HOST, POSTGRES_DATABASE, POSTGRES_USER and POSTGRES_PASSWORD first. By Google.<br>
   [![Flisk Ranker](https://ranker.flisk.si/badge/googleapis-mcp-toolbox.svg?period=weekly&size=small)](https://ranker.flisk.si/p/googleapis-mcp-toolbox)<br>
   `claude mcp add mcp-toolbox -- npx -y @toolbox-sdk/server --prebuilt=postgres --stdio`
+- **[NeoMundi Measurement](https://github.com/neomundi-io/neomundi-measurement-mcp)** · Sign in<br>
+  Measure an AI execution and inspect which signals were available.<br>
+  `claude mcp add --transport http neomundi-measurement https://mcp.neomundi.org/mcp`
 - **[Notion](https://github.com/makenotion/notion-mcp-server)** · Sign in<br>
   Pages and databases.<br>
   [![Flisk Ranker](https://ranker.flisk.si/badge/makenotion-notion-mcp-server.svg?period=weekly&size=small)](https://ranker.flisk.si/p/makenotion-notion-mcp-server)<br>
