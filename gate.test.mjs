@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { forgetRules } from './ethics.mjs';
@@ -31,4 +32,11 @@ test('README.md and the website follow the live list, and the copy when it canno
   assert.ok(left.length < all.length && !left.some((s) => s.id === other.id));
   forgetRules();
   assert.deepEqual(await shownServers(async () => { throw new Error('down'); }), all);
+});
+
+test('ethics.mjs is an unedited GEL copy: its text matches the hash on the marker line', () => {
+  const [marker, ...rest] = readFileSync(new URL('./ethics.mjs', import.meta.url), 'utf8').split('\n');
+  let h = 0x811c9dc5;
+  for (const c of rest.join('\n')) h = Math.imul(h ^ c.charCodeAt(0), 0x01000193) >>> 0;
+  assert.equal(marker, `// gel:shared ethics/ethics.js ${h.toString(16).padStart(8, '0')}`);
 });
