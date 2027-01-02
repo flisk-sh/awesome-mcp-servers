@@ -7,7 +7,7 @@
 
 **Tools for your AI agent. Paste one line and ask.**
 
-20 servers by [Flisk](https://flisk.si), 15 of them free without an account. Then 16 official and 13 community ones.
+20 servers by [Flisk](https://flisk.si), 15 of them free without an account. Then 16 official and 16 community ones.
 
 **[mcps.flisk.si](https://mcps.flisk.si/)**: search the list and copy the line for your app · **[Add a server](https://github.com/flisk-sh/awesome-mcp-servers/new/main?filename=docs%2Fservers%2Fmy-server.json&value=%7B%0A%20%20%22name%22%3A%20%22My%20Server%22%2C%0A%20%20%22text%22%3A%20%22What%20a%20person%20can%20do%20with%20it%2C%20in%20one%20short%20sentence.%22%2C%0A%20%20%22ask%22%3A%20%22Something%20to%20ask%20your%20agent%22%2C%0A%20%20%22site%22%3A%20%22https%3A%2F%2Fgithub.com%2Fme%2Fmy-server%22%2C%0A%20%20%22group%22%3A%20%22Community%20servers%22%2C%0A%20%20%22access%22%3A%20%22open%22%2C%0A%20%20%22url%22%3A%20%22https%3A%2F%2Fmy-server.example.com%2Fmcp%22%0A%7D%0A)**
 
@@ -503,18 +503,27 @@ Made by people outside Flisk. We looked at each one when it was added, and we do
   Read and search a business's reviews from every review site, draft replies and send review requests after you confirm.<br>
   [![Flisk Ranker](https://ranker.flisk.si/badge/smart-sites-grades-reviews-mcp.svg?period=weekly&size=small)](https://ranker.flisk.si/p/smart-sites-grades-reviews-mcp)<br>
   `claude mcp add --transport http grades https://mcp.grades.com/mcp`
+- **[Kleap](https://kleap.co/mcp)** · Sign in<br>
+  Build, edit, publish and host a website or web app from an AI agent.<br>
+  `claude mcp add --transport http kleap https://kleap.co/api/mcp`
 - **[Link in Seconds](https://linkinseconds.com/docs/mcp)** · Assess · Sign in<br>
   Share a PDF, video or audio file with a browser link and check its view count.<br>
   `claude mcp add --transport http link-in-seconds https://linkinseconds.com/api/mcp`
 - **[MartLLM](https://martllm.com/docs/mcp)** · Assess · Sign in<br>
   Make videos, pictures, music and speech with AI models from many makers, paid from one prepaid MartLLM balance.<br>
   `claude mcp add --transport http martllm https://api.martllm.com/mcp/connect`
+- **[Octobooks](https://octobooks.ai/docs/connector.html)** · Sign in<br>
+  Read your company books, VAT and bank lines, and propose bookings for you to approve. For UK, German and Austrian firms.<br>
+  `claude mcp add --transport http octobooks https://mcp.octobooks.ai/octobooks/mcp`
 - **[Overdrive Lab Agent](https://overdrivelab.com/agents)** · Assess · Sign in<br>
   Draft social posts for review and schedule approved posts to connected brand accounts.<br>
   `claude mcp add --transport http overdrive-lab-agent https://mcp.overdrivelab.com/mcp`
 - **[Peeve](https://docs.peeve.ai/mcp/overview)** · Assess · Sign in<br>
   Answer hand-offs, look up customers, work leads, and manage a Peeve workspace.<br>
   `claude mcp add --transport http peeve https://mcp.peeve.ai/mcp`
+- **[Robot Speed](https://www.robot-speed.com/mcp)** · Sign in<br>
+  Audit SEO, read traffic and backlinks, and work with a site's content.<br>
+  `claude mcp add --transport http robot-speed https://www.robot-speed.com/api/mcp`
 - **[Zotero](https://github.com/54yyyu/zotero-mcp)** · Assess · Runs on your computer<br>
   Search and read your Zotero research library. Needs Zotero on your computer.<br>
   [![Flisk Ranker](https://ranker.flisk.si/badge/54yyyu-zotero-mcp.svg?period=weekly&size=small)](https://ranker.flisk.si/p/54yyyu-zotero-mcp)<br>
