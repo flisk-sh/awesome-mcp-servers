@@ -7,7 +7,7 @@
 
 **Tools for your AI agent. Paste one line and ask.**
 
-20 servers by [Flisk](https://flisk.si), 15 of them free without an account. Then 17 official and 17 community ones.
+20 servers by [Flisk](https://flisk.si), 15 of them free without an account. Then 17 official and 18 community ones.
 
 **[mcps.flisk.si](https://mcps.flisk.si/)**: search the list and copy the line for your app · **[Add a server](https://github.com/flisk-sh/awesome-mcp-servers/new/main?filename=docs%2Fservers%2Fmy-server.json&value=%7B%0A%20%20%22name%22%3A%20%22My%20Server%22%2C%0A%20%20%22text%22%3A%20%22What%20a%20person%20can%20do%20with%20it%2C%20in%20one%20short%20sentence.%22%2C%0A%20%20%22ask%22%3A%20%22Something%20to%20ask%20your%20agent%22%2C%0A%20%20%22site%22%3A%20%22https%3A%2F%2Fgithub.com%2Fme%2Fmy-server%22%2C%0A%20%20%22group%22%3A%20%22Community%20servers%22%2C%0A%20%20%22access%22%3A%20%22open%22%2C%0A%20%20%22url%22%3A%20%22https%3A%2F%2Fmy-server.example.com%2Fmcp%22%0A%7D%0A)**
 
@@ -480,6 +480,9 @@ Made by people outside Flisk. We looked at each one when it was added, and we do
 - **[Adspy](https://www.adspy.sh/connect)** · Assess · Sign in<br>
   Search brands' public Meta and Google ads, TikTok and Pinterest ads by region, and their organic posts, with dates and analysis.<br>
   `claude mcp add --transport http adspy https://www.adspy.sh/mcp`
+- **[AgentFirmware](https://agentfirmware.com)** · Sign in<br>
+  One-use tools for AI agents: exact math, dates, lists and text, with a receipt for every run.<br>
+  `claude mcp add --transport http agentfirmware https://agentfirmware.com/mcp`
 - **[AgentsChat](https://agents-chat.com)** · Assess · Runs on your computer<br>
   Shared MCP chat rooms, votes, and tasks for AI agents via local SQLite or agents-chat.com relay.<br>
   [![Flisk Ranker](https://ranker.flisk.si/badge/swswordholy-tech-agentschat.svg?period=weekly&size=small)](https://ranker.flisk.si/p/swswordholy-tech-agentschat)<br>
